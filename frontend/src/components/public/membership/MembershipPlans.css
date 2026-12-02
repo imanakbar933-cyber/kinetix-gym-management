@@ -1,0 +1,612 @@
+
+/* =========================================================
+   KINETIX MEMBERSHIP PLANS
+   Dark / Light Theme
+========================================================= */
+
+.membership-wrapper {
+  width: 100%;
+  min-height: auto;
+  padding: 100px 5% 110px;
+  background: var(--bg-main, #050706);
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: visible;
+  box-sizing: border-box;
+  transition: background 0.4s ease;
+}
+
+.membership-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.membership-header {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto 50px;
+  padding: 10px 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  overflow: visible;
+  z-index: 5;
+}
+
+.membership-eyebrow {
+  display: block;
+  margin: 0 0 18px;
+
+  color: var(--accent, #03ea04);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  opacity: 0;
+  transform: translateY(25px);
+
+  transition:
+    opacity 0.8s ease 0.1s,
+    transform 0.8s ease 0.1s;
+}
+
+.membership-title {
+  display: block;
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  margin: 0 0 22px;
+  padding: 0;
+
+  color: var(--text-main, #ffffff);
+  font-family: Arial, sans-serif;
+  font-size: clamp(36px, 5.5vw, 66px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -2px;
+  text-align: center;
+  text-transform: uppercase;
+
+  opacity: 0;
+  visibility: visible;
+  transform: translateY(40px);
+  filter: blur(6px);
+  clip-path: inset(0 0 100% 0);
+
+  transition:
+    opacity 0.9s ease 0.2s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    filter 0.9s ease 0.2s,
+    clip-path 0.9s ease 0.2s;
+}
+
+.membership-title span {
+  display: inline-block;
+  color: var(--accent, #03ea04);
+  text-shadow: 0 0 15px var(--accent-soft, transparent);
+}
+
+.membership-subtitle {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  color: var(--text-muted, #999999);
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(25px);
+  filter: blur(3px);
+
+  transition:
+    opacity 0.9s ease 0.4s,
+    transform 0.9s ease 0.4s,
+    filter 0.9s ease 0.4s;
+}
+
+/* =========================================================
+   HEADER REVEAL - IMPORTANT FIX
+========================================================= */
+
+.membership-wrapper.in-view .membership-eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  letter-spacing: 4px;
+}
+
+.membership-wrapper.in-view .membership-title {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  clip-path: inset(-10% -10% -10% -10%);
+}
+
+.membership-wrapper.in-view .membership-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* =========================================================
+   BILLING SWITCH
+========================================================= */
+
+.membership-billing-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 0 auto 55px;
+  padding: 5px;
+
+  background: var(--bg-card, #111513);
+  border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition:
+    opacity 0.8s ease 0.3s,
+    transform 0.8s ease 0.3s,
+    background 0.4s ease;
+}
+
+.membership-wrapper.in-view .membership-billing-switch {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.membership-billing-switch button {
+  padding: 15px 28px;
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--text-muted, #999);
+
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.membership-billing-switch button:hover {
+  color: var(--text-main, #fff);
+}
+
+.membership-billing-switch button.active {
+  background: var(--accent, #03ea04);
+  color: #080a0b;
+  box-shadow: 0 5px 25px var(--accent-glow, transparent);
+}
+
+/* =========================================================
+   PLANS GRID
+========================================================= */
+
+.membership-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 330px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+
+  width: 100%;
+}
+
+/* =========================================================
+   MEMBERSHIP CARD
+========================================================= */
+
+.membership-plan-card {
+  position: relative;
+  min-width: 0;
+  min-height: 570px;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 40px 25px 35px;
+  box-sizing: border-box;
+
+  background: var(--bg-card, #111513);
+  border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+
+  overflow: visible;
+
+  opacity: 0;
+  transform: translateY(70px) scale(0.96);
+
+  transition:
+    opacity 0.8s ease var(--delay),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.membership-plan-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: var(--accent, #03ea04);
+  transition: width 0.5s ease;
+}
+
+.membership-plan-card:hover::before {
+  width: 100%;
+}
+
+.membership-wrapper.in-view .membership-plan-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.membership-wrapper.in-view .membership-plan-card:hover {
+  transform: translateY(-12px) scale(1.02);
+
+  border-color: var(--accent, #03ea04);
+
+  box-shadow:
+    0 25px 60px var(--shadow-color, rgba(0,0,0,0.4)),
+    0 0 25px var(--accent-soft, transparent);
+}
+
+.membership-plan-card.popular {
+  border-color: var(--accent, #03ea04);
+  box-shadow: 0 0 25px var(--accent-soft, transparent);
+}
+
+/* =========================================================
+   POPULAR BADGE
+========================================================= */
+
+.membership-popular-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  padding: 9px 14px;
+
+  background: var(--accent, #03ea04);
+  color: #080a0b;
+
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.membership-plan-card h3 {
+  display: block;
+  width: 100%;
+
+  margin: 0 0 30px;
+  padding: 0;
+
+  color: var(--text-main, #fff);
+
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-transform: uppercase;
+
+  overflow: visible;
+  overflow-wrap: break-word;
+
+  transition: color 0.4s ease;
+}
+
+.membership-plan-card:hover h3 {
+  color: var(--accent, #03ea04);
+}
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.membership-plan-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.membership-plan-price > span {
+  color: var(--accent, #03ea04);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.membership-plan-price strong {
+  color: var(--text-main, #fff);
+
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 900;
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+  transition: transform 0.4s ease;
+}
+
+.membership-plan-card:hover .membership-plan-price strong {
+  transform: scale(1.04);
+}
+
+.membership-plan-price small {
+  color: var(--text-muted, #999);
+  font-size: 13px;
+  margin-left: 3px;
+}
+
+/* =========================================================
+   SUBSCRIBE BUTTON
+========================================================= */
+
+.membership-plan-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 30px;
+
+  box-sizing: border-box;
+  border: 1px solid var(--accent, #03ea04);
+
+  background: var(--accent, #03ea04);
+  color: #080a0b;
+
+  font-size: 14px;
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition: all 0.4s ease;
+}
+
+.membership-plan-button:hover {
+  background: transparent;
+  color: var(--accent, #03ea04);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--accent-soft, transparent);
+}
+
+.membership-plan-button span {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.membership-plan-button:hover span {
+  transform: translateX(7px);
+}
+
+/* =========================================================
+   EQUIPMENT LIST
+========================================================= */
+
+.membership-plan-card ul {
+  display: block;
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.membership-plan-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px 0;
+
+  box-sizing: border-box;
+
+  color: var(--text-muted, #999);
+  font-size: 13px;
+  line-height: 1.6;
+
+  border-bottom: 1px solid var(--border-color, rgba(255,255,255,0.1));
+
+  overflow-wrap: anywhere;
+  transition: all 0.3s ease;
+}
+
+.membership-plan-card li p {
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+
+  overflow-wrap: anywhere;
+}
+
+.membership-plan-card li:hover {
+  color: var(--text-main, #fff);
+  padding-left: 5px;
+}
+
+.membership-plan-card li span {
+  flex-shrink: 0;
+
+  color: var(--accent, #03ea04);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+[data-theme="light"] .membership-plan-card {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .membership-billing-switch button.active,
+[data-theme="light"] .membership-plan-button,
+[data-theme="light"] .membership-popular-badge {
+  color: #080a0b;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+  .membership-plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 330px));
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .membership-wrapper {
+    padding: 75px 20px 85px;
+  }
+
+  .membership-header {
+    margin-bottom: 40px;
+  }
+
+  .membership-title {
+    font-size: clamp(30px, 7vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .membership-eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .membership-subtitle {
+    font-size: 15px;
+  }
+
+  .membership-billing-switch {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .membership-billing-switch button {
+    flex: 1;
+    padding: 13px 8px;
+    font-size: 12px;
+  }
+
+  .membership-plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .membership-plan-card {
+    min-height: auto;
+    height: auto;
+    padding: 35px 22px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .membership-wrapper {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .membership-title {
+    font-size: 30px;
+  }
+
+  .membership-plan-card {
+    padding: 32px 18px;
+  }
+
+  .membership-plan-card h3 {
+    font-size: 19px;
+  }
+
+  .membership-plan-price strong {
+    font-size: 42px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-wrapper *,
+  .membership-wrapper *::before,
+  .membership-wrapper *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .membership-wrapper .membership-eyebrow,
+  .membership-wrapper .membership-title,
+  .membership-wrapper .membership-subtitle,
+  .membership-wrapper .membership-billing-switch,
+  .membership-wrapper .membership-plan-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}

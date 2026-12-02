@@ -1,0 +1,283 @@
+/* =========================================================
+   FACILITIES SECTION
+========================================================= */
+
+.facilities-wrapper {
+  width: 100%;
+  padding: 70px 5% 80px;
+  background: var(--bg-main);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.facilities-container {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.facilities-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.facilities-eyebrow {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* =========================================================
+   NEON TITLE ("OUR FACILITIES")
+========================================================= */
+
+.facilities-title {
+  font-family: "Arial Black", "Helvetica", sans-serif;
+  font-size: clamp(42px, 6vw, 75px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0 auto 18px;
+  display: block;
+  text-align: center;
+  color: var(--accent);
+  text-shadow:
+    0 0 10px var(--accent-glow),
+    0 0 25px var(--accent-soft),
+    0 0 45px var(--accent-soft);
+  animation: facilitiesNeonPulse 3s ease-in-out infinite;
+}
+
+@keyframes facilitiesNeonPulse {
+  0%, 100% {
+    color: var(--accent);
+    opacity: 0.85;
+    text-shadow:
+      0 0 8px var(--accent-glow),
+      0 0 15px var(--accent-soft);
+  }
+  50% {
+    color: var(--accent);
+    opacity: 1;
+    text-shadow:
+      0 0 15px var(--accent-glow),
+      0 0 35px var(--accent-glow),
+      0 0 60px var(--accent-soft);
+  }
+}
+
+.facilities-subtitle {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   SHOWCASE (Expanding Panels)
+========================================================= */
+
+.facilities-showcase {
+  display: flex;
+  width: 100%;
+  height: 600px;
+  gap: 4px;
+}
+
+/* =========================================================
+   INDIVIDUAL PANEL
+========================================================= */
+
+.facility-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    flex 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease var(--delay),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+}
+
+.facilities-wrapper.in-view .facility-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.facility-panel:hover {
+  flex: 3.5;
+}
+
+/* =========================================================
+   BACKGROUND IMAGE & OVERLAY
+========================================================= */
+
+.facility-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.facility-panel:hover .facility-image {
+  transform: scale(1.1);
+}
+
+.facility-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.2) 60%,
+    rgba(0, 0, 0, 0.1)
+  );
+  transition: background 0.6s ease;
+}
+
+.facility-panel:hover .facility-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.4)
+  );
+}
+
+/* =========================================================
+   VERTICAL TEXT (Neon Outline)
+========================================================= */
+
+.facility-vertical-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.facility-vertical-title span {
+  color: transparent;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  -webkit-text-stroke: 1.5px var(--accent);
+  transition: -webkit-text-stroke 0.4s ease;
+}
+
+.facility-panel:hover .facility-vertical-title {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.9);
+}
+
+/* =========================================================
+   CONTENT (Text on Hover)
+========================================================= */
+
+.facility-content {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.4s ease 0.15s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.facility-panel:hover .facility-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.facility-content h3 {
+  color: #ffffff;
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.facility-content p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   DARKEN OTHER PANELS ON HOVER
+========================================================= */
+
+.facilities-showcase:has(.facility-panel:hover)
+  .facility-panel:not(:hover)
+  .facility-image {
+  filter: brightness(0.4);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .facilities-showcase {
+    height: 500px;
+  }
+}
+
+@media (max-width: 800px) {
+  .facilities-wrapper {
+    padding: 50px 20px 60px;
+  }
+
+  .facilities-title {
+    font-size: 38px;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  .facilities-showcase {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+
+  .facility-panel {
+    height: 350px;
+    flex: none !important;
+  }
+
+  .facility-vertical-title {
+    opacity: 0;
+  }
+
+  .facility-content {
+    opacity: 1;
+    transform: translateY(0);
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+}
