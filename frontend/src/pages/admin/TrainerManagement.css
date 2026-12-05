@@ -1,0 +1,949 @@
+/* =====================================
+   TRAINER MANAGEMENT MAIN
+===================================== */
+.trainer-management {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px;
+  box-sizing: border-box;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.trainer-management * {
+  box-sizing: border-box;
+}
+
+.trainer-management button,
+.trainer-management input,
+.trainer-management select,
+.trainer-management textarea {
+  font: inherit;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+.trainer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.trainer-header h1 {
+  font-size: 38px; /* Bara kiya */
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.trainer-header p {
+  margin: 0;
+  color: #d1d5db; /* Light grey taake clear parha jaye */
+  font-size: 18px; /* Bara kiya */
+}
+
+.trainer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* =====================================
+   GRID / LIST TOGGLE
+===================================== */
+.view-toggle {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  background: #090e0b;
+  border: 1px solid #24352a;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.view-toggle button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  color: #b8c2bb;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.view-toggle button:hover {
+  color: #03ea04;
+}
+
+.view-toggle button.active {
+  color: #03ea04;
+  background: #10271a;
+}
+
+/* =====================================
+   ADD TRAINER BUTTON
+===================================== */
+.btn-primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 26px;
+  border: none;
+  border-radius: 11px;
+  background: #03ea04;
+  color: #06150b;
+  font-size: 17px; /* Bara kiya */
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-primary:hover {
+  background: #03ea04;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+.trainer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 32px;
+}
+
+.t-stat-card {
+  min-height: 160px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column; /* Text neechay aayega */
+  align-items: flex-start;
+  gap: 16px;
+  background: #0a100c;
+  border: 1px solid #203629;
+  border-radius: 16px;
+  transition: 0.25s;
+}
+
+.t-stat-card:hover {
+  border-color: #03ea04;
+  transform: translateY(-3px);
+}
+
+.t-stat-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #10291a;
+  border: 1px solid #205b37;
+  border-radius: 13px;
+}
+
+.t-stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.t-stat-content p {
+  margin: 0;
+  color: #aeb8b1;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.t-stat-content h2 {
+  margin: 0;
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+.trainer-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) minmax(180px, 0.8fr) minmax(170px, 0.7fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.t-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+}
+
+.t-search-icon {
+  position: absolute;
+  left: 22px;
+  color: #7d8b83;
+  pointer-events: none;
+}
+
+.t-search input {
+  width: 100%;
+  height: 62px;
+  padding: 0 20px 0 60px;
+  color: white;
+  background: #0a100c;
+  border: 1px solid #24372a;
+  border-radius: 11px;
+  outline: none;
+  font-size: 17px; /* Clear font */
+}
+
+.t-search input:focus,
+.t-select:focus {
+  border-color: #03ea04;
+}
+
+.t-search input::placeholder {
+  color: #9ca3af; /* Light placeholder */
+  font-size: 16px;
+}
+
+.t-select {
+  width: 100%;
+  height: 62px;
+  padding: 0 18px;
+  background: #0a100c;
+  border: 1px solid #24372a;
+  border-radius: 11px;
+  color: white;
+  outline: none;
+  cursor: pointer;
+  font-size: 16px; /* Clear font */
+  font-weight: 500;
+}
+
+.t-select option {
+  background: #101913;
+  color: white;
+}
+
+/* =====================================
+   TRAINER GRID & CARD
+===================================== */
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.trainer-card {
+  display: block;
+  min-width: 0;
+  visibility: visible;
+  opacity: 1;
+  background: #0a100c;
+  border: 1px solid #203629;
+  border-radius: 16px;
+  padding: 24px;
+  transition: 0.3s;
+}
+
+.trainer-card:hover {
+  border-color: #03ea04;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* CARD TOP */
+.tc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.tc-avatar-wrapper {
+  position: relative;
+}
+
+.tc-avatar {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 22px; /* Initials bara kiya */
+  font-weight: 800;
+}
+
+.tc-status-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #0a100c;
+  border-radius: 50%;
+}
+
+.tc-status-dot.online { background: #03ea04; }
+.tc-status-dot.offline { background: #777f79; }
+
+.tc-top-right {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tc-badge {
+  padding: 6px 12px;
+  color: #03ea04;
+  background: #10291a;
+  border: 1px solid #205b37;
+  border-radius: 20px;
+  font-size: 13px; /* Bara kiya */
+  font-weight: 700;
+}
+
+.tc-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffc857;
+  font-size: 15px; /* Bara kiya */
+  font-weight: 700;
+}
+
+/* AVATAR COLORS */
+.bg-gold { background: #382d13; color: #ffc857; }
+.bg-purple { background: #302044; color: #c69aff; }
+.bg-orange { background: #392315; color: #ff9d57; }
+.bg-pink { background: #3c2030; color: #ff91bd; }
+.bg-green { background: #123823; color: #03ea04; }
+.bg-cyan { background: #10343a; color: #60d9ed; }
+.bg-yellow { background: #383213; color: #f6df59; }
+.bg-blue { background: #1a2946; color: #7eb1ff; }
+
+/* TRAINER INFORMATION */
+.tc-info {
+  margin-bottom: 22px;
+}
+
+.tc-info h3 {
+  color: #ffffff;
+  font-size: 24px; /* Name bara kiya */
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.tc-info p {
+  color: #9ca9a0;
+  font-size: 15px; /* Specialization clear kiya */
+  margin: 0;
+}
+
+/* MINI STATS */
+.tc-stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 18px 0;
+  margin-bottom: 20px;
+  border-top: 1px solid #23372a;
+  border-bottom: 1px solid #23372a;
+}
+
+.tc-stats-mini div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.tc-stats-mini span {
+  color: #9ca3af;
+  font-size: 14px; /* Label bara kiya */
+  font-weight: 500;
+}
+
+.tc-stats-mini strong {
+  color: white;
+  font-size: 18px; /* Value bari ki */
+  font-weight: 700;
+}
+
+/* COMMISSION */
+.tc-comm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tc-comm-header span {
+  color: #9ca9a0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tc-comm-header strong {
+  color: #03ea04;
+  font-size: 18px;
+}
+
+.tc-progress-bar {
+  height: 8px;
+  background: #1c2a20;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tc-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.tc-progress-fill.bg-gold { background: #ffc857; }
+.tc-progress-fill.bg-purple { background: #c69aff; }
+.tc-progress-fill.bg-orange { background: #ff9d57; }
+.tc-progress-fill.bg-pink { background: #ff91bd; }
+.tc-progress-fill.bg-green { background: #03ea04; }
+.tc-progress-fill.bg-cyan { background: #60d9ed; }
+.tc-progress-fill.bg-yellow { background: #f6df59; }
+.tc-progress-fill.bg-blue { background: #7eb1ff; }
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+.tc-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tc-btn {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #101b13;
+  border: 1px solid #294333;
+  border-radius: 8px;
+  color: #d5ded8;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tc-btn:hover {
+  color: #03ea04;
+  border-color: #03ea04;
+  background: #14291b;
+}
+
+.tc-btn.schedule {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px; /* Button text clear kiya */
+  font-weight: 600;
+}
+
+.tc-btn.icon-only {
+  width: 42px;
+  min-width: 42px;
+}
+
+/* MORE OPTIONS */
+.tc-menu-wrapper {
+  position: relative;
+}
+
+.trainer-dropdown {
+  position: absolute;
+  right: 0;
+  bottom: 50px;
+  width: 190px;
+  padding: 8px;
+  background: #111a14;
+  border: 1px solid #294333;
+  border-radius: 10px;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.trainer-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: #d5ded8;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px; /* Dropdown text bara kiya */
+  font-weight: 500;
+}
+
+.trainer-dropdown button:hover {
+  color: #03ea04;
+  background: #1b3022;
+}
+
+.trainer-dropdown .delete-option:hover {
+  color: #ff6969;
+  background: #391c1c;
+}
+
+/* =====================================
+   LIST VIEW
+===================================== */
+.trainer-grid.list {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.trainer-grid.list .trainer-card {
+  display: grid;
+  grid-template-columns: 0.7fr 1.5fr 1.5fr 1.5fr 1.2fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.trainer-grid.list .tc-top,
+.trainer-grid.list .tc-info,
+.trainer-grid.list .tc-stats-mini,
+.trainer-grid.list .tc-commission,
+.trainer-grid.list .tc-actions {
+  margin: 0;
+}
+
+.trainer-grid.list .tc-top {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.trainer-grid.list .tc-top-right {
+  align-items: flex-start;
+}
+
+.trainer-grid.list .tc-stats-mini {
+  border: none;
+  padding: 0;
+}
+
+.trainer-grid.list .tc-comm-header {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* EMPTY STATE */
+.no-trainers {
+  grid-column: 1 / -1;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8d9a91;
+  text-align: center;
+}
+
+.no-trainers h3 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.no-trainers p {
+  font-size: 16px;
+}
+
+/* =====================================
+   MODAL (POPUPS)
+===================================== */
+.trainer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+}
+
+.trainer-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #111a14;
+  border: 1px solid #294333;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.modal-heading h2 {
+  margin: 0 0 6px;
+  color: white;
+  font-size: 26px; /* Modal title bara kiya */
+  font-weight: 700;
+}
+
+.modal-heading p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #b8c5bc;
+  background: #1b2a20;
+  border: 1px solid #294333;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #03ea04;
+  border-color: #03ea04;
+}
+
+/* FORM */
+.trainer-modal form label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #d1d5db;
+  font-size: 15px; /* Label bara kiya */
+  font-weight: 600;
+}
+
+.trainer-modal form input,
+.trainer-modal form select,
+.trainer-modal form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  color: white;
+  background: #0a100c;
+  border: 1px solid #294333;
+  border-radius: 8px;
+  outline: none;
+  font-size: 16px; /* Input text bara kiya */
+}
+
+.trainer-modal form input:focus,
+.trainer-modal form select:focus,
+.trainer-modal form textarea:focus {
+  border-color: #03ea04;
+}
+
+.trainer-modal form input::placeholder,
+.trainer-modal form textarea::placeholder {
+  color: #738078;
+  font-size: 15px;
+}
+
+.trainer-modal form select option {
+  background: #111a14;
+}
+
+.trainer-modal form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.modal-submit {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 12px;
+  color: #06150b;
+  background: #03ea04;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px; /* Button text bara kiya */
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal-submit:hover {
+  background: #03ea04;
+}
+
+/* =====================================
+   TRAINER DETAILS & SCHEDULE
+===================================== */
+.trainer-detail-avatar {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto;
+  color: #42df83;
+  background: #143a26;
+  border: 2px solid #03ea04;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.detail-name {
+  margin: 10px 0;
+  text-align: center;
+  color: white;
+  font-size: 24px;
+}
+
+.detail-specialization {
+  color: #9ca9a0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.trainer-detail-info {
+  margin-top: 24px;
+  padding: 15px 20px;
+  background: #17221a;
+  border-radius: 10px;
+}
+
+.trainer-detail-info p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  margin: 0;
+  border-bottom: 1px solid #294333;
+  color: #d1d5db;
+  font-size: 15px; /* Detail text clear kiya */
+}
+
+.trainer-detail-info p:last-child {
+  border-bottom: none;
+}
+
+.trainer-detail-info p span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trainer-detail-info strong {
+  color: #03ea04;
+  font-size: 16px;
+}
+
+.trainer-schedule-info {
+  margin-top: 20px;
+}
+
+.trainer-schedule-info div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 5px;
+  border-bottom: 1px solid #294333;
+  font-size: 15px;
+}
+
+.trainer-schedule-info strong {
+  color: white;
+  font-size: 16px;
+}
+
+.trainer-schedule-info span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #03ea04;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* MESSAGE HISTORY */
+.message-history {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #294333;
+}
+
+.message-history h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.message-history > p {
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+.message-item {
+  padding: 14px;
+  margin-top: 10px;
+  background: #19271e;
+  border: 1px solid #294333;
+  border-radius: 9px;
+}
+
+.message-item p {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message-item small {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+@media (max-width: 1200px) {
+  .trainer-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trainer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trainer-grid.list .trainer-card {
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+  }
+
+  .trainer-grid.list .tc-commission,
+  .trainer-grid.list .tc-actions {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .trainer-management {
+    padding: 20px 15px;
+  }
+
+  .trainer-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trainer-header h1 {
+    font-size: 30px;
+  }
+
+  .trainer-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .trainer-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-grid.list .trainer-card {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-grid.list .tc-top,
+  .trainer-grid.list .tc-info,
+  .trainer-grid.list .tc-stats-mini,
+  .trainer-grid.list .tc-commission,
+  .trainer-grid.list .tc-actions {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .trainer-stats {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .t-stat-card {
+    min-height: 105px;
+    padding: 18px;
+  }
+
+  .trainer-header-actions {
+    gap: 10px;
+  }
+
+  .view-toggle button {
+    padding: 11px;
+    font-size: 15px;
+  }
+
+  .btn-primary {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .trainer-modal {
+    padding: 20px;
+  }
+
+  .form-two-columns {
+    grid-template-columns: 1fr;
+  }
+}

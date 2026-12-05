@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.notification-card {
+  background-color: #0a0f0c; /* Dark greenish black */
+  border-radius: 16px;
+  border: 1px solid #1f2e24;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  padding: 30px;
+  width: 100%;
+  max-width: 850px;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thoda sa glow form ke corner mein */
+.notification-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(74,222,128,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Header Section */
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1f2e24;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.title-icon {
+  width: 45px;
+  height: 45px;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4ade80;
+}
+
+.header-title h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.status-badge {
+  font-size: 12px;
+  color: #4ade80;
+  font-weight: 600;
+  background: rgba(74, 222, 128, 0.1);
+  padding: 2px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #1f2e24;
+  background-color: #0f1712;
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-enable:hover {
+  border-color: #4ade80;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.05);
+}
+
+.btn-disable:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* List Section */
+.notification-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 15px;
+  border-bottom: 1px solid #1f2e24;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.notification-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+  padding-bottom: 5px;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ✅ ICON BOX */
+.item-icon-box {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #0f1712;
+  border: 1px solid #1f2e24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* ✅ SVG Icon Size Fix */
+.item-icon-box svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2px;
+}
+
+/* Jab Toggle ON ho toh icon green ho jaye */
+.item-icon-box.active-icon {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+}
+
+.item-text h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.item-text p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ================= CUSTOM TOGGLE SWITCH ================= */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #1f2e24;
+  transition: .4s;
+  border-radius: 34px;
+  border: 1px solid #2a3f33;
+}
+
+/* Slider Circle */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #6b7280;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+/* ✅ JAB ON HO (Checked) */
+input:checked + .slider {
+  background-color: rgba(74, 222, 128, 0.2);
+  border-color: #4ade80;
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+  background-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .notification-card { padding: 20px; }
+  .notification-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .notification-item { padding: 15px 0; }
+  .item-icon-box { display: none; } /* Mobile par icons hide kar diye taaki space bache */
+}
+
+
+
+/* =================================
+   NOTIFICATION THEME OVERRIDES
+================================= */
+
+.settings-layout {
+  --notification-accent: var(--settings-accent, #03ea04);
+  --notification-bg: #0a0f0c;
+  --notification-card: #111a14;
+  --notification-hover: #19251c;
+  --notification-text: #ffffff;
+  --notification-muted: #a1aaa3;
+  --notification-border: #29352c;
+  --notification-input: #0d1510;
+}
+
+.settings-layout.settings-light-mode {
+  --notification-bg: #ffffff;
+  --notification-card: #f5f7f5;
+  --notification-hover: #e9eee9;
+  --notification-text: #172019;
+  --notification-muted: #667168;
+  --notification-border: #dce3dc;
+  --notification-input: #ffffff;
+}
+
+/* Main card */
+.settings-layout .notification-card {
+  background: var(--notification-card);
+  color: var(--notification-text);
+  border-color: var(--notification-border);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.settings-layout .notification-card h1,
+.settings-layout .notification-card h2,
+.settings-layout .notification-card h3,
+.settings-layout .notification-card h4,
+.settings-layout .notification-card strong {
+  color: var(--notification-text);
+}
+
+.settings-layout .notification-card p,
+.settings-layout .notification-card small,
+.settings-layout .notification-card label {
+  color: var(--notification-muted);
+}
+
+/* Notification items */
+.settings-layout .notification-item {
+  background: var(--notification-bg);
+  border-color: var(--notification-border);
+  color: var(--notification-text);
+}
+
+.settings-layout .notification-item:hover {
+  background: var(--notification-hover);
+}
+
+/* Icons */
+.settings-layout .notification-icon {
+  color: var(--notification-accent);
+  background: color-mix(in srgb, var(--notification-accent) 12%, transparent);
+}
+
+/* Status */
+.settings-layout .notification-status,
+.settings-layout .status-badge {
+  color: var(--notification-accent);
+  background: color-mix(in srgb, var(--notification-accent) 12%, transparent);
+}
+
+/* Buttons */
+.settings-layout .notification-card button {
+  transition: all 0.3s ease;
+}
+
+.settings-layout .notification-card .btn-primary,
+.settings-layout .notification-card .btn-action {
+  background: var(--notification-accent);
+  border-color: var(--notification-accent);
+  color: #071008;
+}
+
+.settings-layout .notification-card .btn-primary:hover,
+.settings-layout .notification-card .btn-action:hover {
+  filter: brightness(1.1);
+}
+
+.settings-layout .notification-card .btn-outline {
+  background: transparent;
+  border-color: var(--notification-border);
+  color: var(--notification-text);
+}
+
+.settings-layout .notification-card .btn-outline:hover {
+  border-color: var(--notification-accent);
+  color: var(--notification-accent);
+}
+
+/* Toggle */
+.settings-layout .notification-card .toggle-switch input:checked + .slider {
+  background: var(--notification-accent);
+}
+
+.settings-layout .notification-card .slider {
+  background: var(--notification-border);
+}
+
+/* Inputs */
+.settings-layout .notification-card input,
+.settings-layout .notification-card select {
+  background: var(--notification-input);
+  color: var(--notification-text);
+  border-color: var(--notification-border);
+}
+
+/* Notification Toggle Theme Fix */
+
+.settings-layout .notification-card .toggle-switch .slider {
+  background-color: #68736b !important;
+  transition: 0.3s ease;
+}
+
+.settings-layout .notification-card .toggle-switch input:checked + .slider {
+  background-color: var(--settings-accent, #03ea04) !important;
+}
+
+.settings-layout.settings-light-mode
+.notification-card .toggle-switch .slider {
+  background-color: #cbd2cc !important;
+}
+
+.settings-layout.settings-light-mode
+.notification-card .toggle-switch input:checked + .slider {
+  background-color: var(--settings-accent, #03ea04) !important;
+}
+
+.settings-layout .notification-card .toggle-switch .slider::before {
+  background-color: #ffffff !important;
+}

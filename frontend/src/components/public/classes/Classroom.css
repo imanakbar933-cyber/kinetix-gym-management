@@ -1,0 +1,315 @@
+/* src/components/ClassroomContent.css */
+
+/* ============================================
+   SECTION
+   ============================================ */
+.classroomcontent-section {
+  position: relative;
+  background: var(--bg-main);
+  color: var(--text-main);
+  padding: 100px 60px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.classroomcontent-section::before {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(
+    circle,
+    var(--accent-soft) 0%,
+    transparent 70%
+  );
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.classroomcontent-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.classroomcontent-header {
+  text-align: center;
+  margin-bottom: 70px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.classroomcontent-subtitle {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
+  text-shadow: 0 0 30px var(--accent-glow);
+}
+
+.classroomcontent-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--text-main);
+  margin: 0 0 20px 0;
+  text-transform: uppercase;
+}
+
+.classroomcontent-highlight {
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-glow);
+}
+
+.classroomcontent-description {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ============================================
+   GRID — 3 COLUMNS (FORCE)
+   ============================================ */
+.classroomcontent-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 30px !important;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* ============================================
+   CLASS CARD
+   ============================================ */
+.classcard {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.classcard:hover {
+  border-color: var(--accent-glow);
+  box-shadow:
+    0 25px 60px var(--accent-soft),
+    0 0 0 1px var(--accent-glow);
+  background: var(--bg-elevated);
+}
+
+.classcard-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ============================================
+   IMAGE
+   ============================================ */
+.classcard-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-main);
+}
+
+.classcard-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.classcard:hover .classcard-image {
+  transform: scale(1.08);
+}
+
+.classcard-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(10, 10, 10, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+.classcard-body {
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.classcard-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.25;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.classcard:hover .classcard-title {
+  color: var(--accent);
+}
+
+.classcard-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.classcard:hover .classcard-desc {
+  color: var(--text-main);
+}
+
+/* ============================================
+   READ MORE
+   ============================================ */
+.classcard-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.classcard-readmore svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.classcard:hover .classcard-readmore {
+  color: var(--accent);
+  filter: brightness(1.15);
+}
+
+.classcard:hover .classcard-readmore svg {
+  transform: translateX(8px);
+}
+
+/* ============================================
+   LIGHT THEME FINE-TUNING
+   ============================================ */
+[data-theme="light"] .classcard-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+[data-theme="light"] .classcard {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+[data-theme="light"] .classcard:hover {
+  box-shadow:
+    0 25px 60px rgba(3, 234, 4, 0.15),
+    0 0 0 1px var(--accent-glow);
+}
+
+/* ============================================
+   CUSTOM THEME — card background slightly elevated
+   ============================================ */
+[data-theme="custom"] .classcard {
+  background: var(--bg-card);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .classroomcontent-section {
+    padding: 80px 40px;
+  }
+
+  .classroomcontent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+
+  .classroomcontent-title {
+    font-size: 2.6rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .classroomcontent-section {
+    padding: 60px 20px;
+  }
+
+  .classroomcontent-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .classroomcontent-title {
+    font-size: 1.9rem;
+    letter-spacing: -1px;
+  }
+
+  .classroomcontent-description {
+    font-size: 0.95rem;
+  }
+
+  .classroomcontent-header {
+    margin-bottom: 50px;
+  }
+
+  .classcard-body {
+    padding: 24px 22px 22px;
+  }
+
+  .classcard-title {
+    font-size: 1.15rem;
+  }
+
+  .classcard-desc {
+    font-size: 0.88rem;
+  }
+}
