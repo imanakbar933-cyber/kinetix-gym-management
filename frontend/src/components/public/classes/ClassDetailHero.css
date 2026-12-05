@@ -1,0 +1,249 @@
+/* src/components/ClassDetailHero.css */
+
+/* ============================================
+   SECTION — Hero
+   ============================================ */
+.classdetailhero-section {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  background: #000;
+}
+
+/* ============================================
+   🖼️ BACKGROUND IMAGE — Slow Zoom
+   ============================================ */
+.classdetailhero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+  z-index: 0;
+  animation: classHeroZoom 25s ease-in-out infinite;
+}
+
+@keyframes classHeroZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   🌑 Dark Overlay
+   ============================================ */
+.classdetailhero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.classdetailhero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* ============================================
+   TITLE — always white (image ke upar)
+   ============================================ */
+.classdetailhero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 900px;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.classdetailhero-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.9);
+}
+
+.classdetailhero-link {
+  color: #d0d0d0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.classdetailhero-link:hover {
+  color: var(--accent);
+}
+
+.classdetailhero-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transition: width 0.3s ease;
+}
+
+.classdetailhero-link:hover::after {
+  width: 100%;
+}
+
+.classdetailhero-sep {
+  color: #8a8a8a;
+  font-weight: 400;
+}
+
+.classdetailhero-current {
+  color: var(--accent);
+  font-weight: 800;
+  text-shadow:
+    0 0 15px var(--accent-glow),
+    0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================
+   LIGHT THEME — overlay thoda aur dark
+   (white text clearly visible rahe)
+   ============================================ */
+[data-theme="light"] .classdetailhero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.7) 40%,
+    rgba(0, 0, 0, 0.4) 70%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+[data-theme="light"] .classdetailhero-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.95),
+    0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================
+   CUSTOM THEME — title white, accent breadcrumb
+   ============================================ */
+[data-theme="custom"] .classdetailhero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    rgba(0, 0, 0, 0.35) 70%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+[data-theme="custom"] .classdetailhero-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 4px 20px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="custom"] .classdetailhero-current {
+  color: var(--accent, #03ea04) !important;
+  text-shadow:
+    0 0 15px var(--accent-glow),
+    0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .classdetailhero-section {
+    height: 420px;
+  }
+
+  .classdetailhero-container {
+    padding: 0 40px;
+  }
+
+  .classdetailhero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .classdetailhero-section {
+    height: 350px;
+  }
+
+  .classdetailhero-container {
+    padding: 0 24px;
+    gap: 12px;
+  }
+
+  .classdetailhero-title {
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+  }
+
+  .classdetailhero-breadcrumb {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+  }
+
+  .classdetailhero-overlay {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .classdetailhero-bg {
+    animation: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .classdetailhero-section {
+    height: 300px;
+  }
+
+  .classdetailhero-title {
+    font-size: 1.7rem;
+  }
+
+  .classdetailhero-breadcrumb {
+    font-size: 0.65rem;
+  }
+}

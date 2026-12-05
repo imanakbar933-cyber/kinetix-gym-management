@@ -1,0 +1,202 @@
+/* =========================================
+   MAIN HEADLINES SECTION
+========================================= */
+
+.headlines-section {
+  width: 100%;
+  background-color: var(--bg-main);
+  overflow: hidden;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  margin: 0;
+  transition: background-color 0.4s ease;
+}
+
+/* =========================================
+   HEADLINES ROW
+========================================= */
+
+.headlines-row {
+  width: 100%;
+  height: 80px;
+  background-color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+}
+
+.headlines-row:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* =========================================
+   SECOND ROW
+========================================= */
+
+.row-two {
+  margin-top: 25px;
+}
+
+/* =========================================
+   MARQUEE TRACK
+========================================= */
+
+.headlines-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  gap: 38px;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+/* =========================================
+   TEXT STYLES
+   ========================================== */
+
+.white-text {
+  color: var(--text-main);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.4s ease;
+}
+
+.green-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s ease,
+    -webkit-text-stroke 0.3s ease;
+}
+
+/* =========================================
+   TEXT HOVER
+========================================= */
+
+.headlines-row:hover .white-text,
+.headlines-row:hover .green-text {
+  transform: scale(1.05);
+}
+
+.headlines-row:hover .green-text {
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+/* =========================================
+   DUMBBELL ICON
+========================================= */
+
+.dumbbell-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  pointer-events: none;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* =========================================
+   DUMBBELL HOVER
+========================================= */
+
+.headlines-row:hover .dumbbell-icon {
+  transform: scale(1.1) rotate(-10deg);
+  filter:
+    drop-shadow(0 0 6px var(--accent-glow))
+    drop-shadow(0 0 12px var(--accent-glow));
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================== */
+
+.row-one .headlines-track {
+  animation: moveLeft 30s linear infinite;
+}
+
+.row-two .headlines-track {
+  animation: moveRight 30s linear infinite;
+}
+
+@keyframes moveLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes moveRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* =========================================
+   LIGHT THEME FINE-TUNING
+   ========================================== */
+[data-theme="light"] .headlines-row {
+  background-color: #e8e8e8;
+}
+[data-theme="light"] .headlines-row:hover {
+  background-color: #d8d8d8;
+}
+[data-theme="light"] .white-text {
+  color: #111 !important;
+}
+[data-theme="light"] .green-text {
+  -webkit-text-stroke: 1.5px var(--accent);
+  color: transparent;
+}
+
+/* =========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .headlines-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .headlines-row {
+    height: 65px;
+  }
+
+  .row-two {
+    margin-top: 18px;
+  }
+
+  .white-text,
+  .green-text {
+    font-size: 23px;
+  }
+
+  .green-text {
+    -webkit-text-stroke: 1px var(--accent);
+  }
+
+  .dumbbell-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .headlines-track {
+    gap: 25px;
+  }
+}

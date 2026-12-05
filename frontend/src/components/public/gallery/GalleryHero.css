@@ -1,0 +1,246 @@
+/* src/components/GalleryHero.css */
+
+/* ============================================
+   SECTION
+   ============================================ */
+.galleryhero-section {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  background: #000;
+}
+
+/* ============================================
+   🖼️ BACKGROUND IMAGE — Slow Zoom
+   ============================================ */
+.galleryhero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("/gym-assets/Gallery.jpg");
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+  z-index: 0;
+  animation: galleryHeroZoom 25s ease-in-out infinite;
+}
+
+@keyframes galleryHeroZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   🌑 Dark Overlay
+   ============================================ */
+.galleryhero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.galleryhero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* ============================================
+   TITLE — always white (image ke upar)
+   ============================================ */
+.galleryhero-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin: 0;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.galleryhero-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.9);
+}
+
+.galleryhero-link {
+  color: #d0d0d0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.galleryhero-link:hover {
+  color: var(--accent);
+}
+
+.galleryhero-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transition: width 0.3s ease;
+}
+
+.galleryhero-link:hover::after {
+  width: 100%;
+}
+
+.galleryhero-sep {
+  color: #8a8a8a;
+  font-weight: 400;
+}
+
+.galleryhero-current {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ============================================
+   LIGHT THEME — overlay thoda aur dark
+   ============================================ */
+[data-theme="light"] .galleryhero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    rgba(0, 0, 0, 0.38) 70%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+[data-theme="light"] .galleryhero-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.95),
+    0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================
+   CUSTOM THEME — title white, breadcrumb accent
+   ============================================ */
+[data-theme="custom"] .galleryhero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.33) 70%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+[data-theme="custom"] .galleryhero-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 4px 20px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="custom"] .galleryhero-current {
+  color: var(--accent, #03ea04) !important;
+  text-shadow:
+    0 0 15px var(--accent-glow),
+    0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .galleryhero-section {
+    height: 450px;
+  }
+
+  .galleryhero-container {
+    padding: 0 40px;
+  }
+
+  .galleryhero-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .galleryhero-section {
+    height: 380px;
+  }
+
+  .galleryhero-container {
+    padding: 0 24px;
+    gap: 12px;
+  }
+
+  .galleryhero-title {
+    font-size: 2.5rem;
+  }
+
+  .galleryhero-breadcrumb {
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+  }
+
+  .galleryhero-overlay {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .galleryhero-bg {
+    animation: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .galleryhero-section {
+    height: 320px;
+  }
+
+  .galleryhero-title {
+    font-size: 2rem;
+  }
+
+  .galleryhero-breadcrumb {
+    font-size: 0.75rem;
+  }
+}

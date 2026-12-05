@@ -1,0 +1,1407 @@
+
+/* =========================================
+   KINETIX DIET PLAN - PREMIUM NEON THEME
+========================================= */
+
+.dp-page {
+  --dp-green: #03ea04;
+  --dp-bg: #090d09;
+  --dp-card: #131913;
+  --dp-border: #293429;
+  --dp-muted: #a0aaa0;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 5%;
+  background: var(--dp-bg);
+  color: #fff;
+  font-family: inherit;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.dp-page *,
+.dp-page *::before,
+.dp-page *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.dp-header {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  text-align: center;
+  animation: dpFadeUp .8s ease both;
+}
+
+.dp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--dp-green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.dp-header h1 {
+  margin: 20px 0 15px;
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: 1.08;
+  font-weight: 950;
+  letter-spacing: -2px;
+}
+
+.dp-header h1 span {
+  color: var(--dp-green);
+  text-shadow: 0 0 25px #03ea0435;
+}
+
+.dp-header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--dp-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.dp-layout {
+  display: grid;
+  grid-template-columns: 1.55fr .85fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.dp-form-card,
+.dp-info-card {
+  background: var(--dp-card);
+  border: 1px solid var(--dp-border);
+  border-radius: 15px;
+  transition: .35s ease;
+}
+
+.dp-form-card:hover,
+.dp-info-card:hover {
+  border-color: #03ea0470;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.dp-form-card {
+  padding: 35px;
+}
+
+.dp-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 32px;
+}
+
+.dp-heading-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--dp-green);
+  background: #03ea0415;
+  border: 1px solid #03ea0450;
+  border-radius: 12px;
+}
+
+.dp-card-heading > div:last-child > span {
+  color: var(--dp-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dp-card-heading h2 {
+  margin: 4px 0 0;
+  font-size: 25px;
+  font-weight: 850;
+}
+
+/* FORM */
+
+.dp-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.dp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dp-field label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e4eae4;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dp-field label svg {
+  color: var(--dp-green);
+}
+
+.dp-field input,
+.dp-field select {
+  width: 100%;
+  height: 55px;
+  padding: 0 15px;
+  color: #fff;
+  background: #0b100b;
+  border: 1px solid #303b30;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: .3s ease;
+}
+
+.dp-field input::placeholder {
+  color: #778077;
+}
+
+.dp-field select option {
+  color: #fff;
+  background: #111811;
+}
+
+.dp-field input:focus,
+.dp-field select:focus {
+  border-color: var(--dp-green);
+  box-shadow: 0 0 0 3px #03ea0418;
+}
+
+.dp-full-field {
+  grid-column: 1 / -1;
+}
+
+/* FORM BUTTONS */
+
+.dp-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.dp-form-actions button {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .7px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.dp-calculate-btn {
+  flex: 1;
+  color: #061006;
+  background: var(--dp-green);
+  border: 1px solid var(--dp-green);
+}
+
+.dp-calculate-btn:hover {
+  color: var(--dp-green);
+  background: transparent;
+  box-shadow: 0 0 25px #03ea0430;
+  transform: translateY(-3px);
+}
+
+.dp-reset-btn {
+  color: #d5ddd5;
+  background: transparent;
+  border: 1px solid #465046;
+}
+
+.dp-reset-btn:hover {
+  color: var(--dp-green);
+  border-color: var(--dp-green);
+}
+
+/* INFO CARD */
+
+.dp-info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px;
+  background:
+    radial-gradient(circle at 90% 10%, #03ea041b, transparent 40%),
+    #131913;
+}
+
+.dp-info-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  color: var(--dp-green);
+  background: #03ea0418;
+  border: 1px solid #03ea0450;
+  border-radius: 13px;
+}
+
+.dp-info-card > span {
+  color: var(--dp-green);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.dp-info-card h2 {
+  margin: 15px 0;
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.dp-info-card > p {
+  color: var(--dp-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.dp-info-points {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.dp-info-points > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4ddd4;
+  font-size: 14px;
+}
+
+.dp-info-points svg {
+  flex-shrink: 0;
+  color: var(--dp-green);
+}
+
+.dp-info-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--dp-border);
+  color: var(--dp-green);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+/* COMMON SECTION HEADING */
+
+.dp-section-heading {
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.dp-section-heading > span {
+  color: var(--dp-green);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2.5px;
+}
+
+.dp-section-heading h2 {
+  margin: 13px 0 10px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  font-weight: 950;
+}
+
+.dp-section-heading h2 strong {
+  color: var(--dp-green);
+}
+
+.dp-section-heading p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--dp-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* RESULTS */
+
+.dp-results {
+  margin-top: 75px;
+  animation: dpFadeUp .8s ease both;
+}
+
+@keyframes dpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CALORIE CARD */
+
+.dp-calorie-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 35px 40px;
+  margin-bottom: 22px;
+  background:
+    radial-gradient(circle at 85% 50%, #03ea0425, transparent 35%),
+    #141b14;
+  border: 1px solid #03ea0455;
+  border-radius: 13px;
+  transition: .35s ease;
+}
+
+.dp-calorie-card:hover {
+  border-color: var(--dp-green);
+  box-shadow: 0 0 30px #03ea0415;
+}
+
+.dp-calorie-card > div:first-child > span {
+  color: var(--dp-green);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.dp-calorie-card h3 {
+  margin: 10px 0;
+  font-size: clamp(45px, 6vw, 65px);
+  line-height: 1.15;
+  font-weight: 950;
+}
+
+.dp-calorie-card h3 small {
+  color: var(--dp-green);
+  font-size: 19px;
+}
+
+.dp-calorie-card p {
+  margin: 0;
+  color: var(--dp-muted);
+  font-size: 15px;
+}
+
+.dp-calorie-icon {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--dp-green);
+  background: #03ea0415;
+  border: 1px solid #03ea0450;
+  border-radius: 50%;
+}
+
+/* MACRO CARDS */
+
+.dp-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.dp-macro-card {
+  padding: 25px 21px;
+  background: var(--dp-card);
+  border: 1px solid var(--dp-border);
+  border-radius: 11px;
+  transition: .35s ease;
+}
+
+.dp-macro-card:hover {
+  transform: translateY(-6px);
+  border-color: #03ea0470;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.dp-macro-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  background: #03ea0415;
+  border-radius: 9px;
+  color: var(--dp-green);
+}
+
+.dp-macro-card.carbs .dp-macro-icon {
+  color: #50a7ff;
+  background: #50a7ff15;
+}
+
+.dp-macro-card.fats .dp-macro-icon {
+  color: #e6bd55;
+  background: #e6bd5515;
+}
+
+.dp-macro-card.water .dp-macro-icon {
+  color: #51c9ee;
+  background: #51c9ee15;
+}
+
+.dp-macro-card > span {
+  display: block;
+  color: #a9b3a9;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.dp-macro-card h3 {
+  margin: 10px 0 5px;
+  color: var(--dp-green);
+  font-size: 36px;
+  font-weight: 950;
+}
+
+.dp-macro-card.carbs h3 {
+  color: #50a7ff;
+}
+
+.dp-macro-card.fats h3 {
+  color: #e6bd55;
+}
+
+.dp-macro-card.water h3 {
+  color: #51c9ee;
+}
+
+.dp-macro-card p {
+  margin: 0;
+  color: var(--dp-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* BODY INFO */
+
+.dp-body-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.dp-body-info > div {
+  padding: 23px;
+  background: var(--dp-card);
+  border: 1px solid var(--dp-border);
+  border-radius: 10px;
+  transition: .3s ease;
+}
+
+.dp-body-info > div:hover {
+  border-color: #03ea0470;
+  transform: translateY(-4px);
+}
+
+.dp-body-info span {
+  color: var(--dp-muted);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.dp-body-info h3 {
+  margin: 10px 0 0;
+  color: var(--dp-green);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.dp-body-info h3 small {
+  color: #9ba49b;
+  font-size: 13px;
+}
+
+/* MEAL SECTION */
+
+.dp-meal-section,
+.dp-protein-section {
+  margin-top: 65px;
+}
+
+.dp-meal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.dp-meal-card {
+  padding: 27px;
+  background: linear-gradient(145deg, #171e17, #101410);
+  border: 1px solid #303b30;
+  border-radius: 12px;
+  transition: .4s ease;
+}
+
+.dp-meal-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dp-green);
+  box-shadow: 0 12px 35px #03ea0412;
+}
+
+.dp-meal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dp-meal-number {
+  color: #03ea0435;
+  font-size: 40px;
+  font-weight: 950;
+}
+
+.dp-meal-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--dp-green);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.dp-meal-label {
+  display: block;
+  margin-top: 12px;
+  color: var(--dp-green);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.dp-meal-card h3 {
+  margin: 8px 0;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.dp-meal-description {
+  min-height: 55px;
+  margin: 0;
+  color: var(--dp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FOOD LIST */
+
+.dp-food-list {
+  margin-top: 22px;
+}
+
+.dp-food-list > span {
+  display: block;
+  margin-bottom: 13px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.dp-food-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #c4cec4;
+  font-size: 14px;
+}
+
+.dp-food-list svg {
+  flex-shrink: 0;
+  color: var(--dp-green);
+}
+
+.dp-meal-divider {
+  height: 1px;
+  margin: 20px 0;
+  background: #303a30;
+}
+
+/* MEAL CALORIES */
+
+.dp-meal-calories {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--dp-green);
+}
+
+.dp-meal-calories strong {
+  font-size: 25px;
+  font-weight: 950;
+}
+
+.dp-meal-calories span {
+  color: #929c92;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+/* MEAL MACROS */
+
+.dp-meal-macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dp-meal-macros > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 7px;
+  background: #0b100b;
+  border: 1px solid #293329;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.dp-meal-macros span {
+  color: #9ba69b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.dp-meal-macros strong {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* MEAL TOTAL */
+
+.dp-meal-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 23px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 90% 30%, #03ea041c, transparent 45%),
+    #141a14;
+  border: 1px solid #03ea0450;
+  border-radius: 12px;
+}
+
+.dp-meal-total > div:first-child > span {
+  color: var(--dp-green);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.dp-meal-total h3 {
+  margin: 7px 0 0;
+  font-size: 32px;
+  font-weight: 950;
+}
+
+.dp-total-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.dp-total-macros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dp-total-macros span {
+  color: var(--dp-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dp-total-macros strong {
+  color: var(--dp-green);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* PROTEIN FOOD GUIDE */
+
+.dp-protein-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.dp-protein-card {
+  padding: 24px;
+  background: var(--dp-card);
+  border: 1px solid var(--dp-border);
+  border-radius: 11px;
+  transition: .35s ease;
+}
+
+.dp-protein-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--dp-green);
+  box-shadow: 0 10px 30px #0005;
+}
+
+.dp-protein-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dp-green);
+}
+
+.dp-protein-card-top span {
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.dp-protein-card h3 {
+  margin: 20px 0 15px;
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.dp-protein-value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.dp-protein-value strong {
+  color: var(--dp-green);
+  font-size: 32px;
+  font-weight: 950;
+}
+
+.dp-protein-value span {
+  color: var(--dp-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dp-protein-bar {
+  height: 7px;
+  overflow: hidden;
+  background: #293329;
+  border-radius: 20px;
+}
+
+.dp-protein-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #03a804, #03ea04);
+  border-radius: 20px;
+  transition: width .8s ease;
+}
+
+/* WATER TRACKER */
+
+.dp-water-section {
+  margin-top: 60px;
+  padding: 35px;
+  background:
+    radial-gradient(circle at 90% 20%, #51c9ee12, transparent 40%),
+    #131913;
+  border: 1px solid #34444a;
+  border-radius: 13px;
+}
+
+.dp-water-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dp-water-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #51c9ee;
+  background: #51c9ee15;
+  border: 1px solid #51c9ee50;
+  border-radius: 11px;
+}
+
+.dp-water-heading > div:last-child > span {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.dp-water-heading h2 {
+  margin: 5px 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 900;
+}
+
+.dp-water-heading p {
+  margin: 0;
+  color: var(--dp-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dp-water-progress {
+  margin-top: 30px;
+}
+
+.dp-water-progress-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.dp-water-progress-text span {
+  color: #aab5aa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dp-water-progress-text strong {
+  color: #51c9ee;
+  font-size: 17px;
+}
+
+.dp-water-progress-track {
+  height: 10px;
+  overflow: hidden;
+  background: #26383e;
+  border-radius: 20px;
+}
+
+.dp-water-progress-track > div {
+  height: 100%;
+  background: linear-gradient(90deg, #1488bd, #51c9ee);
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.dp-water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.dp-water-glass {
+  width: 58px;
+  height: 67px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  color: #66808a;
+  background: #0b1215;
+  border: 1px solid #34434a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.dp-water-glass span {
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dp-water-glass.active {
+  color: #51c9ee;
+  background: #51c9ee18;
+  border-color: #51c9ee;
+  box-shadow: 0 0 15px #51c9ee20;
+}
+
+.dp-water-glass:hover {
+  transform: translateY(-4px);
+  border-color: #51c9ee;
+}
+
+.dp-water-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #34434a;
+}
+
+.dp-water-footer > strong {
+  color: #51c9ee;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.dp-water-footer > span {
+  flex: 1;
+  color: var(--dp-muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.dp-water-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: #51c9ee;
+  background: transparent;
+  border: 1px solid #51c9ee;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.dp-water-footer button:hover {
+  color: #071014;
+  background: #51c9ee;
+}
+
+/* DISCLAIMER */
+
+.dp-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 22px;
+  background: #d8b65c0b;
+  border: 1px solid #d8b65c30;
+  border-left: 4px solid #d8b65c;
+  border-radius: 7px;
+}
+
+.dp-disclaimer > svg {
+  flex-shrink: 0;
+  color: #d8b65c;
+  margin-top: 3px;
+}
+
+.dp-disclaimer p {
+  margin: 0;
+  color: #b5bdb5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .dp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dp-info-card {
+    min-height: 350px;
+  }
+
+  .dp-macro-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dp-page {
+    padding: 35px 20px;
+  }
+
+  .dp-header {
+    margin-bottom: 35px;
+  }
+
+  .dp-header h1 {
+    font-size: 43px;
+  }
+
+  .dp-form-card,
+  .dp-info-card {
+    padding: 25px;
+  }
+
+  .dp-body-info {
+    grid-template-columns: 1fr;
+  }
+
+  .dp-protein-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dp-meal-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dp-water-section {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dp-page {
+    padding: 28px 14px;
+  }
+
+  .dp-header h1 {
+    font-size: 35px;
+  }
+
+  .dp-header p {
+    font-size: 14px;
+  }
+
+  .dp-input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dp-full-field {
+    grid-column: auto;
+  }
+
+  .dp-form-card,
+  .dp-info-card {
+    padding: 20px 16px;
+  }
+
+  .dp-form-actions {
+    flex-direction: column;
+  }
+
+  .dp-form-actions button {
+    width: 100%;
+  }
+
+  .dp-calorie-card {
+    padding: 25px 18px;
+  }
+
+  .dp-calorie-card h3 {
+    font-size: 42px;
+  }
+
+  .dp-calorie-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .dp-macro-grid {
+    gap: 10px;
+  }
+
+  .dp-macro-card {
+    padding: 17px 13px;
+  }
+
+  .dp-macro-card h3 {
+    font-size: 29px;
+  }
+
+  .dp-body-info h3 {
+    font-size: 27px;
+  }
+
+  .dp-meal-grid,
+  .dp-protein-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dp-meal-card {
+    padding: 21px;
+  }
+
+  .dp-meal-total {
+    padding: 22px 17px;
+  }
+
+  .dp-total-macros {
+    gap: 18px;
+  }
+
+  .dp-water-section {
+    padding: 20px 15px;
+  }
+
+  .dp-water-heading {
+    align-items: flex-start;
+  }
+
+  .dp-water-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .dp-water-footer {
+    align-items: flex-start;
+  }
+
+  .dp-water-footer > span {
+    flex-basis: 100%;
+  }
+
+  .dp-disclaimer {
+    padding: 17px 13px;
+  }
+}
+
+/* ANIMATIONS */
+
+@media (prefers-reduced-motion: no-preference) {
+  .dp-form-card,
+  .dp-info-card,
+  .dp-results {
+    animation: dpFadeUp .7s ease both;
+  }
+}
+
+@keyframes dpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-page *,
+  .dp-page *::before,
+  .dp-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   WATER INTAKE - NEON GREEN THEME
+========================================= */
+
+/* Water Section */
+.dp-water-section {
+  background: linear-gradient(135deg, #101710, #090d09);
+  border: 1px solid rgba(3, 234, 4, 0.25);
+  box-shadow: 0 0 20px rgba(3, 234, 4, 0.06);
+}
+
+/* Water Icon */
+.dp-water-icon {
+  color: #03ea04 !important;
+  background: rgba(3, 234, 4, 0.12) !important;
+  border: 1px solid rgba(3, 234, 4, 0.3);
+}
+
+/* Water Heading */
+.dp-water-heading h2 {
+  color: #ffffff;
+}
+
+.dp-water-heading span {
+  color: #03ea04;
+}
+
+/* Progress Percentage */
+.dp-water-progress-text strong {
+  color: #03ea04 !important;
+}
+
+/* Progress Track */
+.dp-water-progress-track {
+  background: #202820 !important;
+}
+
+.dp-water-progress-track > div {
+  background: linear-gradient(90deg, #03b803, #03ea04) !important;
+  box-shadow: 0 0 12px rgba(3, 234, 4, 0.65);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* Water Glasses */
+.dp-water-glass {
+  color: #8a968a !important;
+  background: #151d15 !important;
+  border: 1px solid #344034 !important;
+  transition: all 0.3s ease;
+}
+
+.dp-water-glass svg {
+  color: #8a968a !important;
+}
+
+.dp-water-glass.active {
+  color: #03ea04 !important;
+  background: rgba(3, 234, 4, 0.13) !important;
+  border-color: #03ea04 !important;
+  box-shadow: 0 0 12px rgba(3, 234, 4, 0.3);
+}
+
+.dp-water-glass.active svg {
+  color: #03ea04 !important;
+  fill: rgba(3, 234, 4, 0.2);
+}
+
+.dp-water-glass:hover {
+  border-color: #03ea04 !important;
+  color: #03ea04 !important;
+  box-shadow: 0 0 12px rgba(3, 234, 4, 0.2);
+  transform: translateY(-4px);
+}
+
+/* Water Footer */
+.dp-water-footer strong {
+  color: #03ea04 !important;
+}
+
+.dp-water-footer span {
+  color: #a0aaa0;
+}
+
+.dp-water-footer button {
+  color: #03ea04 !important;
+  border: 1px solid rgba(3, 234, 4, 0.4) !important;
+  background: rgba(3, 234, 4, 0.08) !important;
+}
+
+.dp-water-footer button:hover {
+  background: #03ea04 !important;
+  color: #080d08 !important;
+  box-shadow: 0 0 15px rgba(3, 234, 4, 0.4);
+}
+
+
+/* =========================================================
+   GENERATED DIET CHART - SEPARATE FULL-SCREEN SCREEN
+   Original KINETIX theme above is intentionally preserved.
+========================================================= */
+
+.dp-results {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 38px clamp(16px, 4vw, 60px) 60px;
+  background: var(--dp-bg, #090d09);
+  color: #fff;
+  box-sizing: border-box;
+  isolation: isolate;
+  overscroll-behavior: contain;
+  animation: dpResultsScreenIn 0.45s ease both;
+}
+
+.dp-results *,
+.dp-results *::before,
+.dp-results *::after {
+  box-sizing: border-box;
+}
+
+.dp-back-calculator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 0 32px;
+  padding: 11px 18px;
+  border: 1px solid rgba(3, 234, 4, 0.45);
+  border-radius: 5px;
+  background: rgba(3, 234, 4, 0.07);
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dp-back-calculator:hover {
+  color: #080b08;
+  background: #03ea04;
+  box-shadow: 0 0 22px rgba(3, 234, 4, 0.28);
+  transform: translateY(-2px);
+}
+
+@keyframes dpResultsScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .dp-results {
+    padding: 22px 14px 40px;
+  }
+
+  .dp-back-calculator {
+    margin-bottom: 24px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-results {
+    animation: none;
+  }
+}
