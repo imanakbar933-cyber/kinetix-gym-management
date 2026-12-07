@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 
@@ -41,11 +40,15 @@ const colorLabels = [
 
 function getSavedSettings() {
   try {
-    const saved = JSON.parse(localStorage.getItem("themeSettings"));
+    const saved = JSON.parse(localStorage.getItem("themeSettings") || "null");
 
     if (saved) {
+      const savedTheme = ["dark", "light", "custom"].includes(saved.theme)
+        ? saved.theme
+        : "dark";
+
       return {
-        theme: saved.theme || localStorage.getItem("theme") || "dark",
+        theme: savedTheme,
         palettes: {
           dark: { ...defaultPalettes.dark, ...saved.palettes?.dark },
           light: { ...defaultPalettes.light, ...saved.palettes?.light },
@@ -54,70 +57,66 @@ function getSavedSettings() {
       };
     }
 
-    // Support previously saved custom theme
     const oldCustom = JSON.parse(localStorage.getItem("customTheme") || "null");
     const oldLight = JSON.parse(localStorage.getItem("lightTextColors") || "null");
 
+    const oldTheme = localStorage.getItem("theme");
+    const theme = ["dark", "light", "custom"].includes(oldTheme)
+      ? oldTheme
+      : "dark";
+
     return {
-      theme: localStorage.getItem("theme") || "dark",
+      theme,
       palettes: {
         dark: { ...defaultPalettes.dark },
-        light: {
-          ...defaultPalettes.light,
-          ...(oldLight || {}),
-        },
-        custom: {
-          ...defaultPalettes.custom,
-          ...(oldCustom || {}),
-        },
+        light: { ...defaultPalettes.light, ...(oldLight || {}) },
+        custom: { ...defaultPalettes.custom, ...(oldCustom || {}) },
       },
     };
   } catch {
     return {
       theme: "dark",
-      palettes: defaultPalettes,
+      palettes: {
+        dark: { ...defaultPalettes.dark },
+        light: { ...defaultPalettes.light },
+        custom: { ...defaultPalettes.custom },
+      },
     };
   }
 }
 
+const DESKTOP_MIN = 1281; // keep in sync with the 1280px breakpoint in Navbar.css
+
 function Navbar() {
-  const savedSettings = getSavedSettings();
+  const [savedSettings] = useState(getSavedSettings);
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  // SAVED THEME SETTINGS
   const [theme, setTheme] = useState(savedSettings.theme);
   const [palettes, setPalettes] = useState(savedSettings.palettes);
 
-  // THEME CUSTOMIZER
   const [customizerOpen, setCustomizerOpen] = useState(false);
+  const [customizerClosing, setCustomizerClosing] = useState(false);
   const [draftTheme, setDraftTheme] = useState(savedSettings.theme);
   const [draftColors, setDraftColors] = useState({
     ...savedSettings.palettes[savedSettings.theme],
   });
 
-  // =========================================
-  // APPLY THEME VARIABLES TO WHOLE WEBSITE
-  // =========================================
+  const headerRef = useRef(null);
+  const bodyRef = useRef(null);
+  const closeTimer = useRef(null);
 
+  /* ---------------- THEME VARIABLES ---------------- */
   useEffect(() => {
     const root = document.documentElement;
     const colors = palettes[theme] || defaultPalettes.dark;
 
     root.setAttribute("data-theme", theme);
 
-    const {
-      bgMain,
-      bgCard,
-      textMain,
-      textSecondary,
-      textMuted,
-      accent,
-    } = colors;
+    const { bgMain, bgCard, textMain, textSecondary, textMuted, accent } = colors;
 
-    // MAIN THEME COLORS
     root.style.setProperty("--bg-main", bgMain);
     root.style.setProperty("--bg-card", bgCard);
     root.style.setProperty("--card-bg", bgCard);
@@ -127,173 +126,146 @@ function Navbar() {
     root.style.setProperty("--text-main", textMain);
     root.style.setProperty("--text-secondary", textSecondary);
     root.style.setProperty("--text-muted", textMuted);
-
     root.style.setProperty("--accent", accent);
 
-    // ACCENT RGB VALUES
-    const validHex = /^#[0-9A-Fa-f]{6}$/.test(accent)
-      ? accent
-      : "#03ea04";
+    const validHex = /^#[0-9A-Fa-f]{6}$/.test(accent) ? accent : "#03ea04";
 
     const r = parseInt(validHex.slice(1, 3), 16);
     const g = parseInt(validHex.slice(3, 5), 16);
     const b = parseInt(validHex.slice(5, 7), 16);
 
     root.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+    root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.15)`);
+    root.style.setProperty("--accent-glow", `rgba(${r}, ${g}, ${b}, 0.4)`);
+    root.style.setProperty("--accent-glow-strong", `rgba(${r}, ${g}, ${b}, 0.65)`);
 
-    root.style.setProperty(
-      "--accent-soft",
-      `rgba(${r}, ${g}, ${b}, 0.15)`
-    );
-
-    root.style.setProperty(
-      "--accent-glow",
-      `rgba(${r}, ${g}, ${b}, 0.4)`
-    );
-
-    root.style.setProperty(
-      "--accent-glow-strong",
-      `rgba(${r}, ${g}, ${b}, 0.65)`
-    );
-
-    // BORDER AND SHADOW VARIABLES
     root.style.setProperty(
       "--border-color",
-      theme === "light"
-        ? "rgba(0,0,0,0.10)"
-        : "rgba(255,255,255,0.10)"
+      theme === "light" ? "rgba(0,0,0,0.10)" : "rgba(255,255,255,0.10)"
     );
-
     root.style.setProperty(
       "--border-strong",
-      theme === "light"
-        ? "rgba(0,0,0,0.20)"
-        : "rgba(255,255,255,0.20)"
+      theme === "light" ? "rgba(0,0,0,0.20)" : "rgba(255,255,255,0.20)"
     );
-
     root.style.setProperty(
       "--shadow-color",
-      theme === "light"
-        ? "rgba(0,0,0,0.10)"
-        : "rgba(0,0,0,0.50)"
+      theme === "light" ? "rgba(0,0,0,0.10)" : "rgba(0,0,0,0.50)"
     );
 
-    // SAVE APPLIED SETTINGS
     localStorage.setItem("theme", theme);
-    localStorage.setItem(
-      "themeSettings",
-      JSON.stringify({ theme, palettes })
-    );
+    localStorage.setItem("themeSettings", JSON.stringify({ theme, palettes }));
   }, [theme, palettes]);
 
-  // =========================================
-  // OPEN CUSTOMIZER
-  // =========================================
-
+  /* ---------------- CUSTOMIZER ---------------- */
   const openCustomizer = () => {
+    clearTimeout(closeTimer.current);
+    setCustomizerClosing(false);
     setDraftTheme(theme);
     setDraftColors({ ...palettes[theme] });
     setCustomizerOpen(true);
   };
 
-  // =========================================
-  // SELECT DRAFT THEME
-  // =========================================
+  // Plays the exit animation, then unmounts the modal
+  const closeCustomizer = () => {
+    setCustomizerClosing(true);
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setCustomizerOpen(false);
+      setCustomizerClosing(false);
+    }, 260);
+  };
 
   const selectDraftTheme = (selected) => {
     setDraftTheme(selected);
     setDraftColors({ ...palettes[selected] });
   };
 
-  // =========================================
-  // UPDATE DRAFT COLOR
-  // =========================================
-
   const updateDraftColor = (key, value) => {
-    setDraftColors((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+    setDraftColors((prev) => ({ ...prev, [key]: value }));
   };
-
-  // =========================================
-  // APPLY CHANGES
-  // =========================================
 
   const applyThemeChanges = () => {
-    const updatedPalettes = {
-      ...palettes,
-      [draftTheme]: { ...draftColors },
-    };
-
-    setPalettes(updatedPalettes);
+    setPalettes((prev) => ({ ...prev, [draftTheme]: { ...draftColors } }));
     setTheme(draftTheme);
-    setCustomizerOpen(false);
+    closeCustomizer();
   };
-
-  // =========================================
-  // RESET CURRENT DRAFT
-  // =========================================
 
   const resetDraft = () => {
     setDraftColors({ ...defaultPalettes[draftTheme] });
   };
 
-  // =========================================
-  // CANCEL CUSTOMIZER
-  // =========================================
-
   const cancelCustomizer = () => {
     setDraftTheme(theme);
     setDraftColors({ ...palettes[theme] });
-    setCustomizerOpen(false);
+    closeCustomizer();
   };
 
-  // =========================================
-  // SCROLL
-  // =========================================
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
+  /* ---------------- SCROLL ---------------- */
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // =========================================
-  // HOME CURTAIN ANIMATION
-  // =========================================
+  /* ---------------- 3D TILT + SPOTLIGHT ---------------- */
+  const rafRef = useRef(0);
 
+  const handleTilt = (e) => {
+    const header = headerRef.current;
+    const body = bodyRef.current;
 
-const handleHomeClick = () => {
-  setMenuOpen(false);
-  setDropdownOpen(false);
+    if (!header || !body) return;
+    if (window.innerWidth < DESKTOP_MIN) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Save request in case Hero has not mounted yet
-  sessionStorage.setItem("playHomeIntro", "1");
+    const { clientX, clientY } = e;
+    if (rafRef.current) return; // at most one style write per frame
 
-  // Trigger immediately if Hero is already mounted
-  window.dispatchEvent(new Event("triggerHomeAnimation"));
-};
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const rect = header.getBoundingClientRect();
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
 
+      body.style.setProperty("--ry", `${((px - 0.5) * 7).toFixed(2)}deg`);
+      body.style.setProperty("--rx", `${((0.5 - py) * -10).toFixed(2)}deg`);
+      body.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      body.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    });
+  };
 
-  // =========================================
-  // NAVIGATION
-  // =========================================
+  const resetTilt = () => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+
+    const body = bodyRef.current;
+    if (!body) return;
+
+    body.style.setProperty("--rx", "0deg");
+    body.style.setProperty("--ry", "0deg");
+    body.style.setProperty("--mx", "50%");
+    body.style.setProperty("--my", "50%");
+  };
+
+  /* ---------------- NAV HANDLERS ---------------- */
+  const handleHomeClick = () => {
+    setMenuOpen(false);
+    setDropdownOpen(false);
+
+    setTimeout(() => {
+      window.dispatchEvent(new Event("triggerHomeAnimation"));
+    }, 150);
+  };
 
   const handleNavigation = () => {
     setMenuOpen(false);
     setDropdownOpen(false);
   };
-
-  // =========================================
-  // COLOR PRESETS
-  // =========================================
 
   const accentPresets = [
     "#03ea04",
@@ -306,184 +278,173 @@ const handleHomeClick = () => {
 
   return (
     <>
-      {/* NAVBAR */}
-      <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
-        <div className="navbar-container">
+      <header
+        ref={headerRef}
+        className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
+        onMouseMove={handleTilt}
+        onMouseLeave={resetTilt}
+      >
+        <div ref={bodyRef} className="navbar-body">
+          {/* Glass layer sits behind the content so the content can float in 3D */}
+          <div className="navbar-glass" aria-hidden="true" />
 
-          {/* LOGO */}
-         {/* KINETIX TEXT LOGO */}
-<div className="navbar-left">
-  <Link
-    to="/"
-    className="navbar-logo"
-    onClick={handleHomeClick}
-    aria-label="KINETIX Fitness Club Home"
-  >
-    <div className="navbar-brand-icon" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <span />
-      <span />
-    </div>
-
-    <div className="navbar-brand-words">
-      <strong>KINETIX</strong>
-      <small>FITNESS CLUB</small>
-    </div>
-  </Link>
-</div>
-
-          {/* NAVIGATION LINKS */}
-          <nav className={`navbar-menu ${menuOpen ? "menu-open" : ""}`}>
-
-            <Link to="/" className="nav-link" onClick={handleHomeClick}>
-              Home
-            </Link>
-
-            <Link to="/about" className="nav-link" onClick={handleNavigation}>
-              About
-            </Link>
-
-            {/* SERVICES DROPDOWN */}
-            <div className="nav-item-dropdown">
-              <button
-                className="nav-link dropdown-toggle"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
+          <div className="navbar-container">
+            <div className="navbar-left">
+              <Link
+                to="/"
+                className="hit"
+                onClick={handleHomeClick}
+                aria-label="KINETIX Fitness Club Home"
               >
-                Services <span className="dropdown-arrow">▼</span>
-              </button>
+                <div className="navbar-logo">
+                <div className="navbar-brand-icon">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
 
-              <div className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
-                <Link to="/team" className="dropdown-item" onClick={handleNavigation}>
-                  Our Team
-                </Link>
-
-                <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
-                  Classes
-                </Link>
-
-                <Link to="/schedules" className="dropdown-item" onClick={handleNavigation}>
-                  Schedules
-                </Link>
-
-                <Link to="/GalleryPage" className="dropdown-item" onClick={handleNavigation}>
-                  Gallery
-                </Link>
-
-                <Link to="/faqpage" className="dropdown-item" onClick={handleNavigation}>
-                  FAQs
-                </Link>
-              </div>
+                <div className="navbar-brand-words">
+                  <strong>KINETIX</strong>
+                  <small>FITNESS CLUB</small>
+                </div>
+                </div>
+              </Link>
             </div>
 
-            <Link to="/trainers" className="nav-link" onClick={handleNavigation}>
-              Trainers
-            </Link>
+            <nav className={`navbar-menu ${menuOpen ? "menu-open" : ""}`}>
+              <Link to="/" className="hit" onClick={handleHomeClick}>
+                <span className="nav-link">Home</span>
+              </Link>
 
-            <Link to="/dashboard" className="nav-link dashboard-link" onClick={handleNavigation}>
-              Dashboard
-            </Link>
+              <Link to="/about" className="hit" onClick={handleNavigation}>
+                <span className="nav-link">About</span>
+              </Link>
 
-            <Link to="/plans" className="nav-link" onClick={handleNavigation}>
-              Membership
-            </Link>
+              <div className="nav-item-dropdown">
+                <button
+                  className="hit"
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  aria-expanded={dropdownOpen}
+                >
+                  <span className="nav-link dropdown-toggle">
+                    Services <span className="dropdown-arrow">▼</span>
+                  </span>
+                </button>
 
-            <Link to="/contact" className="nav-link" onClick={handleNavigation}>
-              Contact
-            </Link>
-          </nav>
+                <div className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
+                  <Link to="/team" className="dropdown-item" onClick={handleNavigation}>
+                    Our Team
+                  </Link>
 
-          {/* RIGHT SIDE ACTIONS */}
-          <div className="navbar-right">
+                  <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
+                    Classes
+                  </Link>
 
-            {/* THEME CUSTOMIZER BUTTON */}
-            <button
-              className="theme-toggle-btn"
-              onClick={openCustomizer}
-              aria-label="Open theme customizer"
-              title="Customize appearance"
-            >
-              {theme === "light" ? (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="5" />
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              ) : theme === "custom" ? (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2v20M2 12h20" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
-            </button>
+                  <Link to="/schedules" className="dropdown-item" onClick={handleNavigation}>
+                    Schedules
+                  </Link>
 
-            {/* LOGIN */}
-            <Link to="/login" className="login-nav-button" onClick={handleNavigation}>
-              Login
-            </Link>
+                  <Link to="/GalleryPage" className="dropdown-item" onClick={handleNavigation}>
+                    Gallery
+                  </Link>
 
-            {/* REGISTER */}
-            <Link to="/signup" className="register-button" onClick={handleNavigation}>
-              <span>Register</span>
-              <span className="join-arrow">↗</span>
-            </Link>
+                  <Link to="/faqpage" className="dropdown-item" onClick={handleNavigation}>
+                    FAQs
+                  </Link>
+                </div>
+              </div>
 
-            {/* MOBILE MENU */}
-            <button
-              className={`menu-toggle ${menuOpen ? "active" : ""}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-            >
-              <span></span>
-              <span></span>
-            </button>
+              <Link to="/trainers" className="hit" onClick={handleNavigation}>
+                <span className="nav-link">Trainers</span>
+              </Link>
+
+              <Link to="/dashboard" className="hit" onClick={handleNavigation}>
+                <span className="nav-link dashboard-link">Dashboard</span>
+              </Link>
+
+              <Link to="/plans" className="hit" onClick={handleNavigation}>
+                <span className="nav-link">Membership</span>
+              </Link>
+
+              <Link to="/contact" className="hit" onClick={handleNavigation}>
+                <span className="nav-link">Contact</span>
+              </Link>
+
+              <div className="mobile-auth">
+                <Link to="/login" onClick={handleNavigation}>Login</Link>
+                <Link to="/signup" onClick={handleNavigation}>Register ↗</Link>
+              </div>
+            </nav>
+
+            <div className="navbar-right">
+              <button
+                className="hit"
+                onClick={openCustomizer}
+                aria-label="Open theme customizer"
+                title="Customize appearance"
+              >
+                <span className="theme-toggle-btn">
+                {theme === "light" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+                </span>
+              </button>
+
+              <Link to="/login" className="hit hit-auth" onClick={handleNavigation}>
+                <span className="login-nav-button">Login</span>
+              </Link>
+
+              <Link to="/signup" className="hit hit-auth" onClick={handleNavigation}>
+                <span className="register-button">
+                  <span>Register</span>
+                  <span className="join-arrow">↗</span>
+                </span>
+              </Link>
+
+              <button
+                className={`menu-toggle ${menuOpen ? "active" : ""}`}
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+              >
+                <span />
+                <span />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* =========================================
-          PREMIUM THEME CUSTOMIZER MODAL
-      ========================================= */}
-
       {customizerOpen && (
         <div
-          className="theme-modal-overlay"
+          className={`theme-modal-overlay ${customizerClosing ? "closing" : ""}`}
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) cancelCustomizer();
           }}
         >
-          <div
-            className="theme-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="theme-modal-title"
-          >
-            {/* MODAL HEADER */}
+          <div className="theme-modal" role="dialog" aria-modal="true">
             <div className="theme-modal-header">
               <div>
                 <span className="theme-modal-eyebrow">KINETIX APPEARANCE</span>
-                <h2 id="theme-modal-title">Theme Customizer</h2>
+                <h2>Theme Customizer</h2>
                 <p>Personalize your website experience</p>
               </div>
 
-              <button
-                className="theme-modal-close"
-                onClick={cancelCustomizer}
-                aria-label="Close customizer"
-              >
+              <button className="theme-modal-close" onClick={cancelCustomizer}>
                 ×
               </button>
             </div>
 
             <div className="theme-modal-body">
-
-              {/* THEME MODE */}
               <section className="theme-setting-section">
                 <div className="theme-section-heading">
                   <span className="theme-section-number">01</span>
@@ -495,47 +456,25 @@ const handleHomeClick = () => {
 
                 <div className="theme-mode-grid">
                   {[
-                    { id: "light", label: "Light", icon: "sun" },
-                    { id: "dark", label: "Dark", icon: "moon" },
-                    { id: "custom", label: "Custom", icon: "palette" },
+                    { id: "light", label: "Light", icon: "☀" },
+                    { id: "dark", label: "Dark", icon: "☾" },
+                    { id: "custom", label: "Custom", icon: "◉" },
                   ].map((item) => (
                     <button
                       key={item.id}
-                      className={`theme-mode-card ${
-                        draftTheme === item.id ? "selected" : ""
-                      }`}
+                      className="hit hit-block"
                       onClick={() => selectDraftTheme(item.id)}
                     >
-                      {item.icon === "sun" && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                          <circle cx="12" cy="12" r="4" />
-                          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                        </svg>
-                      )}
-
-                      {item.icon === "moon" && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2z" />
-                        </svg>
-                      )}
-
-                      {item.icon === "palette" && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                          <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7z" />
-                          <circle cx="7.5" cy="11" r="1" />
-                          <circle cx="10" cy="7.5" r="1" />
-                          <circle cx="15" cy="8" r="1" />
-                        </svg>
-                      )}
-
-                      <strong>{item.label}</strong>
-                      <span className="theme-mode-check">✓</span>
+                      <span className={`theme-mode-card ${draftTheme === item.id ? "selected" : ""}`}>
+                        <span className="mode-icon">{item.icon}</span>
+                        <strong>{item.label}</strong>
+                        <span className="theme-mode-check">✓</span>
+                      </span>
                     </button>
                   ))}
                 </div>
               </section>
 
-              {/* ACCENT COLOR */}
               <section className="theme-setting-section">
                 <div className="theme-section-heading">
                   <span className="theme-section-number">02</span>
@@ -549,87 +488,71 @@ const handleHomeClick = () => {
                   {accentPresets.map((color) => (
                     <button
                       key={color}
-                      className={`accent-swatch ${
-                        draftColors.accent === color ? "selected" : ""
-                      }`}
-                      style={{ "--swatch-color": color }}
+                      className="hit"
                       onClick={() => updateDraftColor("accent", color)}
-                      aria-label={`Select accent ${color}`}
-                    />
+                      aria-label={`Use accent ${color}`}
+                    >
+                      <span
+                        className={`accent-swatch ${draftColors.accent === color ? "selected" : ""}`}
+                        style={{ "--swatch-color": color }}
+                      />
+                    </button>
                   ))}
 
-                  <label className="accent-custom-swatch" title="Choose custom accent">
+                  <label className="accent-custom-swatch">
                     <input
                       type="color"
                       value={draftColors.accent}
                       onChange={(e) => updateDraftColor("accent", e.target.value)}
                     />
-                    <span>+</span>
+                    +
                   </label>
                 </div>
               </section>
 
-              {/* BACKGROUND COLORS */}
-              <section className="theme-setting-section">
-                <div className="theme-section-heading">
-                  <span className="theme-section-number">03</span>
-                  <div>
-                    <h3>Background Colors</h3>
-                    <p>Control the website and card surfaces</p>
+              {[
+                {
+                  number: "03",
+                  title: "Background Colors",
+                  subtitle: "Website and card surfaces",
+                  keys: ["bgMain", "bgCard"],
+                },
+                {
+                  number: "04",
+                  title: "Text Colors",
+                  subtitle: "Customize website typography",
+                  keys: ["textMain", "textSecondary", "textMuted"],
+                },
+              ].map((section) => (
+                <section className="theme-setting-section" key={section.number}>
+                  <div className="theme-section-heading">
+                    <span className="theme-section-number">{section.number}</span>
+                    <div>
+                      <h3>{section.title}</h3>
+                      <p>{section.subtitle}</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="theme-color-grid">
-                  {colorLabels
-                    .filter((item) => ["bgMain", "bgCard"].includes(item.key))
-                    .map((item) => (
-                      <label className="theme-color-control" key={item.key}>
-                        <span>{item.label}</span>
-                        <div className="theme-color-input-wrap">
-                          <input
-                            type="color"
-                            value={draftColors[item.key]}
-                            onChange={(e) => updateDraftColor(item.key, e.target.value)}
-                          />
-                          <code>{draftColors[item.key].toUpperCase()}</code>
-                        </div>
-                      </label>
-                    ))}
-                </div>
-              </section>
-
-              {/* TEXT COLORS */}
-              <section className="theme-setting-section">
-                <div className="theme-section-heading">
-                  <span className="theme-section-number">04</span>
-                  <div>
-                    <h3>Text Colors</h3>
-                    <p>Customize text throughout the website</p>
+                  <div className="theme-color-grid">
+                    {colorLabels
+                      .filter((item) => section.keys.includes(item.key))
+                      .map((item) => (
+                        <label className="theme-color-control" key={item.key}>
+                          <span>{item.label}</span>
+                          <div className="theme-color-input-wrap">
+                            <input
+                              type="color"
+                              value={draftColors[item.key]}
+                              onChange={(e) => updateDraftColor(item.key, e.target.value)}
+                            />
+                            <code>{draftColors[item.key].toUpperCase()}</code>
+                          </div>
+                        </label>
+                      ))}
                   </div>
-                </div>
+                </section>
+              ))}
 
-                <div className="theme-color-grid">
-                  {colorLabels
-                    .filter((item) =>
-                      ["textMain", "textSecondary", "textMuted"].includes(item.key)
-                    )
-                    .map((item) => (
-                      <label className="theme-color-control" key={item.key}>
-                        <span>{item.label}</span>
-                        <div className="theme-color-input-wrap">
-                          <input
-                            type="color"
-                            value={draftColors[item.key]}
-                            onChange={(e) => updateDraftColor(item.key, e.target.value)}
-                          />
-                          <code>{draftColors[item.key].toUpperCase()}</code>
-                        </div>
-                      </label>
-                    ))}
-                </div>
-              </section>
-
-              {/* PREVIEW */}
               <section className="theme-live-preview">
                 <span className="theme-preview-label">COLOR PREVIEW</span>
 
@@ -647,21 +570,15 @@ const handleHomeClick = () => {
                     <strong style={{ color: draftColors.textMain }}>
                       KINETIX FITNESS CLUB
                     </strong>
-
                     <p style={{ color: draftColors.textSecondary }}>
                       Your fitness journey starts here.
                     </p>
-
                     <small style={{ color: draftColors.textMuted }}>
                       Preview of secondary information
                     </small>
-
                     <span
                       className="theme-preview-button"
-                      style={{
-                        background: draftColors.accent,
-                        color: "#071007",
-                      }}
+                      style={{ background: draftColors.accent, color: "#071007" }}
                     >
                       GET STARTED
                     </span>
@@ -670,19 +587,18 @@ const handleHomeClick = () => {
               </section>
             </div>
 
-            {/* MODAL FOOTER */}
             <div className="theme-modal-footer">
-              <button className="theme-reset-btn" onClick={resetDraft}>
-                <span>↺</span> Reset
+              <button className="hit" onClick={resetDraft}>
+                <span className="theme-reset-btn">↺ Reset</span>
               </button>
 
               <div className="theme-footer-actions">
-                <button className="theme-cancel-btn" onClick={cancelCustomizer}>
-                  Cancel
+                <button className="hit" onClick={cancelCustomizer}>
+                  <span className="theme-cancel-btn">Cancel</span>
                 </button>
 
-                <button className="theme-apply-btn" onClick={applyThemeChanges}>
-                  Apply Changes <span>→</span>
+                <button className="hit" onClick={applyThemeChanges}>
+                  <span className="theme-apply-btn">Apply Changes →</span>
                 </button>
               </div>
             </div>
