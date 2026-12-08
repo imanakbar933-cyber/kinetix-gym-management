@@ -1,4 +1,3 @@
-
 import React, { StrictMode, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -20,6 +19,8 @@ import KinetixIntro from "./components/public/home/KinetixIntro";
 // COMMON COMPONENTS
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import UserProfile from "./components/layout/UserProfile";
+import TrainerProfile from "./components/layout/TrainerProfile";
 import ScrollToTop from "./components/common/ScrollToTop";
 
 // PUBLIC WEBSITE PAGES
@@ -127,6 +128,9 @@ function AppLayout() {
 
   // ========================================
   // DASHBOARD PAGES
+  // NOTE: /profile aur /trainer-profile bhi
+  //       add kiye taaki yeh dashboard block
+  //       mein render hon (Navbar/Footer ke bina)
   // ========================================
 
   const isDashboard =
@@ -138,7 +142,10 @@ function AppLayout() {
     location.pathname.startsWith("/billing") ||
     location.pathname.startsWith("/reports") ||
     location.pathname.startsWith("/settings") ||
-    location.pathname.startsWith("/locker-management");
+    location.pathname.startsWith("/locker-management") ||
+    location.pathname.startsWith("/schedule") ||
+    location.pathname.startsWith("/profile") ||
+    location.pathname.startsWith("/trainer-profile");
 
   const isPlansPage = location.pathname === "/plans";
 
@@ -236,6 +243,10 @@ function AppLayout() {
           path="/dashboard/exercises/details/:id"
           element={<DashboardPage page="exercise-detail" />}
         />
+
+        {/* USER & TRAINER PROFILE — dashboard layout ke andar, Navbar/Footer nahi */}
+        <Route path="/profile" element={<UserProfile />} />
+        <Route path="/trainer-profile" element={<TrainerProfile />} />
       </Routes>
     );
   }
