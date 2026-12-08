@@ -1,0 +1,2538 @@
+.user-profile {
+  min-height: 100vh;
+  padding: 125px 45px 55px;
+  background: #101010;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.user-profile * {
+  box-sizing: border-box;
+}
+
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.profile-eyebrow {
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.profile-heading h1 {
+  font-size: 34px;
+  margin: 9px 0;
+  font-weight: 800;
+}
+
+.profile-heading p {
+  color: #999;
+  font-size: 15px;
+  margin: 0;
+}
+
+.profile-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 21px;
+  background: #03ea04;
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-edit-btn:hover {
+  background: #00c900;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px #03ea0430;
+}
+
+/* MEMBER BANNER */
+
+.member-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 32px;
+  margin-bottom: 35px;
+  border: 1px solid #292929;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 90% 10%, #03ea041b, transparent 35%),
+    linear-gradient(120deg, #1d1d1d, #131313);
+}
+
+.member-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.member-avatar {
+  width: 95px;
+  height: 95px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #03ea04;
+  background: #03ea0415;
+  border: 2px solid #03ea04;
+}
+
+.member-small-title {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.member-intro h2 {
+  font-size: 27px;
+  margin: 7px 0;
+  color: white;
+}
+
+.member-intro > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.member-tag,
+.membership-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.member-tag {
+  background: #03ea0415;
+  color: #03ea04;
+}
+
+.status-active {
+  background: #03ea0415;
+  color: #03ea04;
+}
+
+.status-inactive {
+  background: #ff45451a;
+  color: #ff6666;
+}
+
+.member-banner-side {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 30px;
+  border-left: 1px solid #393939;
+  min-width: 130px;
+}
+
+.member-banner-side span {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+
+.member-banner-side strong {
+  color: #03ea04;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+/* COMMON SECTION */
+
+.profile-section {
+  margin-bottom: 35px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea0415;
+  border-radius: 11px;
+}
+
+.section-heading h3 {
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: #858585;
+  margin: 0;
+}
+
+/* PERSONAL INFORMATION */
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.info-card {
+  background: #191919;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.info-card:hover,
+.membership-card:hover,
+.nutrition-card:hover {
+  border-color: #03ea0470;
+  transform: translateY(-3px);
+}
+
+.info-label {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.info-value {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #f5f5f5;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.info-value svg {
+  color: #03ea04;
+  flex-shrink: 0;
+}
+
+/* MEMBERSHIP */
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.membership-card {
+  min-height: 150px;
+  padding: 21px;
+  background: #191919;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  transition: 0.3s;
+}
+
+.membership-card-label {
+  display: block;
+  color: #858585;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.membership-plan-name,
+.membership-value {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #03ea04;
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.membership-card p {
+  color: #888;
+  font-size: 12px;
+  margin: 13px 0 0;
+}
+
+.paid-color {
+  color: #03ea04;
+}
+
+.unpaid-color {
+  color: #ff6666;
+}
+
+/* TRAINER */
+
+.trainer-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px;
+  border-radius: 14px;
+  background:
+    linear-gradient(110deg, #1d1d1d, #151515);
+  border: 1px solid #303030;
+}
+
+.trainer-avatar {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #03ea04;
+  background: #03ea0417;
+  border: 1px solid #03ea0470;
+  border-radius: 14px;
+}
+
+.trainer-details {
+  flex: 1;
+}
+
+.trainer-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #03ea04;
+}
+
+.trainer-details h3 {
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.trainer-details p {
+  color: #999;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.trainer-experience {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #03ea04;
+  font-size: 12px;
+}
+
+.trainer-assigned-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #03ea04;
+  background: #03ea0415;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* DIET PLAN */
+
+.diet-plan-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 23px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #1b251b, #191919);
+  border: 1px solid #244b24;
+  margin-bottom: 17px;
+}
+
+.diet-plan-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #03ea0418;
+  color: #03ea04;
+}
+
+.diet-plan-banner > div:nth-child(2) {
+  flex: 1;
+}
+
+.diet-plan-banner span {
+  color: #03ea04;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+
+.diet-plan-banner h3 {
+  font-size: 19px;
+  margin: 7px 0;
+}
+
+.diet-plan-banner p {
+  color: #999;
+  font-size: 13px;
+  margin: 0;
+}
+
+.diet-target {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 22px;
+  border-left: 1px solid #444;
+}
+
+.diet-target svg {
+  color: #03ea04;
+}
+
+.diet-target span {
+  color: #888;
+  font-size: 10px;
+}
+
+.diet-target strong {
+  color: #f5f5f5;
+  font-size: 14px;
+}
+
+/* NUTRITION CARDS */
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.nutrition-card {
+  padding: 20px;
+  background: #191919;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  transition: 0.3s;
+}
+
+.nutrition-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.calorie-icon,
+.protein-icon,
+.carbs-icon,
+.water-icon {
+  color: #03ea04;
+  background: #03ea0415;
+}
+
+.nutrition-card > span {
+  color: #999;
+  font-size: 12px;
+}
+
+.nutrition-card h3 {
+  font-size: 23px;
+  margin: 9px 0 0;
+  color: #03ea04;
+}
+
+.nutrition-card h3 small {
+  color: #999;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* MEAL SCHEDULE */
+
+.meal-schedule {
+  margin-top: 24px;
+  padding: 23px;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  background: #191919;
+}
+
+.meal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.meal-heading h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.meal-heading p {
+  color: #888;
+  margin: 0;
+  font-size: 12px;
+}
+
+.meal-heading svg {
+  color: #03ea04;
+}
+
+.meal-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid #303030;
+}
+
+.meal-time {
+  min-width: 95px;
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meal-content {
+  flex: 1;
+}
+
+.meal-content h4 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.meal-content p {
+  color: #929292;
+  font-size: 12px;
+  margin: 0;
+}
+
+.meal-arrow {
+  color: #666;
+}
+
+/* EDIT MODAL */
+
+.profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000000c9;
+  backdrop-filter: blur(5px);
+}
+
+.profile-modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background: #191919;
+  box-shadow: 0 20px 70px #00000080;
+}
+
+.modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-heading span {
+  color: #03ea04;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.modal-heading h2 {
+  font-size: 24px;
+  margin: 7px 0 0;
+}
+
+.modal-close {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  background: #252525;
+  color: white;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  color: white;
+  background: #101010;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px #03ea0415;
+}
+
+.modal-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  color: #03ea04;
+  background: #03ea0412;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 20px 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+}
+
+.cancel-btn,
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cancel-btn {
+  color: #ddd;
+  background: #292929;
+  border: 1px solid #444;
+}
+
+.save-btn {
+  color: #050505;
+  background: #03ea04;
+  border: 1px solid #03ea04;
+}
+
+.save-btn:hover {
+  background: #00c900;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .user-profile {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .membership-grid,
+  .nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .user-profile {
+    padding: 115px 17px 35px;
+  }
+
+  .profile-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-heading h1 {
+    font-size: 28px;
+  }
+
+  .member-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .member-banner-content {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .member-avatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .member-intro h2 {
+    font-size: 21px;
+  }
+
+  .member-banner-side {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 17px 0 0;
+    border-left: none;
+    border-top: 1px solid #393939;
+  }
+
+  .profile-info-grid,
+  .membership-grid,
+  .nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-card {
+    flex-wrap: wrap;
+    padding: 19px;
+  }
+
+  .trainer-assigned-tag {
+    margin-left: auto;
+  }
+
+  .diet-plan-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .diet-target {
+    width: 100%;
+    padding: 15px 0 0;
+    border-left: none;
+    border-top: 1px solid #444;
+  }
+
+  .meal-schedule {
+    padding: 17px;
+  }
+
+  .meal-item {
+    gap: 10px;
+  }
+
+  .meal-time {
+    min-width: 75px;
+    font-size: 11px;
+  }
+
+  .meal-content p {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 420px) {
+  .member-banner-content {
+    flex-direction: column;
+  }
+
+  .member-tags {
+    gap: 7px;
+  }
+
+  .membership-card {
+    min-height: 135px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .cancel-btn,
+  .save-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   KINETIX USER PROFILE (up-*)
+========================================= */
+
+.up-page {
+  min-height: 100vh;
+  padding: 125px 35px 55px;
+  background: #101110;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.up-page * {
+  box-sizing: border-box;
+}
+
+.up-container {
+  max-width: 1450px;
+  margin: auto;
+}
+
+/* PAGE HEADING */
+
+.up-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.up-overline {
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.up-page-heading h1 {
+  color: #fff;
+  font-size: 36px;
+  margin: 8px 0;
+  font-weight: 800;
+}
+
+.up-page-heading p {
+  color: #c0c0c0;
+  font-size: 16px;
+  margin: 0;
+}
+
+.up-edit-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #03ea04;
+  color: #071007;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.up-edit-button:hover {
+  background: #00c900;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px #03ea0430;
+}
+
+/* MAIN LAYOUT */
+
+.up-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+}
+
+.up-sidebar,
+.up-main-content {
+  min-width: 0;
+}
+
+.up-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* MEMBER CARD */
+
+.up-member-card,
+.up-trainer-card,
+.up-section {
+  background: #191b19;
+  border: 1px solid #303430;
+  border-radius: 15px;
+}
+
+.up-member-card {
+  padding: 28px 23px;
+  text-align: center;
+}
+
+.up-avatar {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border: 2px solid #03ea04;
+  border-radius: 50%;
+}
+
+.up-member-label {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.up-member-card h2 {
+  color: #fff;
+  font-size: 23px;
+  margin: 9px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.up-member-id {
+  color: #c1c1c1;
+  font-size: 13px;
+  letter-spacing: .5px;
+  margin: 0;
+}
+
+.up-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-top: 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.up-status-pill.is-active {
+  color: #03ea04;
+  background: #03ea041b;
+}
+
+.up-status-pill.is-expired {
+  color: #ff7777;
+  background: #ff45451b;
+}
+
+.up-sidebar-divider {
+  height: 1px;
+  background: #353835;
+  margin: 25px 0;
+}
+
+.up-personal-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.up-personal-detail:last-child {
+  margin-bottom: 0;
+}
+
+.up-personal-detail > svg {
+  flex-shrink: 0;
+  color: #03ea04;
+  margin-top: 3px;
+}
+
+.up-personal-detail div {
+  min-width: 0;
+}
+
+.up-personal-detail span {
+  display: block;
+  color: #b5b5b5;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.up-personal-detail strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* TRAINER CARD */
+
+.up-trainer-card {
+  padding: 22px;
+  background:
+    radial-gradient(circle at top right, #03ea0418, transparent 45%),
+    #191b19;
+}
+
+.up-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.up-small-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 9px;
+}
+
+.up-trainer-avatar {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 22px 0 13px;
+  color: #03ea04;
+  background: #03ea0418;
+  border: 1px solid #03ea0470;
+  border-radius: 13px;
+}
+
+.up-trainer-card h3 {
+  color: #fff;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.up-trainer-card > p {
+  color: #c0c0c0;
+  font-size: 14px;
+  margin: 0 0 13px;
+}
+
+.up-trainer-experience {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #03ea04;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.up-view-only {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #373a37;
+  color: #bcbcbc;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.up-view-only svg {
+  flex-shrink: 0;
+  color: #03ea04;
+}
+
+/* CONTENT SECTIONS */
+
+.up-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.up-section {
+  padding: 26px;
+}
+
+.up-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.up-section-title h2 {
+  color: #fff;
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+.up-section-title > svg {
+  color: #03ea04;
+}
+
+/* MEMBERSHIP BANNER */
+
+.up-membership-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 23px;
+  background: linear-gradient(110deg, #1e2b1e, #202220);
+  border: 1px solid #315b31;
+  border-radius: 12px;
+}
+
+.up-plan-symbol {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea0420;
+  border-radius: 12px;
+}
+
+.up-plan-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.up-plan-info > span,
+.up-plan-status > span {
+  color: #bdbdbd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.up-plan-info h3 {
+  color: #03ea04;
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+.up-plan-info p {
+  color: #c0c0c0;
+  font-size: 13px;
+  margin: 0;
+}
+
+.up-plan-status {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid #4b594b;
+}
+
+.up-plan-status strong {
+  font-size: 16px;
+}
+
+.green-text {
+  color: #03ea04 !important;
+}
+
+.red-text {
+  color: #ff7777 !important;
+}
+
+/* MEMBERSHIP DETAIL BOXES */
+
+.up-membership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.up-detail-box {
+  min-width: 0;
+  padding: 18px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 10px;
+}
+
+.up-detail-box > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c4c4c4;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.up-detail-box > span svg {
+  color: #03ea04;
+  flex-shrink: 0;
+}
+
+.up-detail-box strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* DIET PLAN */
+
+.up-diet-banner {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 21px;
+  background: #202820;
+  border: 1px solid #315331;
+  border-radius: 12px;
+}
+
+.up-diet-symbol {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041c;
+  border-radius: 12px;
+}
+
+.up-diet-banner > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.up-diet-banner > div:nth-child(2) > span {
+  color: #03ea04;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.up-diet-banner h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 7px 0;
+}
+
+.up-diet-banner p {
+  color: #c4c4c4;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.up-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 18px;
+  border-left: 1px solid #4b594b;
+}
+
+.up-goal svg {
+  color: #03ea04;
+}
+
+.up-goal span {
+  color: #bcbcbc;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.up-goal strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+/* NUTRITION */
+
+.up-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.up-nutrition-card {
+  padding: 18px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 11px;
+  transition: .25s;
+}
+
+.up-nutrition-card:hover {
+  border-color: #03ea04;
+  transform: translateY(-3px);
+}
+
+.up-nutrition-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.up-nutrition-card > span {
+  display: block;
+  color: #c3c3c3;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.up-nutrition-card > strong {
+  color: #03ea04;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.up-nutrition-card small {
+  color: #c2c2c2;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* MEAL SCHEDULE */
+
+.up-meals {
+  margin-top: 23px;
+  padding: 21px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 12px;
+}
+
+.up-meals-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.up-meals-heading h3 {
+  color: #fff;
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.up-meals-heading p {
+  color: #bdbdbd;
+  font-size: 13px;
+  margin: 0;
+}
+
+.up-meals-heading > svg {
+  color: #03ea04;
+}
+
+.up-meal-row {
+  display: grid;
+  grid-template-columns: 38px 95px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 0;
+  border-top: 1px solid #3a3d3a;
+}
+
+.up-meal-number {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.up-meal-time {
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.up-meal-description {
+  min-width: 0;
+}
+
+.up-meal-description strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.up-meal-description span {
+  display: block;
+  color: #c2c2c2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.up-meal-arrow {
+  color: #03ea04;
+}
+
+/* EDIT MODAL */
+
+.up-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000d;
+  backdrop-filter: blur(5px);
+}
+
+.up-modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  background: #1b1d1b;
+  border: 1px solid #3b403b;
+  border-radius: 15px;
+}
+
+.up-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.up-modal-heading span {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.up-modal-heading h2 {
+  color: #fff;
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+.up-modal-heading button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #303330;
+  border: 1px solid #484d48;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.up-modal form label {
+  display: block;
+  color: #e4e4e4;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.up-modal form input {
+  width: 100%;
+  height: 47px;
+  display: block;
+  margin-top: 8px;
+  padding: 0 13px;
+  color: #fff;
+  background: #111311;
+  border: 1px solid #414641;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.up-modal form input:focus {
+  border-color: #03ea04;
+}
+
+.up-readonly-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px;
+  color: #d2d2d2;
+  background: #03ea0412;
+  border: 1px solid #03ea0430;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.up-readonly-note svg {
+  color: #03ea04;
+  flex-shrink: 0;
+}
+
+.up-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+}
+
+.up-cancel,
+.up-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.up-cancel {
+  color: #eee;
+  background: #303330;
+  border: 1px solid #484d48;
+}
+
+.up-save {
+  color: #071007;
+  background: #03ea04;
+  border: 1px solid #03ea04;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  .up-layout {
+    grid-template-columns: 285px minmax(0, 1fr);
+  }
+
+  .up-nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .up-membership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .up-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .up-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .up-member-card {
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .up-page {
+    padding: 115px 15px 35px;
+  }
+
+  .up-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .up-page-heading h1 {
+    font-size: 29px;
+  }
+
+  .up-page-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .up-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .up-section {
+    padding: 18px;
+  }
+
+  .up-section-title h2 {
+    font-size: 20px;
+  }
+
+  .up-membership-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .up-plan-status {
+    width: 100%;
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 1px solid #4b594b;
+  }
+
+  .up-diet-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .up-goal {
+    width: 100%;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid #4b594b;
+  }
+
+  .up-meal-row {
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    gap: 10px;
+  }
+
+  .up-meal-time {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .up-meal-description {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .up-meal-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .up-meal-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .up-modal-actions {
+    flex-direction: column;
+  }
+
+  .up-cancel,
+  .up-save {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .up-nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .up-membership-banner {
+    padding: 16px;
+  }
+
+  .up-plan-info h3 {
+    font-size: 21px;
+  }
+}
+
+/* ADDITIONAL PROFILE INFORMATION */
+
+.up-additional-card {
+  padding: 22px;
+  background: #191b19;
+  border: 1px solid #303430;
+  border-radius: 15px;
+}
+
+.up-additional-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 21px;
+}
+
+.up-additional-detail > svg {
+  color: #03ea04;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.up-additional-detail div {
+  min-width: 0;
+}
+
+.up-additional-detail span {
+  display: block;
+  color: #b5b5b5;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.up-additional-detail strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.up-additional-divider {
+  height: 1px;
+  background: #353835;
+  margin: 23px 0 18px;
+}
+
+.up-emergency-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.up-form-subheading {
+  color: #03ea04;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 25px 0 17px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #353835;
+}
+
+.up-modal form select {
+  width: 100%;
+  height: 47px;
+  display: block;
+  margin-top: 8px;
+  padding: 0 13px;
+  color: #fff;
+  background: #111311;
+  border: 1px solid #414641;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.up-modal form select:focus {
+  border-color: #03ea04;
+}
+
+.up-modal form input[type="date"] {
+  color-scheme: dark;
+}
+
+@media (max-width: 850px) {
+  .up-additional-card {
+    height: auto;
+  }
+}
+
+/* CLICKABLE MEAL SCHEDULE */
+
+.up-meal-item {
+  border-top: 1px solid #3a3d3a;
+}
+
+.up-meal-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.up-meal-toggle:hover .up-meal-description strong {
+  color: #03ea04;
+}
+
+.up-meal-arrow {
+  transition: transform 0.3s ease;
+}
+
+.up-meal-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.up-meal-detail-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 5px 15px 20px 64px;
+  animation: mealReveal 0.25s ease;
+}
+
+.up-meal-detail-panel > div {
+  padding: 15px;
+  background: #191b19;
+  border: 1px solid #353835;
+  border-radius: 9px;
+}
+
+.up-meal-detail-panel > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.up-meal-detail-panel span {
+  color: #03ea04;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.up-meal-detail-panel p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 9px 0 0;
+}
+
+@keyframes mealReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .up-meal-detail-panel {
+    grid-template-columns: 1fr;
+    padding: 5px 0 18px;
+  }
+
+  .up-meal-detail-panel > div:last-child {
+    grid-column: auto;
+  }
+}
+
+/* KINETIX USER PROFILE - READABILITY OVERRIDES */
+/* Imported after UserProfile.css so these font sizes and colors take priority. */
+.up-page,
+.up-page * {
+  text-rendering: optimizeLegibility;
+}
+
+.up-page p,
+.up-page span,
+.up-page label,
+.up-page small,
+.up-page .up-meal-description span,
+.up-page .up-detail-box span,
+.up-page .up-nutrition-card span {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.up-page p,
+.up-page .up-meal-description span,
+.up-page .up-detail-box span,
+.up-page .up-nutrition-card span {
+  color: #d0d5d0;
+}
+
+.up-page h1 { font-size: clamp(27px, 2.4vw, 34px); line-height: 1.2; }
+.up-page h2 { font-size: clamp(23px, 2vw, 28px); line-height: 1.25; }
+.up-page h3 { font-size: 19px; line-height: 1.35; }
+
+.up-page .up-overline,
+.up-page .up-section-title > div > span,
+.up-page .up-diet-banner > div > span,
+.up-page .up-goal > span {
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  font-weight: 800;
+  color: #03ea04;
+}
+
+.up-page .up-meals-heading h3 { font-size: 20px; color: #fff; }
+.up-page .up-meals-heading p { font-size: 14px; color: #cbd0cb; }
+.up-page .up-meal-row {
+  min-height: 76px;
+  padding: 17px 0;
+  gap: 15px;
+}
+.up-page .up-meal-number {
+  font-size: 14px;
+  font-weight: 800;
+}
+.up-page .up-meal-time {
+  font-size: 14px;
+  font-weight: 800;
+  color: #03ea04;
+  white-space: nowrap;
+}
+.up-page .up-meal-description strong {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.up-page .up-meal-description span {
+  display: block;
+  color: #d5d9d5;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.up-page .up-meal-toggle { color: #fff; }
+.up-page .up-meal-toggle:focus-visible {
+  outline: 2px solid #03ea04;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.up-page .up-meal-detail-panel > div { padding: 17px; }
+.up-page .up-meal-detail-panel span {
+  display: block;
+  color: #03ea04;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  line-height: 1.4;
+}
+.up-page .up-meal-detail-panel p {
+  color: #f0f2f0;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 9px;
+}
+.up-page .up-nutrition-card strong { font-size: 25px; }
+.up-page .up-nutrition-card strong small { font-size: 12px; }
+.up-page .up-detail-box strong { font-size: 16px; }
+.up-page .up-diet-banner h3 { font-size: 21px; }
+.up-page .up-diet-banner p { font-size: 14px; }
+.up-page button,
+.up-page input,
+.up-page select,
+.up-page textarea { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .up-page p,
+  .up-page span,
+  .up-page label,
+  .up-page small { font-size: 13px; }
+  .up-page .up-meal-row { min-height: 72px; }
+  .up-page .up-meal-time { font-size: 13px; }
+  .up-page .up-meal-description strong { font-size: 15px; }
+  .up-page .up-meal-description span { font-size: 13px; }
+  .up-page .up-meal-detail-panel p { font-size: 13px; }
+}
+
+/* =========================================
+   KINETIX USER PROFILE - ATTENDANCE & STREAK
+========================================= */
+
+.up-streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.up-streak-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 19px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 11px;
+}
+
+.up-streak-card.up-current-streak {
+  background: linear-gradient(115deg, #1e301e, #222422);
+  border-color: #315b31;
+}
+
+.up-streak-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 10px;
+}
+
+.up-streak-card > div:last-child {
+  min-width: 0;
+}
+
+.up-streak-card span {
+  display: block;
+  color: #c4c9c4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  margin-bottom: 7px;
+}
+
+.up-streak-card strong {
+  display: block;
+  color: #03ea04;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.up-streak-card strong small {
+  color: #c4c9c4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.up-attendance-calendar {
+  padding: 22px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 12px;
+}
+
+.up-calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.up-calendar-heading h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.up-calendar-heading p {
+  color: #c4c9c4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.up-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.up-calendar-controls strong {
+  min-width: 125px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.up-calendar-controls button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #191b19;
+  border: 1px solid #3b443b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.up-calendar-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.up-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.up-calendar-weekdays {
+  margin-bottom: 9px;
+}
+
+.up-calendar-weekdays span {
+  color: #aeb5ae;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.up-calendar-day {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8ece8;
+  background: #191b19;
+  border: 1px solid #343934;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.up-calendar-day.is-attended {
+  color: #071007;
+  background: #03ea04;
+  border-color: #03ea04;
+}
+
+.up-calendar-day.is-attended span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  bottom: 5px;
+  border-radius: 50%;
+  background: #071007;
+}
+
+.up-calendar-day.is-today {
+  outline: 2px solid #f5f5f5;
+  outline-offset: 2px;
+}
+
+.up-calendar-day.is-future {
+  color: #737973;
+  opacity: .55;
+}
+
+.up-calendar-empty {
+  min-height: 48px;
+}
+
+.up-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.up-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4c9c4;
+  font-size: 12px;
+}
+
+.up-calendar-legend i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.legend-attended {
+  background: #03ea04;
+}
+
+.legend-missed {
+  background: #444a44;
+}
+
+.up-attendance-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 14px;
+  color: #c4c9c4;
+  background: #191b19;
+  border: 1px dashed #465046;
+  border-radius: 9px;
+}
+
+.up-attendance-empty svg {
+  flex-shrink: 0;
+  color: #03ea04;
+  margin-top: 2px;
+}
+
+.up-attendance-empty p {
+  margin: 0;
+  color: #c4c9c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .up-streak-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .up-attendance-calendar {
+    padding: 15px;
+  }
+
+  .up-calendar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .up-calendar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .up-calendar-grid {
+    gap: 5px;
+  }
+
+  .up-calendar-day {
+    min-height: 39px;
+    font-size: 12px;
+  }
+
+  .up-calendar-empty {
+    min-height: 39px;
+  }
+
+  .up-calendar-weekdays span {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   FULL-PAGE EDIT PROFILE SCREEN
+========================================= */
+
+.up-edit-screen-heading {
+  margin-bottom: 26px;
+}
+
+.up-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 25px;
+  padding: 11px 15px;
+  color: #03ea04;
+  background: #191b19;
+  border: 1px solid #343934;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.up-back-button:hover {
+  background: #03ea0415;
+  border-color: #03ea04;
+}
+
+.up-edit-screen-heading h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.up-edit-screen-heading p {
+  color: #c4c9c4;
+  font-size: 15px;
+  margin: 0;
+}
+
+.up-edit-screen-card {
+  max-width: 1050px;
+  padding: 30px;
+  background: #191b19;
+  border: 1px solid #303430;
+  border-radius: 15px;
+}
+
+.up-edit-screen-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #353835;
+}
+
+.up-edit-screen-card-heading > div > span {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.up-edit-screen-card-heading h2 {
+  color: #fff;
+  font-size: 22px;
+  margin: 7px 0 0;
+}
+
+.up-edit-screen-card-heading > svg {
+  color: #03ea04;
+}
+
+.up-edit-screen-form label {
+  display: block;
+  min-width: 0;
+  color: #e4e8e4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.up-edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.up-edit-screen-form input,
+.up-edit-screen-form select {
+  width: 100%;
+  height: 48px;
+  display: block;
+  margin-top: 9px;
+  padding: 0 14px;
+  color: #fff;
+  background: #101210;
+  border: 1px solid #414641;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.up-edit-screen-form input:focus,
+.up-edit-screen-form select:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px #03ea0415;
+}
+
+.up-edit-screen-form input[type="date"] {
+  color-scheme: dark;
+}
+
+.up-edit-form-subheading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 30px 0 20px;
+  padding-bottom: 12px;
+  color: #03ea04;
+  border-bottom: 1px solid #353835;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.up-edit-screen-form .up-readonly-note {
+  margin-top: 25px;
+}
+
+.up-edit-screen-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #353835;
+}
+
+@media (max-width: 650px) {
+  .up-edit-screen-card {
+    padding: 20px 16px;
+  }
+
+  .up-edit-screen-heading h1 {
+    font-size: 28px;
+  }
+
+  .up-edit-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .up-edit-screen-actions {
+    flex-direction: column-reverse;
+  }
+
+  .up-edit-screen-actions .up-cancel,
+  .up-edit-screen-actions .up-save {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   EDIT PROFILE SCREEN - CENTER & FULL WIDTH FIX
+========================================= */
+
+.up-page.up-edit-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 125px 35px 55px;
+}
+
+.up-edit-page .up-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.up-edit-page .up-edit-screen-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.up-edit-page .up-edit-screen-heading .up-back-button {
+  margin: 0 0 24px;
+}
+
+.up-edit-page .up-edit-screen-heading .up-overline {
+  display: block;
+  margin: 0 0 2px;
+}
+
+.up-edit-page .up-edit-screen-card {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.up-edit-page .up-edit-screen-form {
+  width: 100%;
+}
+
+.up-edit-page .up-edit-form-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 20px;
+}
+
+@media (max-width: 650px) {
+  .up-page.up-edit-page {
+    padding: 115px 15px 35px;
+  }
+
+  .up-edit-page .up-edit-screen-card {
+    padding: 20px 16px;
+  }
+
+  .up-edit-page .up-edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   DASHBOARD LAYOUT FIX — NO NAVBAR, NO TOP GAP
+   UserProfile / TrainerProfile dashboard ke
+   andar render hote hain, isliye Navbar ki
+   125px padding ki zaroorat nahi.
+========================================= */
+
+.up-page,
+.up-page.up-edit-page {
+  padding-top: 24px !important;
+}
+
+@media (max-width: 600px) {
+  .up-page,
+  .up-page.up-edit-page {
+    padding-top: 18px !important;
+  }
+}
