@@ -357,7 +357,7 @@ const handleHomeClick = () => {
 
               <div className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
                 <Link to="/team" className="dropdown-item" onClick={handleNavigation}>
-                  Our Team
+                Trainers
                 </Link>
 
                 <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
@@ -378,9 +378,9 @@ const handleHomeClick = () => {
               </div>
             </div>
 
-            <Link to="/trainers" className="nav-link" onClick={handleNavigation}>
+            {/* <Link to="/trainers" className="nav-link" onClick={handleNavigation}>
               Trainers
-            </Link>
+            </Link> */}
 
             <Link to="/dashboard" className="nav-link dashboard-link" onClick={handleNavigation}>
               Dashboard

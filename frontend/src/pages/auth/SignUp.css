@@ -1,701 +1,777 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-/* =========================================
-   KINETIX SIGNUP
-   DARK / LIGHT / CUSTOM THEME
-========================================= */
+/* =========================================================
+   KINETIX SIGN UP — same look as the login page
+========================================================= */
 
-.signup-page {
-  --signup-bg: var(--bg-main, #030504);
-  --signup-card: var(--bg-card, #111513);
-  --signup-text: var(--text-main, #ffffff);
-  --signup-muted: var(--text-muted, #9ca3af);
-
-  /* Always receive selected global theme accent */
-  --signup-accent: var(--accent, #03ea04);
-  --signup-accent-rgb: var(--accent-rgb, 3, 234, 4);
-
-  --signup-border: var(--border-color, rgba(255,255,255,0.1));
-
-  display: flex;
-  height: 100vh;
-  width: 100%;
-  background-color: var(--signup-bg);
-  font-family: 'Inter', sans-serif;
-  color: var(--signup-text);
-  overflow: hidden;
-  perspective: 1000px;
-
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
+body.signup-active .navbar,
+body.signup-active footer,
+body.signup-active .footer,
+body.signup-active [class*="footer" i] {
+  display: none !important;
 }
 
-.signup-page * {
+html:has(.su-page),
+body:has(.su-page),
+body:has(.su-page) #root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.su-page,
+.su-page * {
   box-sizing: border-box;
 }
 
-/* =========================================
-   LEFT SIDE
-========================================= */
+.su-page {
+  --su-accent: var(--accent, #03ea04);
+  --su-text: var(--text-main, #ffffff);
+  --su-text-2: var(--text-secondary, #d0d0d0);
+  --su-card: var(--bg-card, #111513);
+  --su-bg: var(--bg-main, #030504);
+  --su-border: var(--border-color, rgba(255, 255, 255, 0.1));
+  --su-border-strong: var(--border-strong, rgba(255, 255, 255, 0.2));
 
-.signup-left {
-  flex: 1.1;
+  /* BACKGROUND OPACITY KAM KI */
+  --img-opacity: 0.70;
+  --wash: 45%;
+  --mark-opacity: 0.22;
+
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  padding: 40px;
-  overflow: hidden;
-}
-
-.left-bg-image {
-  position: absolute;
-  inset: 0;
-  background: url('/images/login-bg.png') center/cover no-repeat;
-  z-index: 0;
-}
-
-.left-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(3, 5, 4, 0.4) 0%,
-    rgba(3, 5, 4, 0.95) 100%
-  );
-  z-index: 1;
-}
-
-.left-content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.left-top-text {
-  align-self: flex-end;
-  font-size: 12px;
-  color: #ffffff;
-  font-weight: 700;
-  text-shadow: 0 0 10px rgba(255,255,255,0.3);
-}
-
-/* =========================================
-   LEFT SIDE HEADING
-========================================= */
-
-.left-bottom-text {
-  margin-top: auto;
-  margin-bottom: 40px;
-  perspective: 800px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.left-bottom-text h2 {
-  font-size: clamp(40px, 5vw, 75px);
-  font-weight: 900;
-  line-height: 0.95;
-  text-transform: uppercase;
-  font-style: italic;
-  color: #ffffff;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 1);
-}
-
-.signup-page .highlight-text {
-  color: var(--signup-accent);
-  text-shadow:
-    0 0 30px rgba(var(--signup-accent-rgb), 0.4),
-    0 10px 30px rgba(0, 0, 0, 1);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(14px, 3vh, 30px) clamp(16px, 4vw, 60px);
+  overflow-x: hidden;
+  color: var(--su-text);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
   transition: color 0.4s ease;
 }
 
-.left-bottom-text p {
-  margin-top: 20px;
-  font-size: 13px;
-  letter-spacing: 6px;
-  color: var(--signup-accent);
-  font-weight: 600;
-  text-shadow: 0 5px 15px rgba(0, 0, 0, 1);
+:root[data-bg="light"] .su-page,
+[data-theme="light"] .su-page {
+  --img-opacity: 0.35;
+  --wash: 75%;
+  --mark-opacity: 0.32;
 }
 
-/* =========================================
-   RIGHT SIDE
-========================================= */
+:root[data-bg="light"] .su-bg-image,
+[data-theme="light"] .su-bg-image {
+  filter: grayscale(0.7) contrast(1.05);
+}
 
-.signup-right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+/* =========================================================
+   BACKGROUND
+========================================================= */
 
+.su-bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--su-bg);
+  transition: background-color 0.4s ease;
+}
+
+.su-bg-image {
+  position: absolute;
+  inset: -3%;
+  background: url("/images/login-bg.png") center / cover no-repeat;
+  opacity: var(--img-opacity);
+  filter: saturate(0.85) contrast(1.05);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+  animation: su-bg-drift 30s ease-in-out infinite alternate;
+}
+
+.su-bg-wash {
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(
-      circle at 70% 50%,
-      rgba(var(--signup-accent-rgb), 0.08) 0%,
-      transparent 60%
+      ellipse 75% 65% at 50% 46%,
+      color-mix(in srgb, var(--su-bg) 30%, transparent),
+      color-mix(in srgb, var(--su-bg) var(--wash), transparent) 100%
     ),
-    var(--signup-bg);
-
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--su-bg) 55%, transparent),
+      transparent 30%,
+      color-mix(in srgb, var(--su-bg) 65%, transparent)
+    );
   transition: background 0.4s ease;
 }
 
-/* =========================================
-   SIGNUP FORM CONTAINER
-========================================= */
-
-.signup-form-container {
-  width: 100%;
-  max-width: 420px;
-  padding: 25px 30px;
-  border-radius: 16px;
-  position: relative;
-  overflow: hidden;
-
-  background: var(--signup-card);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-
-  border: 1px solid var(--signup-border);
-  border-left: 2px solid rgba(var(--signup-accent-rgb), 0.5);
-  border-top: 2px solid rgba(var(--signup-accent-rgb), 0.5);
-
-  box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.25),
-    inset 0 0 30px rgba(var(--signup-accent-rgb), 0.05),
-    0 0 40px rgba(var(--signup-accent-rgb), 0.1);
-
-  transition:
-    background 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-/* =========================================
-   ANIMATED CYBER GRID
-========================================= */
-
-.cyber-grid {
+.su-bg-grid {
   position: absolute;
   inset: 0;
-
   background-image:
-    linear-gradient(
-      rgba(var(--signup-accent-rgb), 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(var(--signup-accent-rgb), 0.05) 1px,
-      transparent 1px
-    );
-
-  background-size: 30px 30px;
-  z-index: 0;
-  pointer-events: none;
+    linear-gradient(rgba(var(--accent-rgb, 3, 234, 4), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb, 3, 234, 4), 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000, transparent 78%);
 }
 
-/* =========================================
-   PULSING BACKGROUND GLOW
-========================================= */
+.su-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb, 3, 234, 4), 0.22);
+  filter: blur(80px);
+  will-change: transform;
+}
 
-.pulse-glow {
+.su-bg-orb-1 {
+  left: -10%;
+  bottom: -26%;
+  width: 560px;
+  height: 560px;
+  animation: su-orb-a 18s ease-in-out infinite alternate;
+}
+
+.su-bg-orb-2 {
+  top: -18%;
+  right: -8%;
+  width: 460px;
+  height: 460px;
+  opacity: 0.7;
+  animation: su-orb-b 22s ease-in-out infinite alternate;
+}
+
+.su-bg-watermark {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 150%;
-  height: 150%;
   transform: translate(-50%, -50%);
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(var(--signup-accent-rgb), 0.15) 0%,
-      transparent 60%
-    );
-
-  z-index: 0;
-  pointer-events: none;
+  color: transparent;
+  font-size: clamp(90px, 17vw, 300px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-text-stroke: 2px rgba(var(--accent-rgb, 3, 234, 4), var(--mark-opacity));
+  animation: su-fade-in 1.4s ease both;
 }
 
-/* =========================================
-   GLOWING CORNER ACCENTS
-========================================= */
+/* =========================================================
+   BRAND
+========================================================= */
 
-.signup-form-container::before,
-.signup-form-container::after {
-  content: '';
+.su-brand {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  border: 3px solid var(--signup-accent);
-  pointer-events: none;
-  filter: drop-shadow(0 0 10px var(--signup-accent));
+  top: clamp(14px, 3vh, 28px);
+  left: clamp(16px, 4vw, 60px);
   z-index: 2;
-}
-
-.signup-form-container::before {
-  top: -1px;
-  left: -1px;
-  border-right: none;
-  border-bottom: none;
-  border-top-left-radius: 16px;
-}
-
-.signup-form-container::after {
-  bottom: -1px;
-  right: -1px;
-  border-left: none;
-  border-top: none;
-  border-bottom-right-radius: 16px;
-}
-
-/* =========================================
-   FORM HEADER
-========================================= */
-
-.form-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 5px;
-  position: relative;
-  z-index: 2;
+  gap: 14px;
+  text-decoration: none;
+  animation: su-fade-down 0.8s ease both;
 }
 
-.form-header h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--signup-text);
+.su-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 52px;
+  height: 34px;
 }
 
-.signup-page .form-header svg path {
-  fill: var(--signup-accent) !important;
+.su-brand-icon span {
+  display: block;
+  width: 6px;
+  border-radius: 8px;
+  background: var(--su-accent);
+  box-shadow: 0 0 12px var(--accent-glow, rgba(3, 234, 4, 0.4));
 }
 
-.signup-page .form-header svg {
-  color: var(--signup-accent) !important;
-  filter: drop-shadow(
-    0 0 8px rgba(var(--signup-accent-rgb), 0.5)
-  ) !important;
+.su-brand-icon span:nth-child(1),
+.su-brand-icon span:nth-child(5) { height: 20px; }
+.su-brand-icon span:nth-child(2),
+.su-brand-icon span:nth-child(4) { height: 33px; }
+.su-brand-icon span:nth-child(3) {
+  width: 17px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--su-text);
 }
 
-.signup-page .text-green {
-  color: var(--signup-accent) !important;
-  text-shadow: 0 0 15px rgba(var(--signup-accent-rgb), 0.5);
-}
-
-/* =========================================
-   FORM SUBTITLE
-========================================= */
-
-.form-subtitle {
-  font-size: 12px;
-  color: var(--signup-muted);
-  margin-bottom: 15px;
-  line-height: 1.4;
-  position: relative;
-  z-index: 2;
-}
-
-/* =========================================
-   FORM ELEMENTS
-========================================= */
-
-.compact-form {
+.su-brand-words {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  position: relative;
-  z-index: 2;
+  gap: 4px;
 }
 
-.input-group {
-  position: relative;
+.su-brand-words strong {
+  color: var(--su-accent);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 6px;
 }
 
-/* =========================================
-   INPUT ICONS
-========================================= */
+.su-brand-words small {
+  color: var(--su-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-align: center;
+}
 
-.input-icon {
+/* =========================================================
+   CENTERED PANEL
+========================================================= */
+
+.su-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.su-panel-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 580px;
+  padding: 4px;
+  border-radius: 31px;
+}
+
+.su-panel-wrap::before {
   position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--signup-muted);
+  z-index: -2;
+  inset: -15px;
+  border-radius: 40px;
+  background: var(--accent-soft, rgba(3, 234, 4, 0.1));
+  filter: blur(32px);
+  content: "";
+  animation: su-glow-pulse 3s ease-in-out infinite;
+}
+
+.su-neon {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1.5px solid var(--su-accent);
+  border-radius: 31px;
+}
+
+.su-neon-front {
+  inset: 0;
+  box-shadow:
+    0 0 8px var(--accent-glow, rgba(3, 234, 4, 0.55)),
+    inset 0 0 8px var(--accent-soft, rgba(3, 234, 4, 0.08));
+  animation: su-border-pulse 2.5s ease-in-out infinite;
+}
+
+.su-neon-back {
+  inset: -7px;
+  border-color: var(--accent-glow, rgba(3, 234, 4, 0.65));
+  border-radius: 36px;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 0 18px var(--accent-soft, rgba(3, 234, 4, 0.15));
+  animation: su-frame-drift 5s ease-in-out infinite alternate;
+}
+
+.su-panel {
+  position: relative;
+  width: 100%;
+  padding: clamp(18px, 3.4vh, 34px) clamp(20px, 3vw, 38px);
+  overflow: hidden;
+  border: 1px solid var(--su-border);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--su-card) 90%, transparent);
+  box-shadow:
+    0 20px 70px var(--shadow-color, rgba(0, 0, 0, 0.5)),
+    inset 0 0 40px var(--accent-soft, rgba(3, 234, 4, 0.03));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.su-panel::before {
+  position: absolute;
+  top: -100%;
+  left: -50%;
+  width: 35%;
+  height: 300%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-soft, rgba(3, 234, 4, 0.04)),
+    transparent
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  content: "";
+  animation: su-panel-shimmer 8s ease-in-out infinite;
+}
+
+/* ---------- heading ---------- */
+
+.su-heading {
+  position: relative;
   display: flex;
   align-items: center;
-  z-index: 3;
-  transition: color 0.3s ease;
+  justify-content: center;
+  gap: 12px;
 }
 
-/* =========================================
-   INPUT FIELDS
-========================================= */
+.su-bolt {
+  width: 26px;
+  height: 26px;
+  fill: var(--su-accent);
+  filter: drop-shadow(0 0 8px var(--accent-glow, rgba(3, 234, 4, 0.5)));
+}
 
-.input-group input {
-  width: 100%;
-  padding: 10px 38px 10px 38px;
-  background: var(--signup-bg);
-  border: 1px solid var(--signup-border);
-  border-radius: 8px;
-  color: var(--signup-text);
-  font-size: 13px;
+.su-heading h2 {
+  margin: 0;
+  color: var(--su-text);
+  font-size: clamp(22px, 3.8vh, 30px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
 
-  transition:
-    background 0.4s ease,
-    color 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+.su-heading h2 span {
+  color: var(--su-accent);
+}
 
+.su-subtitle {
   position: relative;
-  z-index: 2;
+  margin: 8px 0 clamp(12px, 2.4vh, 20px);
+  color: var(--su-text-2);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.input-group input::placeholder {
-  color: var(--signup-muted);
+/* =========================================================
+   FORM
+========================================================= */
+
+.su-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.6vh, 14px);
 }
 
-.input-group input:focus {
-  outline: none;
-  background: var(--signup-bg);
-  border-color: var(--signup-accent);
-
-  box-shadow:
-    0 0 10px rgba(var(--signup-accent-rgb), 0.12);
+.su-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.input-group input:focus ~ .input-icon {
-  color: var(--signup-accent);
+.su-row-single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* =========================================
-   LASER LINE EFFECT
-========================================= */
-
-.laser-line {
+.su-hidden {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0%;
-  height: 2px;
-  background: var(--signup-accent);
-
-  box-shadow:
-    0 0 10px var(--signup-accent),
-    0 0 20px rgba(var(--signup-accent-rgb), 0.5);
-
-  transition: all 0.4s ease;
-  transform: translateX(-50%);
-  z-index: 3;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.input-group input:focus ~ .laser-line {
+.su-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: clamp(46px, 6.4vh, 54px);
+  padding: 0 14px;
+  border: 1px solid var(--su-border-strong);
+  border-radius: 10px;
+  background: var(--su-bg);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.su-field:focus-within {
+  border-color: var(--su-accent);
+  box-shadow:
+    0 0 0 2px var(--accent-soft, rgba(3, 234, 4, 0.15)),
+    0 0 18px var(--accent-soft, rgba(3, 234, 4, 0.15));
+}
+
+.su-field > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-muted, #a0a0a0);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease;
+}
+
+.su-field:focus-within > svg {
+  stroke: var(--su-accent);
+}
+
+.su-field input {
+  flex: 1;
+  min-width: 0;
   width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--su-text);
+  font-family: inherit;
+  font-size: 16px;
 }
 
-/* =========================================
-   PASSWORD EYE ICON
-========================================= */
-
-.eye-icon {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  font-size: 14px;
-  opacity: 0.65;
-  z-index: 4;
-  color: var(--signup-text);
-}
-
-.eye-icon:hover {
+.su-field input::placeholder {
+  color: color-mix(in srgb, var(--su-text-2) 70%, var(--su-bg));
   opacity: 1;
 }
 
-/* =========================================
-   ROLE SELECTION
-========================================= */
+.su-field input:-webkit-autofill,
+.su-field input:-webkit-autofill:hover,
+.su-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--su-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--su-bg) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
 
-.role-selection {
+.su-eye {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--su-accent);
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+
+.su-eye svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.su-eye:hover {
+  filter: brightness(1.25);
+}
+
+.su-eye:focus-visible,
+.su-submit:focus-visible,
+.su-google:focus-visible,
+.su-login-link a:focus-visible {
+  outline: 2px solid var(--su-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- message ---------- */
+
+.su-message {
+  margin: 0;
+  color: var(--su-accent);
+  font-size: 13px;
+  line-height: 1.5;
+  animation: su-message-in 0.35s ease both;
+}
+
+/* ---------- submit ---------- */
+
+.su-submit {
   position: relative;
-  z-index: 2;
-}
-
-.role-selection p {
-  font-size: 11px;
-  color: var(--signup-muted);
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.role-options {
-  display: flex;
-  gap: 8px;
-}
-
-.role-box {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  background: var(--signup-bg);
-  border: 1px solid var(--signup-border);
-  border-radius: 6px;
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.role-box span {
-  font-size: 11px;
-  color: var(--signup-muted);
-}
-
-.role-box.active {
-  border-color: var(--signup-accent);
-  background: rgba(var(--signup-accent-rgb), 0.12);
-}
-
-.role-box.active span {
-  color: var(--signup-accent);
-  font-weight: 700;
-}
-
-/* =========================================
-   SIGNUP BUTTON
-========================================= */
-
-.signup-btn {
+  gap: 12px;
   width: 100%;
-  padding: 12px;
-  background: var(--signup-accent);
-  color: #071009;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 800;
+  min-height: clamp(46px, 6.2vh, 54px);
+  padding: 8px 20px;
+  overflow: hidden;
+  border: 1px solid var(--su-accent);
+  border-radius: 10px;
+  background: var(--su-accent);
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
   cursor: pointer;
+  box-shadow: 0 0 18px var(--accent-soft, rgba(3, 234, 4, 0.15));
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
 
+:root[data-bg="light"] .su-submit,
+[data-theme="light"] .su-submit {
+  color: #ffffff;
+}
+
+.su-submit::before {
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 40%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(24deg);
+  content: "";
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.su-submit:hover::before {
+  left: 140%;
+}
+
+.su-submit:hover {
+  box-shadow:
+    0 0 22px var(--accent-glow, rgba(3, 234, 4, 0.4)),
+    0 5px 25px var(--accent-soft, rgba(3, 234, 4, 0.15));
+  filter: brightness(1.06);
+}
+
+.su-submit:active {
+  filter: brightness(0.92);
+}
+
+.su-submit > span {
+  position: relative;
+}
+
+.su-arrow {
+  font-size: 22px;
+  line-height: 1;
+  animation: su-arrow-nudge 1.5s ease-in-out infinite;
+}
+
+/* ---------- divider / google / login link ---------- */
+
+.su-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: clamp(10px, 2vh, 18px) 0;
+  color: var(--su-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.su-divider::before,
+.su-divider::after {
+  flex: 1;
+  border-bottom: 1px solid var(--su-border-strong);
+  content: "";
+}
+
+.su-divider span {
+  padding: 0 14px;
+}
+
+.su-google {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-
-  position: relative;
-  overflow: hidden;
-  margin-top: 5px;
-
-  transition:
-    background 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-.signup-btn:hover {
-  box-shadow: 0 0 20px rgba(var(--signup-accent-rgb), 0.3);
-}
-
-.electric-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(255,255,255,0.8),
-      transparent
-    );
-
-  transform: skewX(-20deg);
-  transition: all 0.6s ease;
-}
-
-.electric-btn:hover::before {
-  left: 200%;
-}
-
-/* =========================================
-   DIVIDER
-========================================= */
-
-.divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 12px 0;
-  color: var(--signup-muted);
-  font-size: 11px;
-  font-weight: 600;
-  position: relative;
-  z-index: 2;
-}
-
-.divider::before,
-.divider::after {
-  content: '';
-  flex: 1;
-  border-bottom: 1px solid var(--signup-border);
-}
-
-.divider span {
-  padding: 0 10px;
-}
-
-/* =========================================
-   GOOGLE BUTTON
-========================================= */
-
-.google-btn {
   width: 100%;
-  padding: 10px;
-  background: var(--signup-bg);
-  border: 1px solid var(--signup-border);
-  border-radius: 8px;
-  color: var(--signup-text);
-  font-size: 13px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
+  height: clamp(44px, 6vh, 50px);
+  border: 1px solid var(--su-border-strong);
+  border-radius: 10px;
+  background: var(--su-bg);
+  color: var(--su-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  position: relative;
-  z-index: 2;
-
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
-.google-btn:hover {
-  border-color: var(--signup-accent);
-  background: var(--hover-bg, var(--signup-bg));
+.su-google:hover:not(:disabled) {
+  border-color: var(--su-accent);
+  box-shadow: 0 0 16px var(--accent-soft, rgba(3, 234, 4, 0.15));
 }
 
-.google-btn:disabled {
+.su-google:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
 
-/* =========================================
-   LOGIN LINK
-========================================= */
-
-.login-link {
-  text-align: center;
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--signup-muted);
+.su-login-link {
   position: relative;
-  z-index: 2;
+  margin: clamp(10px, 2vh, 16px) 0 0;
+  color: var(--su-text-2);
+  font-size: 14px;
+  text-align: center;
 }
 
-.login-link a {
-  color: var(--signup-accent);
+.su-login-link a {
+  color: var(--su-accent);
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s ease;
 }
 
-.login-link a:hover {
+.su-login-link a:hover {
   text-decoration: underline;
 }
 
-/* =========================================
-   SPINNER
-========================================= */
-
-.spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(var(--signup-accent-rgb), 0.3);
-  border-top-color: var(--signup-accent);
+.su-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-soft, rgba(3, 234, 4, 0.3));
+  border-top-color: var(--su-accent);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: su-spin 0.8s linear infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+.su-tagline {
+  position: relative;
+  z-index: 1;
+  margin: clamp(10px, 2.2vh, 22px) 0 0;
+  color: var(--su-text-2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+@media (max-height: 780px) {
+  .su-tagline { display: none; }
+  .su-bg-orb { filter: blur(60px); }
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes su-fade-down {
+  from { opacity: 0; transform: translateY(-15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes su-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes su-message-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes su-bg-drift {
+  from { transform: scale(1.02) translate3d(-1%, 0, 0); }
+  to   { transform: scale(1.08) translate3d(1%, -1%, 0); }
+}
+
+@keyframes su-orb-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(8vw, -6vh, 0) scale(1.15); }
+}
+
+@keyframes su-orb-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-7vw, 8vh, 0) scale(1.1); }
+}
+
+@keyframes su-border-pulse {
+  0%, 100% {
+    opacity: 0.8;
+    box-shadow:
+      0 0 7px var(--accent-glow, rgba(3, 234, 4, 0.4)),
+      inset 0 0 7px var(--accent-soft, rgba(3, 234, 4, 0.05));
+  }
+  50% {
+    opacity: 1;
+    box-shadow:
+      0 0 18px var(--accent-glow, rgba(3, 234, 4, 0.75)),
+      0 0 32px var(--accent-soft, rgba(3, 234, 4, 0.12)),
+      inset 0 0 12px var(--accent-soft, rgba(3, 234, 4, 0.1));
   }
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+@keyframes su-frame-drift {
+  from { transform: rotate(-1.2deg) translate(-2px, 1px); }
+  to   { transform: rotate(1deg) translate(2px, -1px); }
+}
 
-@media (max-width: 900px) {
-  .signup-page {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    overflow-y: auto;
+@keyframes su-glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.98); }
+  50%      { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes su-panel-shimmer {
+  0%, 65% { left: -50%; }
+  100%    { left: 130%; }
+}
+
+@keyframes su-arrow-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(5px); }
+}
+
+@keyframes su-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 560px) {
+  .su-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .signup-left {
-    min-height: 300px;
-    padding: 20px;
+  .su-heading h2 {
+    font-size: 21px;
   }
 
-  .left-bottom-text {
-    margin-bottom: 20px;
-  }
+  .su-brand-words strong { font-size: 20px; letter-spacing: 4px; }
+  .su-brand-icon { width: 44px; }
 
-  .left-bottom-text h2 {
-    font-size: 40px;
-  }
-
-  .signup-right {
-    padding: 15px;
-  }
-
-  .signup-form-container {
-    margin: 15px 0;
+  .su-page {
+    padding-top: 72px;
   }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
+@media (max-width: 380px) {
+  .su-panel { padding-inline: 16px; }
+}
 
-@media (max-width: 480px) {
-  .signup-left {
-    min-height: 250px;
-  }
-
-  .left-bottom-text h2 {
-    font-size: 34px;
-  }
-
-  .left-top-text {
-    font-size: 10px;
-    letter-spacing: 2px !important;
-  }
-
-  .signup-form-container {
-    padding: 22px 18px;
-  }
-
-  .form-header h2 {
-    font-size: 17px;
+@media (prefers-reduced-motion: reduce) {
+  .su-page *,
+  .su-page *::before,
+  .su-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
