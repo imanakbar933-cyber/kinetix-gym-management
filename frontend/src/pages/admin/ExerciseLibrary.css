@@ -1,143 +1,688 @@
+
 .exlib-container {
-  padding: 30px;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  background-color: #0f0f0f; /* Aapke dashboard ka background color */
+  width: 100%;
   min-height: 100vh;
+  padding: 30px;
+  background: #0b0e0b;
+  color: #f4f7f4;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+
+.exlib-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+  margin-bottom: 28px;
 }
 
 .exlib-header h1 {
-  font-size: 28px;
-  margin: 0;
-  font-weight: 700;
+  color: #03ea04;
+  font-size: 30px;
+  margin: 0 0 8px;
 }
 
 .exlib-header p {
-  color: #9ca3af;
-  margin-top: 5px;
-  font-size: 14px;
+  color: #a5afa5;
+  font-size: 15px;
+  margin: 0;
 }
+
+.exlib-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  background: #03ea04;
+  color: #071007;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.25s ease;
+}
+
+.exlib-add-btn:hover {
+  background: #00c900;
+  transform: translateY(-2px);
+}
+
+/* SEARCH */
 
 .exlib-search-bar {
   display: flex;
   align-items: center;
-  background: #1a1a1a;
-  border: 1px solid #333;
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+  height: 48px;
+  padding: 0 15px;
+  margin-bottom: 22px;
+  box-sizing: border-box;
+  background: #151a15;
+  border: 1px solid #293529;
   border-radius: 8px;
-  padding: 10px 15px;
-  margin: 25px 0;
-}
-
-.exlib-search-bar span {
-  color: #666;
-  margin-right: 10px;
+  color: #03ea04;
 }
 
 .exlib-search-bar input {
+  width: 100%;
+  height: 100%;
   background: transparent;
   border: none;
-  color: #fff;
-  width: 100%;
   outline: none;
+  color: #fff;
   font-size: 14px;
 }
+
+.exlib-search-bar input::placeholder {
+  color: #879187;
+}
+
+/* CATEGORY TABS */
 
 .exlib-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 25px;
-  flex-wrap: wrap;
 }
 
 .exlib-tabs button {
-  background: #1a1a1a;
-  color: #9ca3af;
-  border: 1px solid #333;
-  padding: 8px 16px;
-  border-radius: 20px;
-  cursor: pointer;
+  padding: 9px 18px;
+  background: #151a15;
+  border: 1px solid #303a30;
+  border-radius: 7px;
+  color: #b8c2b8;
   font-size: 14px;
-  transition: 0.2s;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
+.exlib-tabs button:hover,
 .exlib-tabs button.active {
-  background: #22c55e; /* Neon Green */
-  color: #000;
-  border-color: #22c55e;
-  font-weight: 600;
+  background: #03ea04;
+  color: #071007;
+  border-color: #03ea04;
+  font-weight: 700;
 }
+
+/* EXERCISE GRID */
 
 .exlib-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .exlib-card {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 12px;
   overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
+  background: #151a15;
+  border: 1px solid #293529;
+  border-radius: 11px;
+  transition: 0.25s ease;
 }
 
 .exlib-card:hover {
-  transform: translateY(-5px);
-  border-color: #22c55e;
+  transform: translateY(-4px);
+  border-color: #03ea04;
+  box-shadow: 0 8px 25px #03ea0410;
 }
 
 .exlib-image-wrapper {
   position: relative;
-  height: 180px;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
 }
 
 .exlib-image-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: 0.3s ease;
+}
+
+.exlib-card:hover .exlib-image-wrapper img {
+  transform: scale(1.04);
 }
 
 .exlib-badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #22c55e;
-  color: #000;
-  font-size: 11px;
+  top: 13px;
+  left: 13px;
+  padding: 7px 12px;
+  background: #03ea04;
+  color: #071007;
+  border-radius: 5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 4px;
-  text-transform: uppercase;
 }
 
 .exlib-card-content {
-  padding: 15px;
+  padding: 18px;
 }
 
 .exlib-card-content h3 {
-  margin: 0 0 5px 0;
+  margin: 0 0 10px;
+  color: #fff;
   font-size: 18px;
 }
 
 .exlib-card-content p {
-  color: #9ca3af;
-  font-size: 13px;
-  margin: 0 0 15px 0;
-}
-
-.exlib-view-btn {
-  background: transparent;
-  color: #22c55e;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
+  margin: 0 0 16px;
+  color: #a5afa5;
   font-size: 14px;
 }
 
+.exlib-view-btn {
+  width: 100%;
+  padding: 11px 15px;
+  background: transparent;
+  border: 1px solid #03ea04;
+  border-radius: 7px;
+  color: #03ea04;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.exlib-view-btn:hover {
+  background: #03ea04;
+  color: #071007;
+}
+
+/* EMPTY STATE */
+
 .exlib-empty {
+  padding: 45px 20px;
   text-align: center;
-  color: #666;
-  padding: 50px;
+  color: #a5afa5;
+  font-size: 16px;
+}
+
+/* ADD EXERCISE SCREEN */
+
+.exlib-add-screen {
+  max-width: 1200px;
+}
+
+.exlib-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  margin-bottom: 25px;
+  background: transparent;
+  border: 1px solid #03ea04;
+  border-radius: 7px;
+  color: #03ea04;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.exlib-back-btn:hover {
+  background: #03ea0415;
+}
+
+.exlib-screen-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  color: #03ea04;
+}
+
+.exlib-screen-heading h1 {
+  margin: 0 0 8px;
+  font-size: 29px;
+  color: #03ea04;
+}
+
+.exlib-screen-heading p {
+  margin: 0;
+  color: #a5afa5;
+  font-size: 15px;
+}
+
+.exlib-add-form {
+  padding: 27px;
+  background: #151a15;
+  border: 1px solid #293529;
+  border-radius: 12px;
+}
+
+.exlib-add-form h3 {
+  margin: 0 0 23px;
+  color: #03ea04;
+  font-size: 20px;
+}
+
+.exlib-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.exlib-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.exlib-field label {
+  color: #e5ece5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.exlib-field input,
+.exlib-field select,
+.exlib-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  background: #0b0e0b;
+  border: 1px solid #354035;
+  border-radius: 7px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.exlib-field input,
+.exlib-field select {
+  min-height: 44px;
+}
+
+.exlib-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.exlib-field input:focus,
+.exlib-field select:focus,
+.exlib-field textarea:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px #03ea0415;
+}
+
+.exlib-field input::placeholder,
+.exlib-field textarea::placeholder {
+  color: #788378;
+}
+
+.exlib-field select option {
+  background: #151a15;
+  color: #fff;
+}
+
+.exlib-full-width {
+  grid-column: 1 / -1;
+}
+
+/* FORM BUTTONS */
+
+.exlib-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 13px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #303a30;
+}
+
+.exlib-cancel-btn,
+.exlib-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.exlib-cancel-btn {
+  background: transparent;
+  border: 1px solid #657065;
+  color: #d0d8d0;
+}
+
+.exlib-cancel-btn:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.exlib-save-btn {
+  background: #03ea04;
+  border: 1px solid #03ea04;
+  color: #071007;
+}
+
+.exlib-save-btn:hover {
+  background: #00c900;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .exlib-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .exlib-container {
+    padding: 18px;
+  }
+
+  .exlib-header {
+    gap: 12px;
+  }
+
+  .exlib-header h1 {
+    font-size: 23px;
+  }
+
+  .exlib-header p {
+    font-size: 12px;
+  }
+
+  .exlib-add-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .exlib-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exlib-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exlib-full-width {
+    grid-column: auto;
+  }
+
+  .exlib-add-form {
+    padding: 18px;
+  }
+
+  .exlib-screen-heading h1 {
+    font-size: 24px;
+  }
+
+  .exlib-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .exlib-form-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   EXERCISE LIBRARY — 3D BUTTONS
+   Add this line under your existing CSS import in ExerciseLibrary.jsx:
+
+       import "./ExerciseLibrary.3d.css";
+
+   Each button gets a thick bottom edge, lifts on hover and
+   presses down on click. An invisible ::after extends 4px past
+   every button, so the pointer stays inside it while it moves
+   and a click always lands.
+========================================================= */
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+) {
+  --edge: #0c100c;
+  --edge-h: 4px;
+  --glow: transparent;
+
+  position: relative;
+  box-shadow:
+    0 var(--edge-h) 0 var(--edge),
+    0 calc(var(--edge-h) * 2) 16px var(--glow);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    box-shadow 0.22s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+)::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 calc(var(--edge-h) + 3px) 0 var(--edge),
+    0 calc(var(--edge-h) * 3) 24px var(--glow);
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):active {
+  transform: translateY(calc(var(--edge-h) - 1px));
+  box-shadow: 0 1px 0 var(--edge), 0 3px 8px var(--glow);
+}
+
+/* ---- thickness colour of each button ---- */
+
+.exlib-container button.exlib-add-btn,
+.exlib-container button.exlib-save-btn {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container .exlib-tabs button {
+  --edge: #0e130e;
+  --edge-h: 3px;
+}
+
+.exlib-container .exlib-tabs button:hover,
+.exlib-container .exlib-tabs button.active {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.25);
+}
+
+.exlib-container button.exlib-view-btn,
+.exlib-container button.exlib-back-btn {
+  --edge: #0d5a0e;
+  --edge-h: 3px;
+  --glow: rgba(3, 234, 4, 0.12);
+}
+
+.exlib-container button.exlib-view-btn:hover,
+.exlib-container button.exlib-back-btn:hover {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container button.exlib-cancel-btn {
+  --edge: #1a201a;
+  --edge-h: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exlib-container * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   PASTE AT THE VERY END OF ExerciseLibrary.css
+   3D BUTTONS FOR VIEW DETAILS, SAVE & ACTION BUTTONS
+========================================================= */
+
+.exlib-container button.exlib-view-btn,
+.exlib-container button.exlib-save-btn,
+.exlib-container button.exlib-back-btn,
+.exlib-container button.exlib-cancel-btn,
+.exlib-container [class*="view"] button,
+.exlib-container [class*="detail"] button,
+.exlib-container [class*="action"] button {
+  position: relative !important;
+  cursor: pointer !important;
+  transform: translateY(0) !important;
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+/* View Details Button - 3D */
+.exlib-container button.exlib-view-btn {
+  background: linear-gradient(180deg, #163318 0%, #0d1f0e 100%) !important;
+  border: 1px solid #03ea04 !important;
+  border-radius: 8px !important;
+  color: #03ea04 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 5px 0 #054d07,
+    0 8px 16px rgba(3, 234, 4, 0.22) !important;
+}
+
+.exlib-container button.exlib-view-btn:hover {
+  background: linear-gradient(180deg, #24ff20 0%, #03ea04 100%) !important;
+  color: #071007 !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 7px 0 #028a03,
+    0 12px 22px rgba(3, 234, 4, 0.36) !important;
+}
+
+.exlib-container button.exlib-view-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 #028a03,
+    0 2px 6px rgba(3, 234, 4, 0.2) !important;
+}
+
+/* Save Button - 3D */
+.exlib-container button.exlib-save-btn {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%) !important;
+  border: 1px solid #6bff68 !important;
+  border-radius: 8px !important;
+  color: #071007 !important;
+  font-weight: 800 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 6px 0 #016b02,
+    0 10px 20px rgba(3, 234, 4, 0.35) !important;
+}
+
+.exlib-container button.exlib-save-btn:hover {
+  background: linear-gradient(180deg, #4aff47 0%, #00d100 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 8px 0 #015402,
+    0 14px 26px rgba(3, 234, 4, 0.45) !important;
+}
+
+.exlib-container button.exlib-save-btn:active {
+  transform: translateY(5px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 #015402,
+    0 3px 8px rgba(3, 234, 4, 0.25) !important;
+}
+
+/* Back & Cancel Buttons inside View / Form Screens - 3D */
+.exlib-container button.exlib-back-btn,
+.exlib-container button.exlib-cancel-btn {
+  background: linear-gradient(180deg, #1d261d 0%, #121812 100%) !important;
+  border: 1px solid #3c4b3c !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 0 #070a07,
+    0 7px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+.exlib-container button.exlib-back-btn:hover,
+.exlib-container button.exlib-cancel-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 0 #050805,
+    0 10px 18px rgba(0, 0, 0, 0.5) !important;
+}
+
+.exlib-container button.exlib-back-btn:active,
+.exlib-container button.exlib-cancel-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #050805,
+    0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Any extra buttons inside Exercise Details page - 3D */
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn) {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%) !important;
+  border: 1px solid #6bff68 !important;
+  border-radius: 8px !important;
+  color: #071007 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 #016b02,
+    0 9px 18px rgba(3, 234, 4, 0.3) !important;
+}
+
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn):hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 7px 0 #015402,
+    0 12px 22px rgba(3, 234, 4, 0.4) !important;
+}
+
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn):active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 #015402,
+    0 2px 6px rgba(3, 234, 4, 0.2) !important;
 }

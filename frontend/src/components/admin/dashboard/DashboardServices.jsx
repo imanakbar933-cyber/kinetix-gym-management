@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import "./DashboardServices.css";
 
@@ -238,13 +237,13 @@ function loadInitialItems() {
 
 function DashboardServices() {
   const [items, setItems] = useState(loadInitialItems);
+  const [screen, setScreen] = useState("list"); // "list" | "add" | "edit"
   const [activeTab, setActiveTab] = useState("catalog");
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [ageFilter, setAgeFilter] = useState("All");
   const [selectedAge, setSelectedAge] = useState(0);
 
-  const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
 
@@ -283,16 +282,26 @@ function DashboardServices() {
   const formatPrice = (price) =>
     `Rs. ${Number(price).toLocaleString("en-PK")}`;
 
-  const openAddModal = () => {
+  const openAddScreen = () => {
     setEditingId(null);
     setForm(emptyForm);
-    setShowModal(true);
+    setSelectedDetail(null);
+    setScreen("add");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const openEditModal = (item) => {
+  const openEditScreen = (item) => {
     setEditingId(item.id);
     setForm({ ...item });
-    setShowModal(true);
+    setSelectedDetail(null);
+    setScreen("edit");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const backToListScreen = () => {
+    setScreen("list");
+    setEditingId(null);
+    setForm(emptyForm);
   };
 
   const handleSubmit = (e) => {
@@ -308,7 +317,7 @@ function DashboardServices() {
       return;
     }
 
-    if (editingId) {
+    if (screen === "edit" && editingId !== null) {
       setItems((prev) =>
         prev.map((item) =>
           item.id === editingId
@@ -325,7 +334,8 @@ function DashboardServices() {
       notify("New item added successfully!");
     }
 
-    setShowModal(false);
+    setScreen("list");
+    setEditingId(null);
     setForm(emptyForm);
   };
 
@@ -351,18 +361,188 @@ function DashboardServices() {
     notify("Status updated!");
   };
 
+  /* =========================================================
+     FULL SCREEN: ADD NEW ITEM / EDIT ITEM
+  ========================================================= */
+  if (screen === "add" || screen === "edit") {
+    const isEdit = screen === "edit";
+
+    return (
+      <div className="ds-page">
+        <div className="ds-screen-topbar">
+          <button
+            type="button"
+            className="ds-back-btn"
+            onClick={backToListScreen}
+          >
+            ← Back to Catalog
+          </button>
+          <span className="ds-count">
+            {isEdit ? `EDITING #${editingId}` : "NEW ENTRY"}
+          </span>
+        </div>
+
+        <div className="ds-form-screen">
+          <div className="ds-form-screen-header">
+            <small>KINETIX MANAGEMENT</small>
+            <h1>
+              {isEdit ? "Edit " : "Add New "}
+              <span>{isEdit ? form.name || "Item" : "Item"}</span>
+            </h1>
+            <p>
+              {isEdit
+                ? "Update item details, pricing, availability, and target age group."
+                : "Create a new gym service, product, nutrition plan, or exercise program."}
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div className="ds-form-grid">
+              <label>
+                Item Name *
+                <input
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Enter item name"
+                />
+              </label>
+
+              <label>
+                Category *
+                <select
+                  value={form.category}
+                  onChange={(e) =>
+                    setForm({ ...form, category: e.target.value })
+                  }
+                >
+                  {categories
+                    .filter((c) => c !== "All")
+                    .map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                </select>
+              </label>
+
+              <label>
+                Price (PKR) *
+                <input
+                  required
+                  type="number"
+                  min="0"
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: e.target.value })}
+                  placeholder="Enter price"
+                />
+              </label>
+
+              <label>
+                Duration
+                <select
+                  value={form.duration}
+                  onChange={(e) =>
+                    setForm({ ...form, duration: e.target.value })
+                  }
+                >
+                  <option>Monthly</option>
+                  <option>Weekly</option>
+                  <option>Daily</option>
+                  <option>Per Pack</option>
+                  <option>Per Piece</option>
+                  <option>Per Pair</option>
+                  <option>Per Set</option>
+                  <option>Per Kit</option>
+                  <option>One Time</option>
+                </select>
+              </label>
+
+              <label>
+                Icon / Emoji
+                <input
+                  value={form.icon}
+                  onChange={(e) => setForm({ ...form, icon: e.target.value })}
+                  placeholder="💪"
+                />
+              </label>
+
+              <label>
+                Age Group
+                <select
+                  value={form.age}
+                  onChange={(e) => setForm({ ...form, age: e.target.value })}
+                >
+                  <option>All Ages</option>
+                  <option>15-18</option>
+                  <option>19-30</option>
+                  <option>19-35</option>
+                  <option>19-45</option>
+                  <option>46-60+</option>
+                  <option>60+</option>
+                </select>
+              </label>
+
+              <label className="ds-full-field">
+                Status
+                <select
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value })}
+                >
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </label>
+
+              <label className="ds-full-field">
+                Description *
+                <textarea
+                  required
+                  rows="4"
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
+                  placeholder="Describe this service or product..."
+                />
+              </label>
+            </div>
+
+            <div className="ds-form-screen-actions">
+              <button
+                type="button"
+                className="ds-cancel-btn"
+                onClick={backToListScreen}
+              >
+                Cancel
+              </button>
+              <button type="submit" className="ds-save-btn">
+                {isEdit ? "Save Changes" : "＋ Add Item"}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {toast && <div className="ds-toast">✓ {toast}</div>}
+      </div>
+    );
+  }
+
+  /* =========================================================
+     MAIN DASHBOARD SCREEN
+  ========================================================= */
   return (
     <div className="ds-page">
-
       {/* HEADER */}
       <div className="ds-header">
         <div>
-          
-          <h1>Services <span>& Products</span></h1>
+          <h1>
+            Services <span>& Products</span>
+          </h1>
           <p>Manage your gym services, products and fitness programs.</p>
         </div>
 
-        <button className="ds-add-btn" onClick={openAddModal}>
+        <button type="button" className="ds-add-btn" onClick={openAddScreen}>
           <span>＋</span> Add New Item
         </button>
       </div>
@@ -409,6 +589,7 @@ function DashboardServices() {
       {/* TABS */}
       <div className="ds-tabs">
         <button
+          type="button"
           className={activeTab === "catalog" ? "active" : ""}
           onClick={() => setActiveTab("catalog")}
         >
@@ -416,6 +597,7 @@ function DashboardServices() {
         </button>
 
         <button
+          type="button"
           className={activeTab === "age" ? "active" : ""}
           onClick={() => setActiveTab("age")}
         >
@@ -423,6 +605,7 @@ function DashboardServices() {
         </button>
 
         <button
+          type="button"
           className={activeTab === "nutrition" ? "active" : ""}
           onClick={() => setActiveTab("nutrition")}
         >
@@ -452,7 +635,10 @@ function DashboardServices() {
               />
             </div>
 
-            <select value={ageFilter} onChange={(e) => setAgeFilter(e.target.value)}>
+            <select
+              value={ageFilter}
+              onChange={(e) => setAgeFilter(e.target.value)}
+            >
               <option value="All">All Age Groups</option>
               <option value="All Ages">All Ages</option>
               <option value="19-30">19–30 Years</option>
@@ -465,6 +651,7 @@ function DashboardServices() {
           <div className="ds-category-list">
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat}
                 className={category === cat ? "selected" : ""}
                 onClick={() => setCategory(cat)}
@@ -486,16 +673,18 @@ function DashboardServices() {
                   if (e.key === "Enter") setSelectedDetail(item);
                 }}
               >
-                <div className="ds-item-top">
-                  <div className="ds-item-icon">{item.icon}</div>
-                  <span className={`ds-status ${item.status.toLowerCase()}`}>
-                    {item.status}
-                  </span>
-                </div>
+                <div className="ds-item-icon">{item.icon}</div>
 
-                <span className="ds-item-category">{item.category}</span>
-                <h3>{item.name}</h3>
-                <p className="ds-item-description">{item.description}</p>
+                <div className="ds-item-main">
+                  <div className="ds-item-top">
+                    <span className="ds-item-category">{item.category}</span>
+                    <span className={`ds-status ${item.status.toLowerCase()}`}>
+                      {item.status}
+                    </span>
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p className="ds-item-description">{item.description}</p>
+                </div>
 
                 <div className="ds-item-details">
                   <div>
@@ -513,21 +702,33 @@ function DashboardServices() {
                   <strong>{item.age}</strong>
                 </div>
 
-                <div className="ds-view-detail">View Full Details ↗</div>
-
                 <div className="ds-item-actions">
-                  <button onClick={(e) => { e.stopPropagation(); openEditModal(item); }}>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openEditScreen(item);
+                    }}
+                  >
                     ✎ Edit
                   </button>
                   <button
+                    type="button"
                     className="ds-status-btn"
-                    onClick={(e) => { e.stopPropagation(); toggleStatus(item.id); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleStatus(item.id);
+                    }}
                   >
                     {item.status === "Active" ? "Disable" : "Activate"}
                   </button>
                   <button
+                    type="button"
                     className="ds-delete-btn"
-                    onClick={(e) => { e.stopPropagation(); deleteItem(item.id); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      deleteItem(item.id);
+                    }}
                     title="Delete item"
                   >
                     ✕
@@ -560,6 +761,7 @@ function DashboardServices() {
           <div className="ds-age-grid">
             {agePrograms.map((program, index) => (
               <button
+                type="button"
                 className={`ds-age-card ${selectedAge === index ? "active" : ""}`}
                 key={program.age}
                 onClick={() => setSelectedAge(index)}
@@ -623,6 +825,7 @@ function DashboardServices() {
           <div className="ds-nutrition-grid">
             {nutritionDetails.map((item, index) => (
               <button
+                type="button"
                 className="ds-nutrition-card"
                 key={item.title}
                 onClick={() => setSelectedNutrition(index)}
@@ -649,14 +852,22 @@ function DashboardServices() {
 
       {/* ITEM DETAIL MODAL */}
       {selectedDetail && (
-        <div className="ds-modal-overlay" onClick={() => setSelectedDetail(null)}>
-          <div className="ds-modal ds-detail-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="ds-modal-overlay"
+          onClick={() => setSelectedDetail(null)}
+        >
+          <div
+            className="ds-modal ds-detail-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="ds-modal-header">
               <div>
                 <small>ITEM INFORMATION</small>
                 <h2>{selectedDetail.name}</h2>
               </div>
-              <button onClick={() => setSelectedDetail(null)}>✕</button>
+              <button type="button" onClick={() => setSelectedDetail(null)}>
+                ✕
+              </button>
             </div>
 
             <div className="ds-detail-hero">
@@ -667,21 +878,51 @@ function DashboardServices() {
               </div>
             </div>
 
-            <p className="ds-detail-description">{selectedDetail.description}</p>
+            <p className="ds-detail-description">
+              {selectedDetail.description}
+            </p>
 
             <div className="ds-detail-info-grid">
-              <div><small>PRICE</small><strong>{formatPrice(selectedDetail.price)}</strong></div>
-              <div><small>DURATION</small><strong>{selectedDetail.duration}</strong></div>
-              <div><small>AGE GROUP</small><strong>{selectedDetail.age}</strong></div>
-              <div><small>STATUS</small><strong>{selectedDetail.status}</strong></div>
+              <div>
+                <small>PRICE</small>
+                <strong>{formatPrice(selectedDetail.price)}</strong>
+              </div>
+              <div>
+                <small>DURATION</small>
+                <strong>{selectedDetail.duration}</strong>
+              </div>
+              <div>
+                <small>AGE GROUP</small>
+                <strong>{selectedDetail.age}</strong>
+              </div>
+              <div>
+                <small>STATUS</small>
+                <strong>{selectedDetail.status}</strong>
+              </div>
             </div>
 
             <div className="ds-detail-actions">
-              <button onClick={() => { openEditModal(selectedDetail); setSelectedDetail(null); }}>✎ Edit Item</button>
-              <button onClick={() => toggleStatus(selectedDetail.id)}>
-                {selectedDetail.status === "Active" ? "Disable Item" : "Activate Item"}
+              <button
+                type="button"
+                onClick={() => openEditScreen(selectedDetail)}
+              >
+                ✎ Edit Item
               </button>
-              <button className="ds-detail-close" onClick={() => setSelectedDetail(null)}>Close</button>
+              <button
+                type="button"
+                onClick={() => toggleStatus(selectedDetail.id)}
+              >
+                {selectedDetail.status === "Active"
+                  ? "Disable Item"
+                  : "Activate Item"}
+              </button>
+              <button
+                type="button"
+                className="ds-detail-close"
+                onClick={() => setSelectedDetail(null)}
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>
@@ -689,7 +930,10 @@ function DashboardServices() {
 
       {/* NUTRITION DETAILS MODAL */}
       {selectedNutrition !== null && (
-        <div className="ds-modal-overlay" onClick={() => setSelectedNutrition(null)}>
+        <div
+          className="ds-modal-overlay"
+          onClick={() => setSelectedNutrition(null)}
+        >
           <div
             className="ds-modal ds-nutrition-detail-modal"
             onClick={(e) => e.stopPropagation()}
@@ -701,9 +945,16 @@ function DashboardServices() {
                   <div className="ds-modal-header">
                     <div>
                       <small>KINETIX NUTRITION CENTER</small>
-                      <h2>{item.icon} {item.title}</h2>
+                      <h2>
+                        {item.icon} {item.title}
+                      </h2>
                     </div>
-                    <button onClick={() => setSelectedNutrition(null)}>✕</button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedNutrition(null)}
+                    >
+                      ✕
+                    </button>
                   </div>
 
                   <p className="ds-nutrition-subtitle">{item.subtitle}</p>
@@ -712,7 +963,9 @@ function DashboardServices() {
                   <div className="ds-nutrition-detail-block">
                     <h3>🥗 Recommended Food Sources</h3>
                     <div className="ds-food-tags">
-                      {item.foods.map((food) => <span key={food}>{food}</span>)}
+                      {item.foods.map((food) => (
+                        <span key={food}>{food}</span>
+                      ))}
                     </div>
                   </div>
 
@@ -740,139 +993,20 @@ function DashboardServices() {
                   </div>
 
                   <div className="ds-nutrition-modal-footer">
-                    <p>Nutrition needs vary by age, activity and individual health.</p>
-                    <button onClick={() => setSelectedNutrition(null)}>Got It ✓</button>
+                    <p>
+                      Nutrition needs vary by age, activity and individual
+                      health.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedNutrition(null)}
+                    >
+                      Got It ✓
+                    </button>
                   </div>
                 </>
               );
             })()}
-          </div>
-        </div>
-      )}
-
-      {/* ADD / EDIT MODAL */}
-      {showModal && (
-        <div className="ds-modal-overlay" onClick={() => setShowModal(false)}>
-          <div className="ds-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="ds-modal-header">
-              <div>
-                <small>KINETIX MANAGEMENT</small>
-                <h2>{editingId ? "Edit Item" : "Add New Item"}</h2>
-              </div>
-              <button onClick={() => setShowModal(false)}>✕</button>
-            </div>
-
-            <form onSubmit={handleSubmit}>
-              <div className="ds-form-grid">
-                <label>
-                  Item Name *
-                  <input
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Enter item name"
-                  />
-                </label>
-
-                <label>
-                  Category *
-                  <select
-                    value={form.category}
-                    onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  >
-                    {categories.filter((c) => c !== "All").map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
-
-                <label>
-                  Price (PKR) *
-                  <input
-                    required
-                    type="number"
-                    min="0"
-                    value={form.price}
-                    onChange={(e) => setForm({ ...form, price: e.target.value })}
-                    placeholder="Enter price"
-                  />
-                </label>
-
-                <label>
-                  Duration
-                  <select
-                    value={form.duration}
-                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                  >
-                    <option>Monthly</option>
-                    <option>Weekly</option>
-                    <option>Daily</option>
-                    <option>Per Pack</option>
-                    <option>Per Piece</option>
-                    <option>Per Pair</option>
-                    <option>Per Set</option>
-                    <option>Per Kit</option>
-                    <option>One Time</option>
-                  </select>
-                </label>
-
-                <label>
-                  Icon / Emoji
-                  <input
-                    value={form.icon}
-                    onChange={(e) => setForm({ ...form, icon: e.target.value })}
-                    placeholder="💪"
-                  />
-                </label>
-
-                <label>
-                  Age Group
-                  <select
-                    value={form.age}
-                    onChange={(e) => setForm({ ...form, age: e.target.value })}
-                  >
-                    <option>All Ages</option>
-                    <option>15-18</option>
-                    <option>19-30</option>
-                    <option>19-35</option>
-                    <option>19-45</option>
-                    <option>46-60+</option>
-                    <option>60+</option>
-                  </select>
-                </label>
-
-                <label>
-                  Status
-                  <select
-                    value={form.status}
-                    onChange={(e) => setForm({ ...form, status: e.target.value })}
-                  >
-                    <option>Active</option>
-                    <option>Inactive</option>
-                  </select>
-                </label>
-
-                <label className="ds-full-field">
-                  Description *
-                  <textarea
-                    required
-                    rows="4"
-                    value={form.description}
-                    onChange={(e) => setForm({ ...form, description: e.target.value })}
-                    placeholder="Describe this service or product..."
-                  />
-                </label>
-              </div>
-
-              <div className="ds-modal-actions">
-                <button type="button" className="ds-cancel-btn" onClick={() => setShowModal(false)}>
-                  Cancel
-                </button>
-                <button type="submit" className="ds-save-btn">
-                  {editingId ? "Save Changes" : "＋ Add Item"}
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       )}
