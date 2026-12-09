@@ -1405,3 +1405,113 @@
     animation: none;
   }
 }
+
+/* =========================================================
+   PASTE AT THE VERY END OF DietPlans.css
+   3D BUTTONS FOR DIET PLAN SCREEN
+========================================================= */
+
+.dp-page :is(
+  .dp-calculate-btn,
+  .dp-reset-btn,
+  .dp-back-calculator,
+  .dp-water-footer button
+) {
+  position: relative;
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Generate My Diet Plan Button - 3D Neon Green */
+.dp-page button.dp-calculate-btn {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%);
+  color: #061006;
+  border: 1px solid #6bff68;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #016b02,
+    0 10px 22px rgba(3, 234, 4, 0.32);
+}
+
+.dp-page button.dp-calculate-btn:hover {
+  background: linear-gradient(180deg, #4aff47 0%, #00d100 100%);
+  color: #061006;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 7px 0 #015402,
+    0 14px 28px rgba(3, 234, 4, 0.45);
+}
+
+.dp-page button.dp-calculate-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 #015402,
+    0 3px 8px rgba(3, 234, 4, 0.25);
+}
+
+/* Reset Button - 3D Dark */
+.dp-page button.dp-reset-btn {
+  background: linear-gradient(180deg, #242d24 0%, #151b15 100%);
+  color: #e2e8e2;
+  border: 1px solid #495649;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 0 #080b08,
+    0 9px 16px rgba(0, 0, 0, 0.42);
+}
+
+.dp-page button.dp-reset-btn:hover {
+  background: linear-gradient(180deg, #2e3a2e 0%, #1a221a 100%);
+  color: var(--dp-green);
+  border-color: var(--dp-green);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 7px 0 #060806,
+    0 12px 20px rgba(0, 0, 0, 0.52);
+}
+
+.dp-page button.dp-reset-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #060806,
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Back to Calculator & Water Reset Buttons - 3D Neon Edge */
+.dp-page :is(.dp-back-calculator, .dp-water-footer button) {
+  background: linear-gradient(180deg, #172717 0%, #0d160d 100%);
+  color: #03ea04;
+  border: 1px solid rgba(3, 234, 4, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 #044705,
+    0 8px 16px rgba(3, 234, 4, 0.2);
+}
+
+.dp-page :is(.dp-back-calculator, .dp-water-footer button):hover {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%);
+  color: #071007;
+  border-color: #6bff68;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 0 #016b02,
+    0 12px 22px rgba(3, 234, 4, 0.36);
+}
+
+.dp-page :is(.dp-back-calculator, .dp-water-footer button):active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 #016b02,
+    0 2px 6px rgba(3, 234, 4, 0.22);
+}
