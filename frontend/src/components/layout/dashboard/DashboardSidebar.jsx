@@ -228,11 +228,11 @@ const DashboardSidebar = ({
             {isExercisesOpen && (
               <div className="dash-exercises-submenu">
 
-                {/* CHANGED: lowercase path */}
+                {/* UPDATED: startsWith use kiya taake nested routes bhi pakde jayen */}
                 <Link
                   to="/dashboard/exercises/library"
                   className={
-                    location.pathname === "/dashboard/exercises/library"
+                    location.pathname.startsWith("/dashboard/exercises/library")
                       ? "dash-exercise-sublink active"
                       : "dash-exercise-sublink"
                   }
@@ -241,11 +241,11 @@ const DashboardSidebar = ({
                   <span>Exercise Library</span>
                 </Link>
 
-                {/* CHANGED: lowercase path */}
+                {/* UPDATED: startsWith use kiya taake /details/1 bhi pakda jaye */}
                 <Link
                   to="/dashboard/exercises/details"
                   className={
-                    location.pathname === "/dashboard/exercises/details"
+                    location.pathname.startsWith("/dashboard/exercises/details")
                       ? "dash-exercise-sublink active"
                       : "dash-exercise-sublink"
                   }
