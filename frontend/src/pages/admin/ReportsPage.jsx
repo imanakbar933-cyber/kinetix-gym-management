@@ -49,15 +49,15 @@ const dateOptions = ["This Month", "This Year", "This Quarter", "Last Month", "L
 export default function ReportsPage() {
   const [activeTab, setActiveTab] = useState("All Reports");
   const [searchQuery, setSearchQuery] = useState("");
-  
+
   // Modals state
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  
+
   const [selectedReport, setSelectedReport] = useState(null);
-  
+
   // Dropdown State
   const [showDateDropdown, setShowDateDropdown] = useState(false);
   const [selectedDate, setSelectedDate] = useState("This Month");
@@ -82,17 +82,17 @@ export default function ReportsPage() {
           <p>Financial & operational reports · Gujranwala HQ</p>
         </div>
         <div className="reports-header-actions">
-          
-          {/* ✅ Date Dropdown */}
+
+          {/* Date Dropdown */}
           <div className="rp-dropdown-wrapper">
-            <button className="rp-btn-outline" onClick={() => setShowDateDropdown(!showDateDropdown)}>
+            <button type="button" className="rp-btn-outline rp-btn-3d-dark" onClick={() => setShowDateDropdown(!showDateDropdown)}>
               {selectedDate} <ChevronDown size={16} />
             </button>
             {showDateDropdown && (
               <div className="rp-dropdown-menu">
                 {dateOptions.map(opt => (
-                  <div 
-                    key={opt} 
+                  <div
+                    key={opt}
                     className={`rp-dropdown-item ${selectedDate === opt ? 'active' : ''}`}
                     onClick={() => { setSelectedDate(opt); setShowDateDropdown(false); }}
                   >
@@ -103,13 +103,13 @@ export default function ReportsPage() {
             )}
           </div>
 
-          <button className="rp-btn-outline" onClick={() => setIsExportModalOpen(true)}>
+          <button type="button" className="rp-btn-outline rp-btn-3d-dark" onClick={() => setIsExportModalOpen(true)}>
             <Download size={16} /> Export
           </button>
-          <button className="rp-btn-outline" onClick={() => setIsScheduleModalOpen(true)}>
+          <button type="button" className="rp-btn-outline rp-btn-3d-dark" onClick={() => setIsScheduleModalOpen(true)}>
             <Calendar size={16} /> Schedule
           </button>
-          <button className="rp-btn-solid" onClick={() => setIsGenerateModalOpen(true)}>
+          <button type="button" className="rp-btn-solid rp-btn-3d" onClick={() => setIsGenerateModalOpen(true)}>
             <FileText size={16} /> Generate Report
           </button>
         </div>
@@ -194,8 +194,9 @@ export default function ReportsPage() {
         <div className="reports-tabs">
           {tabs.map(tab => (
             <button
+              type="button"
               key={tab}
-              className={`rp-tab ${activeTab === tab ? "active" : ""}`}
+              className={`rp-tab rp-btn-3d-dark ${activeTab === tab ? "active" : ""}`}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
@@ -212,7 +213,7 @@ export default function ReportsPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <button className="rp-btn-outline">
+          <button type="button" className="rp-btn-outline rp-btn-3d-dark">
             <Filter size={16} /> Filter
           </button>
         </div>
@@ -236,19 +237,19 @@ export default function ReportsPage() {
                 </div>
                 <span className="rc-type">{report.type}</span>
               </div>
-              
+
               <p className="rc-desc">{report.desc}</p>
-              
+
               <div className="rc-meta">
                 <span><Calendar size={14} /> {report.date}</span>
                 <span><FileText size={14} /> {report.size}</span>
               </div>
-              
+
               <div className="rc-actions">
-                <button className="rp-btn-outline flex-1" onClick={() => openPreview(report)}>
+                <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1" onClick={() => openPreview(report)}>
                   <Eye size={16} /> Preview
                 </button>
-                <button className="rp-btn-solid flex-1">
+                <button type="button" className="rp-btn-solid rp-btn-3d flex-1">
                   <Download size={16} /> Download
                 </button>
               </div>
@@ -263,9 +264,9 @@ export default function ReportsPage() {
           <div className="rp-modal generate-modal">
             <div className="rp-modal-header">
               <h2>Generate Report</h2>
-              <button className="rp-close-btn" onClick={() => setIsGenerateModalOpen(false)}><X size={20} /></button>
+              <button type="button" className="rp-close-btn rp-btn-3d-dark" onClick={() => setIsGenerateModalOpen(false)}><X size={20} /></button>
             </div>
-            
+
             <div className="generate-form-grid">
               <div className="rp-form-group">
                 <label>REPORT TYPE</label>
@@ -292,8 +293,8 @@ export default function ReportsPage() {
             </label>
 
             <div className="rp-modal-actions">
-              <button className="rp-btn-outline flex-1" onClick={() => setIsGenerateModalOpen(false)}>Cancel</button>
-              <button className="rp-btn-solid flex-1" onClick={() => setIsGenerateModalOpen(false)}>
+              <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1" onClick={() => setIsGenerateModalOpen(false)}>Cancel</button>
+              <button type="button" className="rp-btn-solid rp-btn-3d flex-1" onClick={() => setIsGenerateModalOpen(false)}>
                 <FileText size={16} /> Generate
               </button>
             </div>
@@ -307,9 +308,9 @@ export default function ReportsPage() {
           <div className="rp-modal preview-modal">
             <div className="rp-modal-header">
               <h2>Report Preview</h2>
-              <button className="rp-close-btn" onClick={() => setIsPreviewModalOpen(false)}><X size={20} /></button>
+              <button type="button" className="rp-close-btn rp-btn-3d-dark" onClick={() => setIsPreviewModalOpen(false)}><X size={20} /></button>
             </div>
-            
+
             <div className="preview-top-card">
               <div className="ptc-icon" style={{ background: `${selectedReport.color}15`, color: selectedReport.color }}>
                 <selectedReport.icon size={24} />
@@ -371,9 +372,9 @@ export default function ReportsPage() {
             </div>
 
             <div className="rp-modal-actions">
-              <button className="rp-btn-outline flex-1"><Printer size={16} /> Print</button>
-              <button className="rp-btn-outline flex-1"><FileSpreadsheet size={16} /> Export</button>
-              <button className="rp-btn-solid flex-1"><Download size={16} /> Download</button>
+              <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1"><Printer size={16} /> Print</button>
+              <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1"><FileSpreadsheet size={16} /> Export</button>
+              <button type="button" className="rp-btn-solid rp-btn-3d flex-1"><Download size={16} /> Download</button>
             </div>
           </div>
         </div>
@@ -385,9 +386,9 @@ export default function ReportsPage() {
           <div className="rp-modal">
             <div className="rp-modal-header">
               <h2>Schedule Report</h2>
-              <button className="rp-close-btn" onClick={() => setIsScheduleModalOpen(false)}><X size={20} /></button>
+              <button type="button" className="rp-close-btn rp-btn-3d-dark" onClick={() => setIsScheduleModalOpen(false)}><X size={20} /></button>
             </div>
-            
+
             <div className="rp-form-group" style={{ marginBottom: '16px' }}>
               <input type="text" className="rp-input" placeholder="Custom scheduled report" defaultValue="Custom scheduled report" />
             </div>
@@ -409,8 +410,8 @@ export default function ReportsPage() {
             </div>
 
             <div className="rp-modal-actions">
-              <button className="rp-btn-outline flex-1" onClick={() => setIsScheduleModalOpen(false)}>Cancel</button>
-              <button className="rp-btn-solid flex-1" onClick={() => setIsScheduleModalOpen(false)}>
+              <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1" onClick={() => setIsScheduleModalOpen(false)}>Cancel</button>
+              <button type="button" className="rp-btn-solid rp-btn-3d flex-1" onClick={() => setIsScheduleModalOpen(false)}>
                 <Clock size={16} /> Schedule
               </button>
             </div>
@@ -424,9 +425,9 @@ export default function ReportsPage() {
           <div className="rp-modal">
             <div className="rp-modal-header">
               <h2>Export</h2>
-              <button className="rp-close-btn" onClick={() => setIsExportModalOpen(false)}><X size={20} /></button>
+              <button type="button" className="rp-close-btn rp-btn-3d-dark" onClick={() => setIsExportModalOpen(false)}><X size={20} /></button>
             </div>
-            
+
             <div className="rp-form-group" style={{ marginBottom: '16px' }}>
               <input type="text" className="rp-input" placeholder="All reports in the current view" defaultValue="All reports in the current view" />
             </div>
@@ -437,8 +438,8 @@ export default function ReportsPage() {
             </div>
 
             <div className="rp-modal-actions">
-              <button className="rp-btn-outline flex-1" onClick={() => setIsExportModalOpen(false)}>Cancel</button>
-              <button className="rp-btn-solid flex-1" onClick={() => setIsExportModalOpen(false)}>
+              <button type="button" className="rp-btn-outline rp-btn-3d-dark flex-1" onClick={() => setIsExportModalOpen(false)}>Cancel</button>
+              <button type="button" className="rp-btn-solid rp-btn-3d flex-1" onClick={() => setIsExportModalOpen(false)}>
                 <Download size={16} /> Export
               </button>
             </div>

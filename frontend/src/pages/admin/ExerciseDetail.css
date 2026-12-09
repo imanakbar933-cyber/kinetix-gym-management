@@ -1,3 +1,4 @@
+
 /* =================================
    KINETIX EXERCISE DETAIL
 ================================= */
@@ -9,170 +10,606 @@
   padding: 30px;
   background: #0b0e0b;
   color: #fff;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
 }
 
-/* TOP BAR */
-.exdet-topbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; }
-.exdet-back-btn { display: flex; align-items: center; gap: 9px; background: transparent; color: #aab4aa; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: 0.2s; }
-.exdet-back-btn:hover { color: #03ea04; }
-.exdet-top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.exdet-edit-btn, .exdet-save-btn, .exdet-delete-btn, .exdet-cancel-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 17px; border-radius: 7px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-.exdet-edit-btn, .exdet-save-btn { background: #03ea04; color: #061006; border: 1px solid #03ea04; }
-.exdet-edit-btn:hover, .exdet-save-btn:hover { background: #00c900; }
-.exdet-delete-btn { background: #271717; color: #ff7777; border: 1px solid #663535; }
-.exdet-delete-btn:hover { background: #3a1d1d; }
-.exdet-cancel-btn { background: #242b24; color: #ddd; border: 1px solid #414b41; }
-.exdet-cancel-btn:hover { background: #333d33; }
-.exdet-success { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: #142b14; color: #03ea04; border: 1px solid #285728; border-radius: 8px; margin-bottom: 22px; font-weight: 600; }
-
-/* =================================
-   MAIN LAYOUT (Screenshot Style)
-================================= */
-.exdet-screenshot-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start; /* Change to START so cards don't stretch too weirdly */
-}
-
-/* LEFT SIDE */
-.exdet-screenshot-left { display: flex; flex-direction: column; gap: 20px; }
-.exdet-video-wrapper, .exdet-image-wrapper { width: 100%; height: 380px; overflow: hidden; border-radius: 16px; border: 1px solid #303a30; background: #000; flex-shrink: 0; }
-.exdet-video-wrapper iframe, .exdet-image { width: 100%; height: 100%; object-fit: cover; border: none; }
-.exdet-main-title { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.2; flex-shrink: 0; }
-.exdet-main-desc { color: #a5afa5; font-size: 16px; line-height: 1.7; margin: 0; flex-shrink: 0; }
-
-/* 3 Cards Row */
-.exdet-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: auto; }
-.exdet-info-card { background: #151a15; border: 1px solid #293529; border-radius: 12px; padding: 20px 15px; display: flex; flex-direction: column; gap: 12px; transition: 0.2s; }
-.exdet-info-card:hover { border-color: #03ea04; transform: translateY(-2px); }
-.exdet-info-card svg { color: #03ea04; background: rgba(3, 234, 4, 0.1); padding: 6px; border-radius: 8px; width: 32px; height: 32px; }
-.exdet-info-card div { display: flex; flex-direction: column; gap: 4px; }
-.exdet-info-card span { font-size: 12px; color: #a5afa5; text-transform: uppercase; font-weight: 600; }
-.exdet-info-card strong { font-size: 14px; color: #fff; font-weight: 700; line-height: 1.4; }
-
-/* RIGHT SIDE (Column with 2 Cards) */
-.exdet-screenshot-right {
+.exdet-topbar {
   display: flex;
-  flex-direction: column;
-  gap: 25px; /* Space between the two cards */
-}
-
-/* Card 1: How to Perform */
-.exdet-how-to-box {
-  background: #151a15;
-  border: 1px solid #293529;
-  border-radius: 16px;
-  padding: 30px;
-}
-
-.exdet-how-to-box h2 {
-  font-size: 24px;
-  margin: 0 0 25px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #293529;
-}
-
-.exdet-steps { display: flex; flex-direction: column; gap: 20px; }
-.exdet-step { display: flex; align-items: flex-start; gap: 15px; }
-.exdet-step-num { background: rgba(3, 234, 4, 0.15); color: #03ea04; min-width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
-.exdet-step p { margin: 0; color: #d0d8d0; line-height: 1.7; font-size: 16px; }
-
-/* Card 2: Tips */
-.exdet-tips-box {
-  background: #151a15;
-  border: 1px solid #293529;
-  border-radius: 16px;
-  padding: 30px;
-}
-
-.exdet-tips-box h2 {
-  font-size: 24px;
-  margin: 0 0 25px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #293529;
-}
-
-.exdet-tips-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.exdet-tip {
-  display: flex;
-  align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
   gap: 15px;
+  margin-bottom: 25px;
 }
 
-.exdet-tip-icon {
-  background: rgba(255, 193, 7, 0.15); /* Yellow/Gold background */
-  color: #ffc107;
-  min-width: 36px;
-  height: 36px;
-  border-radius: 8px;
+.exdet-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: #aab4aa;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.exdet-back-btn:hover {
+  color: #03ea04;
+}
+
+.exdet-top-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exdet-edit-btn,
+.exdet-save-btn,
+.exdet-delete-btn,
+.exdet-cancel-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  gap: 8px;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.exdet-tip p {
-  margin: 0;
-  color: #d0d8d0;
-  line-height: 1.7;
-  font-size: 16px;
+.exdet-edit-btn,
+.exdet-save-btn {
+  background: #03ea04;
+  color: #061006;
+  border: 1px solid #03ea04;
 }
 
-.exdet-tips-footer {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #293529;
-  color: #879187;
-  font-size: 13px;
+.exdet-edit-btn:hover,
+.exdet-save-btn:hover {
+  background: #00c900;
+}
+
+.exdet-delete-btn {
+  background: #271717;
+  color: #ff7777;
+  border: 1px solid #663535;
+}
+
+.exdet-delete-btn:hover {
+  background: #3a1d1d;
+}
+
+.exdet-cancel-btn {
+  background: #242b24;
+  color: #ddd;
+  border: 1px solid #414b41;
+}
+
+.exdet-cancel-btn:hover {
+  background: #333d33;
+}
+
+/* SUCCESS MESSAGE */
+
+.exdet-success {
   display: flex;
   align-items: center;
-  gap: 8px;
-  line-height: 1.5;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #142b14;
+  color: #03ea04;
+  border: 1px solid #285728;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-weight: 600;
 }
 
+/* DETAIL LAYOUT */
+
+.exdet-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.exdet-left {
+  min-width: 0;
+}
+
+.exdet-image-wrapper {
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #303a30;
+}
+
+.exdet-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exdet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.exdet-tag {
+  background: #03ea04;
+  color: #061006;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.exdet-tag.outline {
+  background: transparent;
+  color: #03ea04;
+  border: 1px solid #03ea04;
+}
+
+.exdet-left h1 {
+  font-size: 30px;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+.exdet-desc {
+  color: #b1bbb1;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.exdet-muscles {
+  margin-top: 28px;
+}
+
+.exdet-muscles h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #03ea04;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.exdet-muscle-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exdet-muscle-list span {
+  background: #171d17;
+  border: 1px solid #344034;
+  padding: 9px 14px;
+  border-radius: 7px;
+  color: #e2e9e2;
+  font-size: 14px;
+}
+
+/* INSTRUCTIONS */
+
+.exdet-right {
+  background: #151a15;
+  border: 1px solid #303a30;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.exdet-right h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+  border-bottom: 1px solid #344034;
+  padding-bottom: 17px;
+}
+
+.exdet-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.exdet-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.exdet-step-num {
+  background: #03ea04;
+  color: #061006;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.exdet-step p {
+  margin: 2px 0 0;
+  color: #d0d8d0;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* EXTRA STATS */
+
+.exdet-extra-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.exdet-extra-stats > div {
+  background: #151a15;
+  border: 1px solid #303a30;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exdet-extra-stats svg {
+  color: #03ea04;
+  width: 24px;
+  height: 24px;
+}
+
+.exdet-extra-stats span {
+  color: #a4aea4;
+  font-size: 14px;
+}
+
+.exdet-extra-stats strong {
+  font-size: 18px;
+}
 
 /* =================================
-   EDIT FORM (Original)
+   EDIT FORM
 ================================= */
-.exdet-edit-form { max-width: 1050px; background: #151a15; border: 1px solid #303a30; border-radius: 12px; padding: 28px; }
-.exdet-form-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; margin-bottom: 25px; border-bottom: 1px solid #303a30; }
-.exdet-form-heading h1 { font-size: 27px; margin: 0; }
-.exdet-form-heading p { color: #a5afa5; font-size: 14px; margin-top: 8px; }
-.exdet-form-heading svg { color: #03ea04; }
-.exdet-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.exdet-field { display: flex; flex-direction: column; gap: 10px; }
-.exdet-field label { font-size: 15px; font-weight: 600; color: #e3e9e3; }
-.exdet-field input, .exdet-field select, .exdet-field textarea { width: 100%; box-sizing: border-box; background: #0c110c; border: 1px solid #394439; border-radius: 7px; padding: 13px 14px; color: #fff; outline: none; font-size: 14px; font-family: inherit; }
-.exdet-field input:focus, .exdet-field select:focus, .exdet-field textarea:focus { border-color: #03ea04; box-shadow: 0 0 0 2px rgba(3, 234, 4, 0.1); }
-.exdet-full { grid-column: 1 / -1; }
-.exdet-form-footer { display: flex; justify-content: flex-end; gap: 12px; padding-top: 23px; margin-top: 27px; border-top: 1px solid #303a30; }
 
-/* NOT FOUND */
-.exdet-not-found { text-align: center; background: #151a15; padding: 60px 20px; border-radius: 12px; }
-.exdet-not-found svg { color: #03ea04; }
-.exdet-not-found h2 { margin: 15px 0; }
-.exdet-not-found p { color: #aab4aa; }
-.exdet-not-found button { background: #03ea04; border: none; border-radius: 7px; padding: 12px 22px; font-weight: 700; cursor: pointer; }
-
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .exdet-screenshot-layout { grid-template-columns: 1fr; }
-  .exdet-cards-row { margin-top: 20px; }
+.exdet-edit-form {
+  max-width: 1050px;
+  background: #151a15;
+  border: 1px solid #303a30;
+  border-radius: 12px;
+  padding: 28px;
 }
 
-@media (max-width: 768px) {
-  .exdet-cards-row { grid-template-columns: 1fr; }
+.exdet-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #303a30;
+}
+
+.exdet-form-heading h1 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.exdet-form-heading p {
+  color: #a5afa5;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.exdet-form-heading svg {
+  color: #03ea04;
+}
+
+.exdet-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.exdet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exdet-field label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e3e9e3;
+}
+
+.exdet-field input,
+.exdet-field select,
+.exdet-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0c110c;
+  border: 1px solid #394439;
+  border-radius: 7px;
+  padding: 13px 14px;
+  color: #fff;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.exdet-field input,
+.exdet-field select {
+  min-height: 46px;
+}
+
+.exdet-field select option {
+  background: #151a15;
+}
+
+.exdet-field input:focus,
+.exdet-field select:focus,
+.exdet-field textarea:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px rgba(3, 234, 4, 0.1);
+}
+
+.exdet-field textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.exdet-full {
+  grid-column: 1 / -1;
+}
+
+.exdet-image-preview {
+  width: 190px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid #03ea04;
+  border-radius: 8px;
+}
+
+.exdet-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 23px;
+  margin-top: 27px;
+  border-top: 1px solid #303a30;
+}
+
+/* NOT FOUND */
+
+.exdet-not-found {
+  text-align: center;
+  background: #151a15;
+  padding: 60px 20px;
+  border-radius: 12px;
+}
+
+.exdet-not-found svg {
+  color: #03ea04;
+}
+
+.exdet-not-found h2 {
+  margin: 15px 0;
+}
+
+.exdet-not-found p {
+  color: #aab4aa;
+}
+
+.exdet-not-found button {
+  background: #03ea04;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .exdet-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .exdet-extra-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
-  .exdet-container { padding: 17px; }
-  .exdet-topbar { align-items: flex-start; flex-direction: column; }
-  .exdet-form-grid { grid-template-columns: 1fr; }
+  .exdet-container {
+    padding: 17px;
+  }
+
+  .exdet-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .exdet-image-wrapper {
+    height: 240px;
+  }
+
+  .exdet-left h1 {
+    font-size: 25px;
+  }
+
+  .exdet-edit-form {
+    padding: 17px;
+  }
+
+  .exdet-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exdet-full {
+    grid-column: auto;
+  }
+
+  .exdet-extra-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .exdet-form-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================================
+   PASTE AT THE VERY END OF ExerciseDetail.css
+   3D BUTTONS FOR EXERCISE DETAIL SCREEN
+========================================================= */
+
+.exdet-container :is(
+  .exdet-back-btn,
+  .exdet-edit-btn,
+  .exdet-save-btn,
+  .exdet-delete-btn,
+  .exdet-cancel-btn,
+  .exdet-not-found button
+) {
+  position: relative;
+  cursor: pointer;
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Back to Library Button - 3D */
+.exdet-container .exdet-back-btn {
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #1b241b 0%, #101610 100%);
+  border: 1px solid #354235;
+  border-radius: 8px;
+  color: #c8d2c8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 0 #060906,
+    0 7px 14px rgba(0, 0, 0, 0.4);
+}
+
+.exdet-container .exdet-back-btn:hover {
+  color: #03ea04;
+  border-color: #03ea04;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 0 #043b05,
+    0 10px 18px rgba(3, 234, 4, 0.2);
+}
+
+.exdet-container .exdet-back-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #043b05,
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Edit Exercise & Save Changes Buttons - 3D Green */
+.exdet-container :is(.exdet-edit-btn, .exdet-save-btn, .exdet-not-found button) {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%);
+  color: #061006;
+  border: 1px solid #6bff68;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #016b02,
+    0 10px 20px rgba(3, 234, 4, 0.32);
+}
+
+.exdet-container :is(.exdet-edit-btn, .exdet-save-btn, .exdet-not-found button):hover {
+  background: linear-gradient(180deg, #4aff47 0%, #00d100 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 7px 0 #015402,
+    0 14px 26px rgba(3, 234, 4, 0.45);
+}
+
+.exdet-container :is(.exdet-edit-btn, .exdet-save-btn, .exdet-not-found button):active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 #015402,
+    0 3px 8px rgba(3, 234, 4, 0.25);
+}
+
+/* Delete Button - 3D Red */
+.exdet-container .exdet-delete-btn {
+  background: linear-gradient(180deg, #3b1d1d 0%, #241111 100%);
+  color: #ff8080;
+  border: 1px solid #7d3b3b;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 0 #140808,
+    0 9px 18px rgba(239, 68, 68, 0.22);
+}
+
+.exdet-container .exdet-delete-btn:hover {
+  background: linear-gradient(180deg, #4d2424 0%, #2e1515 100%);
+  color: #ffb3b3;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 7px 0 #0e0505,
+    0 12px 22px rgba(239, 68, 68, 0.32);
+}
+
+.exdet-container .exdet-delete-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #0e0505,
+    0 2px 6px rgba(239, 68, 68, 0.18);
+}
+
+/* Cancel Button - 3D Dark */
+.exdet-container .exdet-cancel-btn {
+  background: linear-gradient(180deg, #2b332b 0%, #1c221c 100%);
+  color: #e2e8e2;
+  border: 1px solid #495649;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 0 #0b0e0b,
+    0 9px 16px rgba(0, 0, 0, 0.4);
+}
+
+.exdet-container .exdet-cancel-btn:hover {
+  background: linear-gradient(180deg, #364036 0%, #242b24 100%);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 7px 0 #080a08,
+    0 12px 20px rgba(0, 0, 0, 0.5);
+}
+
+.exdet-container .exdet-cancel-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #080a08,
+    0 2px 6px rgba(0, 0, 0, 0.3);
 }

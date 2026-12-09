@@ -9,7 +9,7 @@
 
 /* Common Card Style */
 .security-card {
-  background-color: #0a0f0c; /* Dark Background */
+  background-color: #0a0f0c;
   border-radius: 16px;
   border: 1px solid #1f2e24;
   padding: 30px;
@@ -26,7 +26,7 @@
 .title-bar {
   width: 4px;
   height: 24px;
-  background-color: #4ade80; /* Neon Green bar */
+  background-color: #4ade80;
   border-radius: 4px;
 }
 
@@ -63,7 +63,7 @@
   align-items: center;
 }
 
-.input-wrapper input, 
+.input-wrapper input,
 .form-group input {
   width: 100%;
   padding: 14px 16px;
@@ -77,7 +77,7 @@
 }
 
 .input-wrapper input {
-  padding-right: 45px; /* Icon ke liye space */
+  padding-right: 45px;
 }
 
 .form-group input:focus {
@@ -95,10 +95,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: transform 0.14s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .icon-btn:hover {
   color: #4ade80;
+  transform: scale(1.1);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
 }
 
 .form-row {
@@ -119,24 +127,46 @@
   margin: 0;
 }
 
+/* ================= 3D PRIMARY BUTTON ================= */
 .btn-primary {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background-color: #4ade80;
-  color: #000;
-  border: none;
-  padding: 12px 20px;
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+  color: #050a07;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 12px 22px;
   border-radius: 8px;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 #14532d,
+    0 8px 18px rgba(74, 222, 128, 0.28);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    filter 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: #22c55e;
-  box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.68),
+    0 6px 0 #14532d,
+    0 12px 24px rgba(74, 222, 128, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #14532d,
+    0 2px 6px rgba(74, 222, 128, 0.22);
 }
 
 /* Messages */
@@ -150,12 +180,16 @@
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
-.success-msg {
+.success-msg,
+.success-msg-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: #4ade80;
   font-size: 13px;
   margin: 0;
   background: rgba(74, 222, 128, 0.1);
-  padding: 10px;
+  padding: 10px 14px;
   border-radius: 6px;
   border: 1px solid rgba(74, 222, 128, 0.3);
 }
@@ -192,7 +226,6 @@
   margin: 0;
 }
 
-/* Custom Select */
 .custom-select {
   padding: 10px 16px;
   background: #0f1712;
@@ -207,41 +240,91 @@
   background: #0a0f0c;
 }
 
-/* Action Buttons (Manage/Sign out) */
+/* ================= 3D OUTLINE & DANGER BUTTONS ================= */
 .session-actions {
   display: flex;
   gap: 10px;
 }
 
-.btn-outline, .btn-danger {
-  padding: 8px 16px;
+.btn-outline {
+  padding: 9px 16px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: 1px solid #1f2e24;
-  background: #0f1712;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #17221b 0%, #0d1410 100%);
   color: #e5e7eb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 #040705,
+    0 6px 12px rgba(0, 0, 0, 0.45);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: #4b5563;
+  border-color: #4ade80;
+  color: #4ade80;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 5px 0 #040705,
+    0 9px 16px rgba(0, 0, 0, 0.6);
+}
+
+.btn-outline:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #040705;
+}
+
+.btn-danger {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(239, 68, 68, 0.09) 100%);
+  color: #fca5a5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 180, 180, 0.18),
+    0 3px 0 #260608,
+    0 6px 12px rgba(239, 68, 68, 0.2);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: #ef4444;
-  color: #ef4444;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.32) 0%, rgba(239, 68, 68, 0.15) 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 200, 0.26),
+    0 5px 0 #1f0406,
+    0 9px 16px rgba(239, 68, 68, 0.32);
 }
 
-/* ================= TOGGLE SWITCH ================= */
+.btn-danger:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #1f0406;
+}
+
+/* ================= 3D TOGGLE SWITCH ================= */
 .toggle-switch {
   position: relative;
   display: inline-block;
-  width: 50px;
+  width: 52px;
   height: 28px;
+  flex-shrink: 0;
 }
 
 .toggle-switch input {
@@ -253,11 +336,18 @@
 .slider {
   position: absolute;
   cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: #1f2e24;
-  transition: .4s;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #1b2820 0%, #111a14 100%);
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.25), box-shadow 0.2s ease, background 0.25s ease;
   border-radius: 34px;
-  border: 1px solid #2a3f33;
+  border: 1px solid #2c4135;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 3px 0 #040705,
+    0 5px 10px rgba(0, 0, 0, 0.4);
 }
 
 .slider:before {
@@ -267,20 +357,34 @@
   width: 20px;
   left: 3px;
   bottom: 3px;
-  background-color: #6b7280;
-  transition: .4s;
+  background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%);
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.25), box-shadow 0.2s ease, background 0.2s ease;
   border-radius: 50%;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.toggle-switch:active .slider {
+  transform: translateY(1px);
 }
 
 input:checked + .slider {
-  background-color: rgba(74, 222, 128, 0.2);
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.32) 0%, rgba(74, 222, 128, 0.16) 100%);
   border-color: #4ade80;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 3px 0 #0b2916,
+    0 0 15px rgba(74, 222, 128, 0.28);
 }
 
 input:checked + .slider:before {
-  transform: translateX(22px);
-  background-color: #4ade80;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+  transform: translateX(24px);
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(74, 222, 128, 0.85);
 }
 
 @media (max-width: 768px) {
@@ -288,14 +392,15 @@ input:checked + .slider:before {
   .form-footer { flex-direction: column; align-items: flex-start; gap: 15px; }
   .option-item { flex-direction: column; align-items: flex-start; gap: 15px; }
 }
-/* ================= MODAL OVERLAY ================= */
+
+/* ================= MODALS & 3D MODAL BUTTONS ================= */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(3, 5, 4, 0.85); /* Dark Kinetix Overlay */
+  background: rgba(3, 5, 4, 0.85);
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -304,9 +409,9 @@ input:checked + .slider:before {
   animation: fadeIn 0.2s ease-out;
 }
 
-/* ================= ACTIVE SESSIONS MODAL ================= */
-.modal-content {
-  background: #0a0f0c; /* Dark Background */
+.modal-content,
+.confirm-modal-content {
+  background: #0a0f0c;
   width: 100%;
   max-width: 520px;
   border-radius: 16px;
@@ -314,10 +419,15 @@ input:checked + .slider:before {
   border: 1px solid #1f2e24;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(74, 222, 128, 0.05);
   animation: slideUp 0.3s ease-out;
-  color: #ffffff; 
+  color: #ffffff;
 }
 
-/* Header */
+.confirm-modal-content {
+  max-width: 450px;
+  padding: 35px 30px;
+  text-align: center;
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -333,25 +443,32 @@ input:checked + .slider:before {
 }
 
 .modal-close-btn {
-  background: #0f1712;
+  background: linear-gradient(180deg, #17211a 0%, #0d1410 100%);
   border: 1px solid #1f2e24;
   cursor: pointer;
   color: #9ca3af;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 7px;
   border-radius: 8px;
-  transition: all 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 #030504;
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, color 0.2s, border-color 0.2s;
 }
 
 .modal-close-btn:hover {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.15);
   color: #ef4444;
   border-color: #ef4444;
+  transform: translateY(-2px);
 }
 
-/* Body List */
+.modal-close-btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #030504;
+}
+
 .modal-body {
   display: flex;
   flex-direction: column;
@@ -383,7 +500,7 @@ input:checked + .slider:before {
 }
 
 .active-session .session-icon {
-  color: #4ade80; /* Neon Green Icon */
+  color: #4ade80;
 }
 
 .session-details {
@@ -417,45 +534,63 @@ input:checked + .slider:before {
 }
 
 .btn-signout-single {
-  background: transparent;
-  border: 1px solid #1f2e24;
-  color: #ef4444;
-  padding: 6px 12px;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.16) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 7px 13px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: 0 3px 0 #260608;
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease;
 }
 
 .btn-signout-single:hover {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.22);
   border-color: #ef4444;
+  transform: translateY(-2px);
 }
 
-/* Footer Buttons */
-.modal-footer {
+.btn-signout-single:active {
+  transform: translateY(2px);
+}
+
+.modal-footer,
+.confirm-actions {
   display: flex;
   justify-content: space-between;
   gap: 15px;
 }
 
-.btn-close-modal {
+.btn-close-modal,
+.btn-cancel {
   flex: 1;
   padding: 12px;
-  background: #0f1712;
-  color: #9ca3af;
+  background: linear-gradient(180deg, #17211a 0%, #0d1410 100%);
+  color: #cbd5e1;
   border: 1px solid #1f2e24;
   border-radius: 10px;
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 0 #030504;
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s, color 0.2s;
 }
 
-.btn-close-modal:hover {
+.btn-close-modal:hover,
+.btn-cancel:hover {
   background: #1a231d;
   color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-close-modal:active,
+.btn-cancel:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #030504;
 }
 
 .btn-signout-all {
@@ -465,37 +600,31 @@ input:checked + .slider:before {
   justify-content: center;
   gap: 8px;
   padding: 12px;
-  background: #ef4444; 
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
   color: #ffffff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #7f1d1d,
+    0 8px 18px rgba(239, 68, 68, 0.35);
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s;
 }
 
 .btn-signout-all:hover {
-  background: #dc2626;
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
 }
 
-/* ================= CONFIRMATION MODAL ================= */
-.confirm-modal-content {
-  background: #0a0f0c; /* Dark Background */
-  width: 100%;
-  max-width: 450px;
-  border-radius: 16px;
-  padding: 35px 30px;
-  text-align: center;
-  border: 1px solid #1f2e24;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  animation: slideUp 0.3s ease-out;
-  color: #ffffff;
+.btn-signout-all:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #7f1d1d;
 }
 
-/* Icon Wrapper (Neon Green background) */
 .confirm-icon-wrapper {
   width: 65px;
   height: 65px;
@@ -509,7 +638,7 @@ input:checked + .slider:before {
 }
 
 .confirm-icon {
-  color: #4ade80; /* Neon Green Icon */
+  color: #4ade80;
 }
 
 .confirm-title {
@@ -526,7 +655,6 @@ input:checked + .slider:before {
   margin-bottom: 20px;
 }
 
-/* Device List Box */
 .device-list-box {
   background: #0f1712;
   padding: 15px;
@@ -539,48 +667,32 @@ input:checked + .slider:before {
   border: 1px solid #1f2e24;
 }
 
-/* Buttons */
-.confirm-actions {
-  display: flex;
-  gap: 15px;
-}
-
-.btn-cancel {
-  flex: 1;
-  padding: 14px;
-  background: #0f1712;
-  color: #9ca3af;
-  border: 1px solid #1f2e24;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-cancel:hover {
-  background: #1a231d;
-  color: #fff;
-}
-
-/* Neon Green Button */
 .btn-gold {
   flex: 1;
   padding: 14px;
-  background: #4ade80; /* Theme Green */
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
   color: #000;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 10px;
   font-weight: 800;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 15px rgba(74, 222, 128, 0.2);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 #14532d,
+    0 8px 18px rgba(74, 222, 128, 0.3);
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s;
 }
 
 .btn-gold:hover {
-  background: #22c55e;
-  box-shadow: 0 6px 20px rgba(74, 222, 128, 0.4);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn-gold:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 #14532d;
 }
 
 /* ================= TOAST SUCCESS MESSAGE ================= */
@@ -608,7 +720,6 @@ input:checked + .slider:before {
   color: #4ade80;
 }
 
-/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -636,7 +747,9 @@ input:checked + .slider:before {
   .modal-footer, .confirm-actions {
     flex-direction: column;
   }
-}/* ================= PASSWORD STRENGTH METER ================= */
+}
+
+/* ================= PASSWORD STRENGTH METER ================= */
 .strength-container {
   display: flex;
   align-items: center;
@@ -655,7 +768,7 @@ input:checked + .slider:before {
   height: 4px;
   flex: 1;
   border-radius: 4px;
-  background-color: #1f2e24; /* Default dark track color */
+  background-color: #1f2e24;
   transition: all 0.3s ease;
 }
 
@@ -667,11 +780,9 @@ input:checked + .slider:before {
   text-shadow: 0 0 10px currentColor;
 }
 
-
 /* =================================
    SECURITY THEME OVERRIDES
 ================================= */
-
 .settings-layout {
   --security-accent: var(--settings-accent, #03ea04);
   --security-bg: #0a0f0c;
@@ -693,7 +804,6 @@ input:checked + .slider:before {
   --security-input: #ffffff;
 }
 
-/* Main wrapper and cards */
 .settings-layout .security-wrapper,
 .settings-layout .security-card {
   background: var(--security-card);
@@ -702,7 +812,6 @@ input:checked + .slider:before {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* Headings */
 .settings-layout .security-wrapper h1,
 .settings-layout .security-wrapper h2,
 .settings-layout .security-wrapper h3,
@@ -713,7 +822,6 @@ input:checked + .slider:before {
   color: var(--security-text);
 }
 
-/* Paragraphs and labels */
 .settings-layout .security-wrapper p,
 .settings-layout .security-wrapper small,
 .settings-layout .security-card p,
@@ -723,7 +831,6 @@ input:checked + .slider:before {
   color: var(--security-muted);
 }
 
-/* Inputs */
 .settings-layout .security-card input,
 .settings-layout .security-card select {
   background: var(--security-input);
@@ -738,32 +845,55 @@ input:checked + .slider:before {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--security-accent) 15%, transparent);
 }
 
-/* Icon buttons */
-.settings-layout .security-card .icon-button {
+.settings-layout .security-card .icon-button,
+.settings-layout .security-card .icon-btn {
   color: var(--security-muted);
-  background: var(--security-hover);
-  border-color: var(--security-border);
 }
 
-.settings-layout .security-card .icon-button:hover {
+.settings-layout .security-card .icon-button:hover,
+.settings-layout .security-card .icon-btn:hover {
   color: var(--security-accent);
-  border-color: var(--security-accent);
 }
 
-/* Primary buttons */
+/* 3D Primary Button synced with Settings Accent */
 .settings-layout .security-card .btn-primary {
-  background: var(--security-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--security-accent) 85%, #ffffff) 0%,
+    var(--security-accent) 100%
+  );
   color: #071008;
-  border-color: var(--security-accent);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 color-mix(in srgb, var(--security-accent) 38%, #000000),
+    0 8px 18px color-mix(in srgb, var(--security-accent) 28%, transparent);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    filter 0.2s ease;
 }
 
 .settings-layout .security-card .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.68),
+    0 6px 0 color-mix(in srgb, var(--security-accent) 35%, #000000),
+    0 12px 24px color-mix(in srgb, var(--security-accent) 42%, transparent);
 }
 
-/* Outline buttons */
+.settings-layout .security-card .btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 color-mix(in srgb, var(--security-accent) 35%, #000000),
+    0 2px 6px color-mix(in srgb, var(--security-accent) 20%, transparent);
+}
+
 .settings-layout .security-card .btn-outline {
-  background: transparent;
+  background: linear-gradient(180deg, #17211a 0%, #0d1410 100%);
   color: var(--security-text);
   border-color: var(--security-border);
 }
@@ -773,14 +903,12 @@ input:checked + .slider:before {
   border-color: var(--security-accent);
 }
 
-/* Danger buttons */
 .settings-layout .security-card .btn-danger {
-  background: #dc3545;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
   color: #ffffff;
-  border-color: #dc3545;
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
-/* Options and sessions */
 .settings-layout .security-card .security-option,
 .settings-layout .security-card .session-item,
 .settings-layout .security-card .device-item {
@@ -794,16 +922,56 @@ input:checked + .slider:before {
   background: var(--security-hover);
 }
 
-/* Toggle switches */
+/* 3D Toggle Theme Fix */
+.settings-layout .security-card .toggle-switch .slider {
+  background: linear-gradient(180deg, #748077 0%, #58635b 100%) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 3px 0 #2d342f,
+    0 5px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
 .settings-layout .security-card .toggle-switch input:checked + .slider {
-  background: var(--security-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--settings-accent, #03ea04) 88%, #ffffff) 0%,
+    var(--settings-accent, #03ea04) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 3px 0 color-mix(in srgb, var(--settings-accent, #03ea04) 40%, #000000),
+    0 0 14px color-mix(in srgb, var(--settings-accent, #03ea04) 35%, transparent) !important;
 }
 
-.settings-layout .security-card .slider {
-  background: var(--security-border);
+.settings-layout.settings-light-mode
+.security-card .toggle-switch .slider {
+  background: linear-gradient(180deg, #dce2dd 0%, #c1cac3 100%) !important;
+  border-color: #aeb8b0 !important;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.15),
+    0 3px 0 #9aa59d,
+    0 4px 8px rgba(15, 23, 42, 0.1) !important;
 }
 
-/* Modal */
+.settings-layout.settings-light-mode
+.security-card .toggle-switch input:checked + .slider {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--settings-accent, #03ea04) 88%, #ffffff) 0%,
+    var(--settings-accent, #03ea04) 100%
+  ) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.settings-layout .security-card .toggle-switch .slider::before {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%) !important;
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 2px 4px rgba(0, 0, 0, 0.45) !important;
+}
+
 .settings-layout .modal-content,
 .settings-layout .confirm-modal-content {
   background: var(--security-card);
@@ -821,7 +989,6 @@ input:checked + .slider:before {
   color: var(--security-muted);
 }
 
-/* Toast and success messages */
 .settings-layout .toast-success,
 .settings-layout .success-message {
   background: var(--security-card);
@@ -831,31 +998,4 @@ input:checked + .slider:before {
 
 .settings-layout .confirmation-icon {
   color: var(--security-accent);
-}
-
-
-
-/* Security Toggle Theme Fix */
-
-.settings-layout .security-card .toggle-switch .slider {
-  background-color: #68736b !important;
-  transition: 0.3s ease;
-}
-
-.settings-layout .security-card .toggle-switch input:checked + .slider {
-  background-color: var(--settings-accent, #03ea04) !important;
-}
-
-.settings-layout.settings-light-mode
-.security-card .toggle-switch .slider {
-  background-color: #cbd2cc !important;
-}
-
-.settings-layout.settings-light-mode
-.security-card .toggle-switch input:checked + .slider {
-  background-color: var(--settings-accent, #03ea04) !important;
-}
-
-.settings-layout .security-card .toggle-switch .slider::before {
-  background-color: #ffffff !important;
 }

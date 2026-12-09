@@ -439,18 +439,250 @@
     width: 100%;
   }
 }
-/* Video Play Icon Overlay */
-.exlib-video-play-icon {
+
+
+/* =========================================================
+   EXERCISE LIBRARY — 3D BUTTONS
+   Add this line under your existing CSS import in ExerciseLibrary.jsx:
+
+       import "./ExerciseLibrary.3d.css";
+
+   Each button gets a thick bottom edge, lifts on hover and
+   presses down on click. An invisible ::after extends 4px past
+   every button, so the pointer stays inside it while it moves
+   and a click always lands.
+========================================================= */
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+) {
+  --edge: #0c100c;
+  --edge-h: 4px;
+  --glow: transparent;
+
+  position: relative;
+  box-shadow:
+    0 var(--edge-h) 0 var(--edge),
+    0 calc(var(--edge-h) * 2) 16px var(--glow);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    box-shadow 0.22s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+)::after {
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(3, 234, 4, 0.85);
-  border-radius: 50%;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  box-shadow: 0 4px 20px rgba(3, 234, 4, 0.4);
+  inset: -4px;
+  border-radius: 12px;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 calc(var(--edge-h) + 3px) 0 var(--edge),
+    0 calc(var(--edge-h) * 3) 24px var(--glow);
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):active {
+  transform: translateY(calc(var(--edge-h) - 1px));
+  box-shadow: 0 1px 0 var(--edge), 0 3px 8px var(--glow);
+}
+
+/* ---- thickness colour of each button ---- */
+
+.exlib-container button.exlib-add-btn,
+.exlib-container button.exlib-save-btn {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container .exlib-tabs button {
+  --edge: #0e130e;
+  --edge-h: 3px;
+}
+
+.exlib-container .exlib-tabs button:hover,
+.exlib-container .exlib-tabs button.active {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.25);
+}
+
+.exlib-container button.exlib-view-btn,
+.exlib-container button.exlib-back-btn {
+  --edge: #0d5a0e;
+  --edge-h: 3px;
+  --glow: rgba(3, 234, 4, 0.12);
+}
+
+.exlib-container button.exlib-view-btn:hover,
+.exlib-container button.exlib-back-btn:hover {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container button.exlib-cancel-btn {
+  --edge: #1a201a;
+  --edge-h: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exlib-container * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   PASTE AT THE VERY END OF ExerciseLibrary.css
+   3D BUTTONS FOR VIEW DETAILS, SAVE & ACTION BUTTONS
+========================================================= */
+
+.exlib-container button.exlib-view-btn,
+.exlib-container button.exlib-save-btn,
+.exlib-container button.exlib-back-btn,
+.exlib-container button.exlib-cancel-btn,
+.exlib-container [class*="view"] button,
+.exlib-container [class*="detail"] button,
+.exlib-container [class*="action"] button {
+  position: relative !important;
+  cursor: pointer !important;
+  transform: translateY(0) !important;
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+/* View Details Button - 3D */
+.exlib-container button.exlib-view-btn {
+  background: linear-gradient(180deg, #163318 0%, #0d1f0e 100%) !important;
+  border: 1px solid #03ea04 !important;
+  border-radius: 8px !important;
+  color: #03ea04 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 5px 0 #054d07,
+    0 8px 16px rgba(3, 234, 4, 0.22) !important;
+}
+
+.exlib-container button.exlib-view-btn:hover {
+  background: linear-gradient(180deg, #24ff20 0%, #03ea04 100%) !important;
+  color: #071007 !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 7px 0 #028a03,
+    0 12px 22px rgba(3, 234, 4, 0.36) !important;
+}
+
+.exlib-container button.exlib-view-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 #028a03,
+    0 2px 6px rgba(3, 234, 4, 0.2) !important;
+}
+
+/* Save Button - 3D */
+.exlib-container button.exlib-save-btn {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%) !important;
+  border: 1px solid #6bff68 !important;
+  border-radius: 8px !important;
+  color: #071007 !important;
+  font-weight: 800 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 6px 0 #016b02,
+    0 10px 20px rgba(3, 234, 4, 0.35) !important;
+}
+
+.exlib-container button.exlib-save-btn:hover {
+  background: linear-gradient(180deg, #4aff47 0%, #00d100 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 8px 0 #015402,
+    0 14px 26px rgba(3, 234, 4, 0.45) !important;
+}
+
+.exlib-container button.exlib-save-btn:active {
+  transform: translateY(5px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 #015402,
+    0 3px 8px rgba(3, 234, 4, 0.25) !important;
+}
+
+/* Back & Cancel Buttons inside View / Form Screens - 3D */
+.exlib-container button.exlib-back-btn,
+.exlib-container button.exlib-cancel-btn {
+  background: linear-gradient(180deg, #1d261d 0%, #121812 100%) !important;
+  border: 1px solid #3c4b3c !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 0 #070a07,
+    0 7px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+.exlib-container button.exlib-back-btn:hover,
+.exlib-container button.exlib-cancel-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 0 #050805,
+    0 10px 18px rgba(0, 0, 0, 0.5) !important;
+}
+
+.exlib-container button.exlib-back-btn:active,
+.exlib-container button.exlib-cancel-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #050805,
+    0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Any extra buttons inside Exercise Details page - 3D */
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn) {
+  background: linear-gradient(180deg, #2aff27 0%, #03ea04 100%) !important;
+  border: 1px solid #6bff68 !important;
+  border-radius: 8px !important;
+  color: #071007 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 #016b02,
+    0 9px 18px rgba(3, 234, 4, 0.3) !important;
+}
+
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn):hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 7px 0 #015402,
+    0 12px 22px rgba(3, 234, 4, 0.4) !important;
+}
+
+.exlib-container [class*="detail"] button:not(.exlib-back-btn):not(.exlib-save-btn):active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 #015402,
+    0 2px 6px rgba(3, 234, 4, 0.2) !important;
 }
