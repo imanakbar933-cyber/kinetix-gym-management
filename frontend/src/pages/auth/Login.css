@@ -1,8 +1,7 @@
 /* =========================================================
-   LOGIN PAGE — FULL SCREEN, NO CUT-OFF, THEME-AWARE
+   LOGIN PAGE — CENTERED, FITS THE SCREEN, THEME-AWARE
    ========================================================= */
 
-/* ---- Page wrapper ---- */
 html:has(.kinetix-login),
 body:has(.kinetix-login),
 body:has(.kinetix-login) #root {
@@ -19,54 +18,143 @@ body:has(.kinetix-login) #root {
 
 .kinetix-login {
   --kinetix-green: var(--accent, #03ea04);
-  --kinetix-light-green: var(--accent, #03ea04);
+  --bg-elevated: color-mix(in srgb, var(--bg-card, #111513) 88%, var(--text-main, #fff) 12%);
+  --text-subtle: color-mix(in srgb, var(--text-secondary, #d0d0d0) 70%, var(--bg-card, #111513));
+
+  /* BACKGROUND OPACITY KAM KI: Image zyada visible hogi */
+  --img-opacity: 0.70;
+  --wash: 45%;
+  --mark-opacity: 0.22;
 
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 100vh;
-  min-height: 100svh;
-  padding: 30px clamp(25px, 5vw, 85px) 40px;
-  overflow-y: auto;
+  min-height: 100dvh;
+  padding: clamp(14px, 3vh, 32px) clamp(16px, 4vw, 60px);
   overflow-x: hidden;
-  background-color: var(--bg-main, #020702);
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 7, 1, 0.28) 0%,
-      rgba(0, 8, 1, 0.42) 42%,
-      rgba(0, 7, 1, 0.82) 100%
-    ),
-    url("/images/login-bg.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: var(--text-main, #f8fff5);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: color 0.4s ease;
 }
 
-/* Dark overlay for readability */
-.login-bg-overlay {
+body:has(.navbar) .kinetix-login {
+  padding-top: clamp(92px, 12vh, 112px);
+}
+
+body:has(.navbar) .kinetix-login .login-top-brand {
+  display: none;
+}
+
+:root[data-bg="light"] .kinetix-login,
+[data-theme="light"] .kinetix-login {
+  --img-opacity: 0.35;
+  --wash: 75%;
+  --mark-opacity: 0.32;
+}
+
+:root[data-bg="light"] .kinetix-login .bg-image,
+[data-theme="light"] .kinetix-login .bg-image {
+  filter: grayscale(0.7) contrast(1.05);
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.login-bg {
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-main, #020702);
+  transition: background-color 0.4s ease;
+}
+
+.bg-image {
+  position: absolute;
+  inset: -3%;
+  background: url("/images/login-bg.png") center / cover no-repeat;
+  opacity: var(--img-opacity);
+  filter: saturate(0.85) contrast(1.05);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+  animation: kinetix-bg-drift 30s ease-in-out infinite alternate;
+}
+
+.bg-wash {
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(
-      ellipse at 75% 46%,
-      var(--accent-soft, rgba(23, 255, 0, 0.09)),
-      transparent 42%
+      ellipse 75% 65% at 50% 46%,
+      color-mix(in srgb, var(--bg-main, #020702) 30%, transparent),
+      color-mix(in srgb, var(--bg-main, #020702) var(--wash), transparent) 100%
     ),
     linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.32),
-      transparent 40%,
-      rgba(0, 0, 0, 0.16)
+      180deg,
+      color-mix(in srgb, var(--bg-main, #020702) 55%, transparent),
+      transparent 30%,
+      color-mix(in srgb, var(--bg-main, #020702) 65%, transparent)
     );
-  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb, 3, 234, 4), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb, 3, 234, 4), 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000, transparent 78%);
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb, 3, 234, 4), 0.22);
+  filter: blur(80px);
+  will-change: transform;
+}
+
+.bg-orb-1 {
+  left: -10%;
+  bottom: -26%;
+  width: 560px;
+  height: 560px;
+  animation: kinetix-orb-a 18s ease-in-out infinite alternate;
+}
+
+.bg-orb-2 {
+  top: -18%;
+  right: -8%;
+  width: 460px;
+  height: 460px;
+  opacity: 0.7;
+  animation: kinetix-orb-b 22s ease-in-out infinite alternate;
+}
+
+.bg-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  font-size: clamp(90px, 17vw, 300px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-text-stroke: 2px rgba(var(--accent-rgb, 3, 234, 4), var(--mark-opacity));
+  animation: kinetix-fade-in 1.4s ease both;
 }
 
 /* =========================================================
@@ -74,54 +162,40 @@ body:has(.kinetix-login) #root {
    ========================================================= */
 
 .login-top-brand {
-  position: relative;
+  position: absolute;
+  top: clamp(14px, 3vh, 28px);
+  left: clamp(16px, 4vw, 60px);
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 22px;
-  width: fit-content;
-  flex-shrink: 0;
+  gap: 16px;
   animation: kinetix-fade-down 0.8s ease both;
 }
 
-.brand-icon,
-.panel-brand-icon {
-  position: relative;
+.brand-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  width: 82px;
-  height: 43px;
+  width: 58px;
+  height: 34px;
 }
 
-.brand-icon span,
-.panel-brand-icon span {
+.brand-icon span {
   display: block;
-  width: 7px;
+  width: 6px;
   border-radius: 8px;
   background: var(--kinetix-green);
   box-shadow: 0 0 12px var(--accent-glow, rgba(120, 255, 25, 0.35));
 }
 
 .brand-icon span:nth-child(1),
-.brand-icon span:nth-child(5),
-.panel-brand-icon span:nth-child(1),
-.panel-brand-icon span:nth-child(5) {
-  height: 25px;
-}
-
+.brand-icon span:nth-child(5) { height: 20px; }
 .brand-icon span:nth-child(2),
-.brand-icon span:nth-child(4),
-.panel-brand-icon span:nth-child(2),
-.panel-brand-icon span:nth-child(4) {
-  height: 42px;
-}
-
-.brand-icon span:nth-child(3),
-.panel-brand-icon span:nth-child(3) {
-  width: 22px;
-  height: 9px;
+.brand-icon span:nth-child(4) { height: 33px; }
+.brand-icon span:nth-child(3) {
+  width: 17px;
+  height: 7px;
   border-radius: 2px;
   background: var(--text-main, #f4fff0);
 }
@@ -129,174 +203,44 @@ body:has(.kinetix-login) #root {
 .brand-words {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .brand-words strong {
   color: var(--kinetix-green);
-  font-size: clamp(23px, 2.3vw, 35px);
+  font-size: 26px;
   font-weight: 900;
-  letter-spacing: 8px;
+  letter-spacing: 6px;
 }
 
 .brand-words small {
-  padding-left: 4px;
   color: var(--text-main, #f4f7f0);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 6px;
+  letter-spacing: 5px;
   text-align: center;
 }
 
 /* =========================================================
-   MAIN GRID — 2 COLUMNS
+   CENTERED PANEL
    ========================================================= */
 
 .login-main {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(410px, 0.9fr);
-  align-items: center;
-  gap: clamp(45px, 7vw, 120px);
+  place-items: center;
   width: 100%;
-  max-width: 1500px;
-  margin: auto;
-  padding: 30px 0;
-  flex: 1 0 auto;
 }
-
-/* =========================================================
-   LEFT — HERO TEXT
-   ========================================================= */
-
-.login-hero {
-  min-width: 0;
-  animation: kinetix-fade-up 0.9s 0.12s ease both;
-}
-
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 25px;
-  color: var(--accent, #d0ffc1);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
-}
-
-.hero-eyebrow > span {
-  display: block;
-  width: 46px;
-  height: 2px;
-  background: var(--kinetix-green);
-  box-shadow: 0 0 10px var(--kinetix-green);
-}
-
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  margin: 0;
-  font-size: clamp(46px, 5.4vw, 86px);
-  font-weight: 1000;
-  line-height: 0.94;
-  letter-spacing: -3px;
-}
-
-.hero-title > span {
-  display: block;
-  animation: kinetix-title-in 0.8s both;
-}
-.hero-title > span:nth-child(1) { animation-delay: 0.18s; }
-.hero-title > span:nth-child(2) { animation-delay: 0.3s; }
-.hero-title > span:nth-child(3) { animation-delay: 0.42s; }
-.hero-title > span:nth-child(4) { animation-delay: 0.54s; }
-
-.title-white {
-  color: var(--text-main, #f8fff5);
-  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
-}
-
-.title-green {
-  color: var(--kinetix-green);
-  font-size: 0.95em;
-  font-style: italic;
-  font-weight: 1000;
-  letter-spacing: -4px;
-  text-shadow:
-    0 0 12px var(--accent-glow, rgba(120, 255, 25, 0.32)),
-    0 0 35px var(--accent-soft, rgba(120, 255, 25, 0.12));
-}
-
-.title-small {
-  margin-top: 8px;
-  font-size: 0.67em;
-  letter-spacing: -1px;
-}
-
-.hero-description {
-  margin: 25px 0 0;
-  color: var(--text-muted, #e0e7dc);
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-/* Benefits row */
-.hero-benefits {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  margin-top: 35px;
-}
-
-.benefit {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  min-width: 110px;
-  padding: 0 23px;
-  border-right: 1px solid var(--accent-glow, rgba(120, 255, 25, 0.85));
-}
-
-.benefit:first-child { padding-left: 0; }
-.benefit:last-child { border-right: 0; }
-
-.benefit svg {
-  width: 35px;
-  height: 35px;
-  fill: none;
-  stroke: var(--kinetix-green);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 5px var(--accent-soft, rgba(120, 255, 25, 0.2)));
-}
-
-.benefit span {
-  color: var(--text-main, #f0f4ec);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.5px;
-}
-
-/* =========================================================
-   RIGHT — LOGIN PANEL
-   ========================================================= */
 
 .login-panel-wrap {
   position: relative;
   isolation: isolate;
   width: 100%;
-  max-width: 510px;
-  justify-self: center;
+  max-width: 500px;
   padding: 4px;
   border-radius: 31px;
-  animation: kinetix-panel-in 1s 0.12s ease both;
+  animation: kinetix-panel-in 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .login-panel-wrap::before {
@@ -338,16 +282,16 @@ body:has(.kinetix-login) #root {
 .login-panel {
   position: relative;
   width: 100%;
-  padding: clamp(28px, 3.2vw, 43px);
+  padding: clamp(20px, 3.6vh, 38px) clamp(22px, 3vw, 40px);
   overflow: hidden;
   border: 1px solid var(--border-color, rgba(130, 255, 75, 0.17));
   border-radius: 28px;
-  background: var(--bg-card, rgba(0, 8, 3, 0.91));
+  background: color-mix(in srgb, var(--bg-card, #0b100d) 90%, transparent);
   box-shadow:
     0 20px 70px var(--shadow-color, rgba(0, 0, 0, 0.5)),
     inset 0 0 40px var(--accent-soft, rgba(30, 255, 0, 0.025));
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transition: background 0.4s ease, border-color 0.4s ease;
 }
 
@@ -369,52 +313,16 @@ body:has(.kinetix-login) #root {
   animation: kinetix-panel-shimmer 8s ease-in-out infinite;
 }
 
-/* Panel brand */
-.panel-brand {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 35px;
-}
-
-.panel-brand-icon {
-  width: 60px;
-  height: 35px;
-  margin-bottom: 9px;
-  gap: 3px;
-}
-
-.panel-brand-icon span { width: 5px; }
-.panel-brand-icon span:nth-child(1),
-.panel-brand-icon span:nth-child(5) { height: 18px; }
-.panel-brand-icon span:nth-child(2),
-.panel-brand-icon span:nth-child(4) { height: 32px; }
-.panel-brand-icon span:nth-child(3) { width: 16px; height: 7px; }
-
-.panel-brand > strong {
-  color: var(--kinetix-green);
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 7px;
-}
-
-.panel-brand > small {
-  margin-top: 5px;
-  color: var(--text-main, #f2f6ee);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 4px;
-}
-
 .panel-heading {
-  margin-bottom: 23px;
+  position: relative;
+  margin-bottom: clamp(12px, 2.4vh, 22px);
+  text-align: center;
 }
 
 .panel-heading h2 {
-  margin: 0 0 7px;
+  margin: 0 0 6px;
   color: var(--text-main, #f9fff7);
-  font-size: clamp(25px, 2.1vw, 32px);
+  font-size: clamp(26px, 4.4vh, 36px);
   font-weight: 800;
   letter-spacing: -1px;
 }
@@ -425,23 +333,115 @@ body:has(.kinetix-login) #root {
 
 .panel-heading p {
   margin: 0;
-  color: var(--text-muted, #bdc7bb);
-  font-size: 12px;
-  line-height: 1.7;
+  color: var(--text-secondary, #d0d0d0);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Bottom glow */
-.login-bottom-glow {
-  position: absolute;
-  z-index: -1;
-  right: 8%;
-  bottom: -120px;
-  width: 500px;
-  height: 180px;
-  border-radius: 50%;
-  background: var(--accent-soft, rgba(73, 255, 0, 0.13));
-  filter: blur(70px);
-  pointer-events: none;
+/* Form overrides */
+.kinetix-login .kinetix-field input {
+  font-size: 16px;
+}
+
+.kinetix-login .kinetix-field > svg {
+  flex-basis: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.kinetix-login .remember-label,
+.kinetix-login .forgot-password {
+  font-size: 14px;
+}
+
+.kinetix-login .remember-box,
+.kinetix-login .remember-label input {
+  width: 20px;
+  height: 20px;
+}
+
+.kinetix-login .kinetix-submit {
+  font-size: 17px;
+}
+
+.kinetix-login .social-divider p,
+.kinetix-login .signup-text {
+  color: var(--text-secondary, #d0d0d0);
+  font-size: 14px;
+}
+
+.kinetix-login .login-message {
+  font-size: 13px;
+}
+
+.kinetix-login .kinetix-field {
+  height: clamp(46px, 6.6vh, 56px);
+  margin-bottom: clamp(9px, 1.7vh, 15px);
+}
+
+.kinetix-login .form-options {
+  margin: clamp(8px, 1.8vh, 18px) 0 clamp(12px, 2.4vh, 22px);
+}
+
+.kinetix-login .kinetix-submit {
+  min-height: clamp(44px, 6.4vh, 55px);
+  padding-block: 8px;
+}
+
+.kinetix-login .social-divider {
+  margin: clamp(12px, 2.4vh, 24px) 0 clamp(10px, 2vh, 18px);
+}
+
+.kinetix-login .social-login button {
+  width: clamp(40px, 5.6vh, 49px);
+  height: clamp(40px, 5.6vh, 49px);
+}
+
+.kinetix-login .signup-text {
+  margin-top: clamp(12px, 2.4vh, 22px);
+}
+
+/* =========================================================
+   BENEFITS STRIP
+   ========================================================= */
+
+.login-benefits {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px clamp(18px, 3vw, 40px);
+  margin: clamp(12px, 2.6vh, 26px) 0 0;
+  padding: 0;
+  list-style: none;
+  animation: kinetix-fade-up 0.9s 0.4s ease both;
+}
+
+.login-benefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary, #d0d0d0);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.login-benefits svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--kinetix-green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-height: 700px) {
+  .login-benefits { display: none; }
+  .bg-orb { filter: blur(60px); }
 }
 
 /* =========================================================
@@ -450,22 +450,37 @@ body:has(.kinetix-login) #root {
 
 @keyframes kinetix-fade-down {
   from { opacity: 0; transform: translateY(-15px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes kinetix-fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes kinetix-title-in {
-  from { opacity: 0; transform: translateX(-24px); filter: blur(5px); }
-  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+@keyframes kinetix-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes kinetix-panel-in {
-  from { opacity: 0; transform: translateX(30px) scale(0.98); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; transform: translateY(26px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kinetix-bg-drift {
+  from { transform: scale(1.02) translate3d(-1%, 0, 0); }
+  to   { transform: scale(1.08) translate3d(1%, -1%, 0); }
+}
+
+@keyframes kinetix-orb-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(8vw, -6vh, 0) scale(1.15); }
+}
+
+@keyframes kinetix-orb-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-7vw, 8vh, 0) scale(1.1); }
 }
 
 @keyframes kinetix-border-pulse {
@@ -486,115 +501,47 @@ body:has(.kinetix-login) #root {
 
 @keyframes kinetix-frame-drift {
   from { transform: rotate(-1.2deg) translate(-2px, 1px); }
-  to { transform: rotate(1deg) translate(2px, -1px); }
+  to   { transform: rotate(1deg) translate(2px, -1px); }
 }
 
 @keyframes kinetix-glow-pulse {
   0%, 100% { opacity: 0.5; transform: scale(0.98); }
-  50% { opacity: 1; transform: scale(1.02); }
+  50%      { opacity: 1; transform: scale(1.02); }
 }
 
 @keyframes kinetix-panel-shimmer {
   0%, 65% { left: -50%; }
-  100% { left: 130%; }
+  100%    { left: 130%; }
 }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 
-@media (min-width: 1500px) {
-  .login-main { gap: 100px; }
-}
-
-@media (max-width: 1050px) {
-  .kinetix-login {
-    padding: 25px 35px 40px;
-  }
-  .login-main {
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
-    gap: 35px;
-  }
-  .hero-title { font-size: clamp(43px, 5.5vw, 62px); }
-  .title-green { letter-spacing: -2px; }
-  .benefit { min-width: 95px; padding: 0 15px; }
-  .login-panel { padding: 30px 25px; }
-}
-
 @media (max-width: 760px) {
-  body:has(.kinetix-login) { overflow: auto; }
-
   .kinetix-login {
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 22px 18px 40px;
-    overflow-y: auto;
-    background-position: center;
+    padding-inline: 16px;
   }
 
-  .login-top-brand { gap: 13px; }
-
-  .brand-icon {
-    width: 58px;
-    transform: scale(0.85);
-    transform-origin: left center;
+  body:has(.navbar) .kinetix-login {
+    padding-top: 88px;
   }
-
-  .brand-words strong { font-size: 23px; letter-spacing: 5px; }
-  .brand-words small { font-size: 8px; letter-spacing: 4px; }
-
-  .login-main {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 36px;
-    margin: 40px auto 25px;
-    padding: 0;
-  }
-
-  .login-hero { text-align: center; }
-
-  .hero-eyebrow {
-    justify-content: center;
-    gap: 9px;
-    margin-bottom: 20px;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-  .hero-eyebrow > span { width: 25px; }
-
-  .hero-title {
-    align-items: center;
-    font-size: clamp(43px, 10vw, 66px);
-    letter-spacing: -2px;
-  }
-  .title-green { letter-spacing: -2px; }
-  .hero-description { margin-top: 18px; font-size: 13px; }
-
-  .hero-benefits { justify-content: center; margin-top: 25px; }
-  .benefit {
-    min-width: 0;
-    flex: 1;
-    max-width: 125px;
-    align-items: center;
-    padding: 0 12px;
-  }
-  .benefit svg { width: 29px; height: 29px; }
-  .benefit span { font-size: 9px; }
 
   .login-panel-wrap {
-    width: min(100%, 440px);
-    margin: 0 auto;
+    max-width: 440px;
   }
-  .panel-brand { margin-bottom: 27px; }
-  .login-panel { padding: 30px 24px; }
+
+  .login-benefits li {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .brand-words strong { font-size: 22px; letter-spacing: 4px; }
 }
 
 @media (max-width: 380px) {
-  .kinetix-login { padding: 16px 16px 30px; }
-  .hero-title { font-size: 40px; }
-  .login-panel { padding: 26px 18px; }
-  .panel-brand > strong { font-size: 25px; }
+  .login-panel { padding-inline: 18px; }
+  .login-benefits { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
