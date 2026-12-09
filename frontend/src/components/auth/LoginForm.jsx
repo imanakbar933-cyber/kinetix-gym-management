@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./LoginForm.css";
 
 export default function LoginForm() {
@@ -91,9 +92,9 @@ export default function LoginForm() {
           Remember me
         </label>
 
-        <a href="/forgot-password" className="forgot-password">
+        <Link to="/forgot-password" className="forgot-password">
           Forgot Password?
-        </a>
+        </Link>
       </div>
 
       {message && (
@@ -146,7 +147,7 @@ export default function LoginForm() {
 
       <p className="signup-text">
         Don't have an account?{" "}
-        <a href="/SignUp">Create an Account</a>
+        <Link to="/signup">Create an Account</Link>
       </p>
     </form>
   );
