@@ -20,7 +20,19 @@ import {
   Activity,
   ChevronDown,
   BookOpen,
-  ClipboardList
+  ClipboardList,
+  // ===== NEW ICONS (sab different) =====
+  CalendarCheck,      // Attendance
+  UserCog,            // User Management
+  ShieldCheck,        // Roles
+  UsersRound,         // Permissions
+  // ===== Point of Sale dropdown icons =====
+  Package,            // All Products
+  Contact,            // Customer
+  Truck,              // Vendor
+  Receipt,            // All Bills
+  FileSpreadsheet,    // All Invoices
+  Wallet              // Expenses
 } from "lucide-react";
 
 import "./DashboardSidebar.css";
@@ -64,13 +76,43 @@ const DashboardSidebar = ({
     location.pathname.startsWith("/dashboard/exercises")
   );
 
+  // ===== User Management dropdown state =====
+  const [isUserManagementOpen, setIsUserManagementOpen] = useState(
+    location.pathname.startsWith("/dashboard/user-management")
+  );
+
+  // ===== NEW: Point of Sale dropdown state =====
+  const [isPosOpen, setIsPosOpen] = useState(
+    location.pathname.startsWith("/billing")
+  );
+
   const isExerciseActive = location.pathname.startsWith(
     "/dashboard/exercises"
   );
 
+  const isUserManagementActive = location.pathname.startsWith(
+    "/dashboard/user-management"
+  );
+
+  // ===== NEW: Point of Sale active check =====
+  const isPosActive = location.pathname.startsWith("/billing");
+
   useEffect(() => {
     if (location.pathname.startsWith("/dashboard/exercises")) {
       setIsExercisesOpen(true);
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname.startsWith("/dashboard/user-management")) {
+      setIsUserManagementOpen(true);
+    }
+  }, [location.pathname]);
+
+  // ===== NEW: auto-open POS dropdown =====
+  useEffect(() => {
+    if (location.pathname.startsWith("/billing")) {
+      setIsPosOpen(true);
     }
   }, [location.pathname]);
 
@@ -197,14 +239,18 @@ const DashboardSidebar = ({
             <span>Member</span>
           </Link>
 
+          {/* ATTENDANCE */}
+          <Link to="/attendance" className={isActive("/attendance")}>
+            <CalendarCheck size={20} />
+            <span>Attendance</span>
+          </Link>
+
           <Link to="/workouts" className={isActive("/workouts")}>
             <Dumbbell size={20} />
             <span>Workout Routine</span>
           </Link>
 
-          {/* =========================================
-              EXERCISES DROPDOWN
-          ========================================= */}
+          {/* EXERCISES DROPDOWN */}
           <div className="dash-exercises-dropdown">
             <button
               type="button"
@@ -228,11 +274,10 @@ const DashboardSidebar = ({
             {isExercisesOpen && (
               <div className="dash-exercises-submenu">
 
-                {/* UPDATED: startsWith use kiya taake nested routes bhi pakde jayen */}
                 <Link
                   to="/dashboard/exercises/library"
                   className={
-                    location.pathname.startsWith("/dashboard/exercises/library")
+                    location.pathname === "/dashboard/exercises/library"
                       ? "dash-exercise-sublink active"
                       : "dash-exercise-sublink"
                   }
@@ -241,11 +286,10 @@ const DashboardSidebar = ({
                   <span>Exercise Library</span>
                 </Link>
 
-                {/* UPDATED: startsWith use kiya taake /details/1 bhi pakda jaye */}
                 <Link
                   to="/dashboard/exercises/details"
                   className={
-                    location.pathname.startsWith("/dashboard/exercises/details")
+                    location.pathname === "/dashboard/exercises/details"
                       ? "dash-exercise-sublink active"
                       : "dash-exercise-sublink"
                   }
@@ -292,10 +336,107 @@ const DashboardSidebar = ({
             <span>Staff</span>
           </Link>
 
-          <Link to="/billing" className={isActive("/billing")}>
-            <FileText size={20} />
-            <span>Point of Sale</span>
-          </Link>
+          {/* =========================================
+              NEW: POINT OF SALE DROPDOWN
+          ========================================= */}
+          <div className="dash-exercises-dropdown">
+            <button
+              type="button"
+              className={`dash-menu-item dash-exercises-toggle ${
+                isPosActive ? "active" : ""
+              }`}
+              onClick={() => setIsPosOpen((prev) => !prev)}
+              aria-expanded={isPosOpen}
+            >
+              <FileText size={20} />
+              <span>Point of Sale</span>
+
+              <ChevronDown
+                size={17}
+                className={`dash-dropdown-arrow ${
+                  isPosOpen ? "open" : ""
+                }`}
+              />
+            </button>
+
+            {isPosOpen && (
+              <div className="dash-exercises-submenu">
+
+                <Link
+                  to="/billing/products"
+                  className={
+                    location.pathname.startsWith("/billing/products")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <Package size={17} />
+                  <span>All Products</span>
+                </Link>
+
+                <Link
+                  to="/billing/customers"
+                  className={
+                    location.pathname.startsWith("/billing/customers")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <Contact size={17} />
+                  <span>Customer</span>
+                </Link>
+
+                <Link
+                  to="/billing/vendors"
+                  className={
+                    location.pathname.startsWith("/billing/vendors")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <Truck size={17} />
+                  <span>Vendor</span>
+                </Link>
+
+                <Link
+                  to="/billing/bills"
+                  className={
+                    location.pathname.startsWith("/billing/bills")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <Receipt size={17} />
+                  <span>All Bills</span>
+                </Link>
+
+                <Link
+                  to="/billing/invoices"
+                  className={
+                    location.pathname.startsWith("/billing/invoices")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <FileSpreadsheet size={17} />
+                  <span>All Invoices</span>
+                </Link>
+
+                <Link
+                  to="/billing/expenses"
+                  className={
+                    location.pathname.startsWith("/billing/expenses")
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <Wallet size={17} />
+                  <span>Expenses</span>
+                </Link>
+
+              </div>
+            )}
+          </div>
 
           <Link
             to="/locker-management"
@@ -314,6 +455,62 @@ const DashboardSidebar = ({
             <Settings size={20} />
             <span>Settings</span>
           </Link>
+
+          {/* USER MANAGEMENT DROPDOWN */}
+          <div className="dash-exercises-dropdown">
+            <button
+              type="button"
+              className={`dash-menu-item dash-exercises-toggle ${
+                isUserManagementActive ? "active" : ""
+              }`}
+              onClick={() => setIsUserManagementOpen((prev) => !prev)}
+              aria-expanded={isUserManagementOpen}
+            >
+              <UserCog size={20} />
+              <span>User Management</span>
+
+              <ChevronDown
+                size={17}
+                className={`dash-dropdown-arrow ${
+                  isUserManagementOpen ? "open" : ""
+                }`}
+              />
+            </button>
+
+            {isUserManagementOpen && (
+              <div className="dash-exercises-submenu">
+
+                <Link
+                  to="/dashboard/user-management/roles"
+                  className={
+                    location.pathname.startsWith(
+                      "/dashboard/user-management/roles"
+                    )
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <ShieldCheck size={17} />
+                  <span>Roles</span>
+                </Link>
+
+                <Link
+                  to="/dashboard/user-management/users"
+                  className={
+                    location.pathname.startsWith(
+                      "/dashboard/user-management/users"
+                    )
+                      ? "dash-exercise-sublink active"
+                      : "dash-exercise-sublink"
+                  }
+                >
+                  <UsersRound size={17} />
+                  <span>Users</span>
+                </Link>
+
+              </div>
+            )}
+          </div>
 
         </div>
 

@@ -22,10 +22,10 @@ import WorkoutPlans from "./WorkoutPlans";
 import DietPlans from "./DietPlans";
 import LockerManagement from "./LockerManagement";
 
-// ===== NEW ADDITIONS: EXERCISE COMPONENTS =====
+// ===== EXERCISE COMPONENTS =====
 import ExerciseLibrary from "./ExerciseLibrary";
 import ExerciseDetail from "./ExerciseDetail";
-// ==============================================
+// ===============================
 
 import "./DashboardPage.css";
 
@@ -47,15 +47,35 @@ const DEFAULT_WIDTH = 280;
 const MIN_HEIGHT = 500;
 
 // ======================================================
+// INLINE PLACEHOLDER PAGES (no extra files needed)
+// ======================================================
+
+const InlinePlaceholder = ({ title }) => (
+  <div className="dashboard-placeholder">
+    <h1>{title}</h1>
+    <p>This page is under construction. 🚧</p>
+  </div>
+);
+
+const Attendance = () => <InlinePlaceholder title="Attendance" />;
+const UserManagementRoles = () => <InlinePlaceholder title="Roles" />;
+const UserManagementUsers = () => (
+  <InlinePlaceholder title="Users" />
+);
+// ===== Point of Sale sub-pages =====
+const AllProducts = () => <InlinePlaceholder title="All Products" />;
+const Customer = () => <InlinePlaceholder title="Customer" />;
+const Vendor = () => <InlinePlaceholder title="Vendor" />;
+const AllBills = () => <InlinePlaceholder title="All Bills" />;
+const AllInvoices = () => <InlinePlaceholder title="All Invoices" />;
+const Expenses = () => <InlinePlaceholder title="Expenses" />;
+
+// ======================================================
 // DASHBOARD PAGE
 // ======================================================
 
 const DashboardPage = ({ page }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  // ====================================================
-  // SIDEBAR WIDTH
-  // ====================================================
 
   const [sidebarWidth, setSidebarWidth] = useState(() => {
     const saved = Number(
@@ -66,10 +86,6 @@ const DashboardPage = ({ page }) => {
       ? saved
       : DEFAULT_WIDTH;
   });
-
-  // ====================================================
-  // SIDEBAR HEIGHT
-  // ====================================================
 
   const [sidebarHeight, setSidebarHeight] = useState(() => {
     const saved = Number(
@@ -83,10 +99,6 @@ const DashboardPage = ({ page }) => {
 
   const isResizingWidth = useRef(false);
   const isResizingHeight = useRef(false);
-
-  // ====================================================
-  // APPEARANCE SETTINGS
-  // ====================================================
 
   const [appearance, setAppearance] = useState(() => {
     try {
@@ -102,10 +114,6 @@ const DashboardPage = ({ page }) => {
       return { ...DEFAULT_APPEARANCE };
     }
   });
-
-  // ====================================================
-  // LOAD THEME SETTINGS
-  // ====================================================
 
   useEffect(() => {
     const loadAppearance = () => {
@@ -139,10 +147,6 @@ const DashboardPage = ({ page }) => {
     };
   }, []);
 
-  // ====================================================
-  // SIDEBAR RESIZE START
-  // ====================================================
-
   const handleWidthMouseDown = useCallback(() => {
     isResizingWidth.current = true;
 
@@ -156,10 +160,6 @@ const DashboardPage = ({ page }) => {
     document.body.style.cursor = "row-resize";
     document.body.style.userSelect = "none";
   }, []);
-
-  // ====================================================
-  // SIDEBAR RESIZE MOVEMENT
-  // ====================================================
 
   useEffect(() => {
     const handleMouseMove = (event) => {
@@ -225,10 +225,6 @@ const DashboardPage = ({ page }) => {
     };
   }, []);
 
-  // ====================================================
-  // SAVE SIDEBAR WIDTH
-  // ====================================================
-
   useEffect(() => {
     const timer = setTimeout(() => {
       localStorage.setItem(
@@ -239,10 +235,6 @@ const DashboardPage = ({ page }) => {
 
     return () => clearTimeout(timer);
   }, [sidebarWidth]);
-
-  // ====================================================
-  // SAVE SIDEBAR HEIGHT
-  // ====================================================
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -255,29 +247,16 @@ const DashboardPage = ({ page }) => {
     return () => clearTimeout(timer);
   }, [sidebarHeight]);
 
-  // ====================================================
-  // SIDEBAR TOGGLE
-  // ====================================================
-
   const toggleSidebar = () => {
     setIsSidebarOpen((previous) => !previous);
   };
 
-  // ====================================================
-  // PLACEHOLDER PAGE
-  // ====================================================
-
   const Placeholder = ({ title }) => (
     <div className="dashboard-placeholder">
       <h1>{title}</h1>
-
       <p>This page is under construction. 🚧</p>
     </div>
   );
-
-  // ====================================================
-  // PAGE CONTENT
-  // ====================================================
 
   const renderContent = () => {
     switch (page) {
@@ -286,6 +265,9 @@ const DashboardPage = ({ page }) => {
 
       case "members":
         return <MembersList />;
+
+      case "attendance":
+        return <Attendance />;
 
       case "batch-schedule":
       case "schedule":
@@ -296,6 +278,27 @@ const DashboardPage = ({ page }) => {
 
       case "billing":
         return <PointOfSale />;
+
+      // ==========================================
+      // POINT OF SALE → SUB PAGES
+      // ==========================================
+      case "pos-products":
+        return <AllProducts />;
+
+      case "pos-customers":
+        return <Customer />;
+
+      case "pos-vendors":
+        return <Vendor />;
+
+      case "pos-bills":
+        return <AllBills />;
+
+      case "pos-invoices":
+        return <AllInvoices />;
+
+      case "pos-expenses":
+        return <Expenses />;
 
       case "settings":
         return <SettingsPage />;
@@ -318,26 +321,22 @@ const DashboardPage = ({ page }) => {
       case "locker-management":
         return <LockerManagement />;
 
-      // ==========================================
-      // EXERCISE LIBRARY (UPDATED)
-      // ==========================================
       case "exercise-library":
         return <ExerciseLibrary />;
 
-      // ==========================================
-      // EXERCISE DETAIL (UPDATED)
-      // ==========================================
       case "exercise-detail":
         return <ExerciseDetail />;
+
+      case "user-management-roles":
+        return <UserManagementRoles />;
+
+      case "user-management-users":
+      return <UserManagementUsers />;
 
       default:
         return <Placeholder title="Page Not Found" />;
     }
   };
-
-  // ====================================================
-  // THEME CLASSES
-  // ====================================================
 
   const isLight = appearance.theme === "light";
 
@@ -355,28 +354,19 @@ const DashboardPage = ({ page }) => {
 
   const accentColor = appearance.accent || "#03ea04";
 
-  // ====================================================
-  // DYNAMIC THEME VARIABLES
-  // ====================================================
-
   const themeVariables = {
-    // ACCENT
     "--accent": accentColor,
     "--dash-accent": accentColor,
 
-    // MAIN BACKGROUND
     "--bg-main": isLight ? "#f4f6f8" : "#050706",
     "--bg-card": isLight ? "#ffffff" : "#111412",
 
-    // DASHBOARD BACKGROUNDS
     "--dash-bg": isLight ? "#f4f6f8" : "#050706",
     "--dash-card-bg": isLight ? "#ffffff" : "#1a1a1a",
 
-    // SIDEBAR AND NAVBAR
     "--dash-sidebar-bg": isLight ? "#ffffff" : "#0a0d0b",
     "--dash-navbar-bg": isLight ? "#ffffff" : "#0a0d0b",
 
-    // TEXT
     "--text-main": isLight ? "#111827" : "#ffffff",
     "--text-muted": isLight ? "#6b7280" : "#888888",
 
@@ -387,27 +377,21 @@ const DashboardPage = ({ page }) => {
 
     "--dash-muted": isLight ? "#6b7280" : "#888888",
 
-    // INPUT BACKGROUND
     "--dash-input-bg": isLight ? "#f3f4f6" : "#050706",
 
-    // CONTROL BACKGROUND
     "--dash-control-bg": isLight
       ? "#ffffff"
       : "transparent",
 
-    // SHORTCUT BACKGROUND
     "--dash-shortcut-bg": isLight
       ? "#ffffff"
       : "rgba(255,255,255,0.05)",
 
-    // TOOLTIP
     "--dash-tooltip-bg": isLight ? "#111827" : "#111111",
     "--dash-tooltip-text": "#ffffff",
 
-    // MODAL
     "--dash-modal-bg": isLight ? "#ffffff" : "#101410",
 
-    // BORDERS
     "--border-color": isLight
       ? "#e5e7eb"
       : "rgba(255,255,255,0.08)",
@@ -416,7 +400,6 @@ const DashboardPage = ({ page }) => {
       ? "#e5e7eb"
       : "rgba(255,255,255,0.08)",
 
-    // SIDEBAR DIMENSIONS
     "--dash-sidebar-width": appearance.compact
       ? "240px"
       : `${sidebarWidth}px`,
@@ -424,31 +407,21 @@ const DashboardPage = ({ page }) => {
     "--dash-sidebar-height": `${sidebarHeight}px`,
   };
 
-  // ====================================================
-  // DASHBOARD UI
-  // ====================================================
-
   return (
     <div
       className={`dashboard-layout ${themeClass} ${compactClass} ${animClass}`}
       style={themeVariables}
     >
-      {/* SIDEBAR */}
-
       <DashboardSidebar
         isOpen={isSidebarOpen}
         onResizeStart={handleWidthMouseDown}
         onHeightResizeStart={handleHeightMouseDown}
       />
 
-      {/* NAVBAR */}
-
       <DashboardNavbar
         toggleSidebar={toggleSidebar}
         isSidebarOpen={isSidebarOpen}
       />
-
-      {/* MAIN CONTENT */}
 
       <main
         className={`dashboard-content ${

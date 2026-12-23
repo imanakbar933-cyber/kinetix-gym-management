@@ -128,14 +128,12 @@ function AppLayout() {
 
   // ========================================
   // DASHBOARD PAGES
-  // NOTE: /profile aur /trainer-profile bhi
-  //       add kiye taaki yeh dashboard block
-  //       mein render hon (Navbar/Footer ke bina)
   // ========================================
 
   const isDashboard =
     location.pathname.startsWith("/dashboard") ||
     location.pathname.startsWith("/members") ||
+    location.pathname.startsWith("/attendance") ||
     location.pathname.startsWith("/workouts") ||
     location.pathname.startsWith("/diet") ||
     location.pathname.startsWith("/batch-schedule") ||
@@ -175,6 +173,11 @@ function AppLayout() {
         />
 
         <Route
+          path="/attendance"
+          element={<DashboardPage page="attendance" />}
+        />
+
+        <Route
           path="/batch-schedule"
           element={<DashboardPage page="batch-schedule" />}
         />
@@ -199,9 +202,40 @@ function AppLayout() {
           element={<DashboardPage page="trainers" />}
         />
 
+        {/* ===== POINT OF SALE ===== */}
         <Route
           path="/billing"
           element={<DashboardPage page="billing" />}
+        />
+
+        <Route
+          path="/billing/products"
+          element={<DashboardPage page="pos-products" />}
+        />
+
+        <Route
+          path="/billing/customers"
+          element={<DashboardPage page="pos-customers" />}
+        />
+
+        <Route
+          path="/billing/vendors"
+          element={<DashboardPage page="pos-vendors" />}
+        />
+
+        <Route
+          path="/billing/bills"
+          element={<DashboardPage page="pos-bills" />}
+        />
+
+        <Route
+          path="/billing/invoices"
+          element={<DashboardPage page="pos-invoices" />}
+        />
+
+        <Route
+          path="/billing/expenses"
+          element={<DashboardPage page="pos-expenses" />}
         />
 
         <Route
@@ -244,7 +278,16 @@ function AppLayout() {
           element={<DashboardPage page="exercise-detail" />}
         />
 
-        {/* USER & TRAINER PROFILE — dashboard layout ke andar, Navbar/Footer nahi */}
+        <Route
+          path="/dashboard/user-management/roles"
+          element={<DashboardPage page="user-management-roles" />}
+        />
+
+        <Route
+          path="/dashboard/user-management/users"
+          element={<DashboardPage page="user-management-users" />}
+        />
+
         <Route path="/profile" element={<UserProfile />} />
         <Route path="/trainer-profile" element={<TrainerProfile />} />
       </Routes>
