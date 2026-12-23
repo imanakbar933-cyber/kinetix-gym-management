@@ -31,6 +31,14 @@ import ExerciseDetail from "./ExerciseDetail";
 import AllProducts from "./AllProducts";
 // =============================================
 
+// ===== NEW: CUSTOMER (Point of Sale) =====
+import Customer from "./Customer";
+// ==========================================
+
+// ===== NEW: VENDOR (Point of Sale) =====
+import Vendor from "./Vendor";
+// ========================================
+
 import "./DashboardPage.css";
 
 // ======================================================
@@ -65,8 +73,6 @@ const UserManagementRoles = () => <InlinePlaceholder title="Roles" />;
 const UserManagementUsers = () => <InlinePlaceholder title="Users" />;
 
 // ===== Point of Sale sub-pages (baaki placeholders) =====
-const Customer = () => <InlinePlaceholder title="Customer" />;
-const Vendor = () => <InlinePlaceholder title="Vendor" />;
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
 const AllInvoices = () => <InlinePlaceholder title="All Invoices" />;
 const Expenses = () => <InlinePlaceholder title="Expenses" />;
