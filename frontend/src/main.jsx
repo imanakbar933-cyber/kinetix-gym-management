@@ -180,8 +180,8 @@ function AppLayout() {
         />
 
         <Route
-          path="/billing/vendors"
-          element={<DashboardPage page="pos-vendors" />}
+          path="/billing/Suppliers"
+          element={<DashboardPage page="pos-Suppliers" />}
         />
 
         <Route

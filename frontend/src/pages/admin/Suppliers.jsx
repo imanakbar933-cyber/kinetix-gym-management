@@ -32,7 +32,7 @@ import {
   AlertCircle
 } from "lucide-react";
 
-import "./Vendor.css";
+import "./Suppliers.css";
 
 // ======================================================
 // STATUS OPTIONS
@@ -50,9 +50,9 @@ const SUPPLY_CATEGORIES = [
 ];
 
 // ======================================================
-// DUMMY VENDORS DATA (Real Gym Suppliers)
+// DUMMY Suppliers DATA (Real Gym Suppliers)
 // ======================================================
-const initialVendors = [
+const initialSuppliers = [
   // ===== 1. SUPPLEMENT SUPPLIERS =====
   {
     id: 1,
@@ -267,14 +267,15 @@ const emptyForm = {
 };
 
 const BackButton = ({ onClick }) => (
-  <button type="button" className="vendor-back-btn" onClick={onClick}>
+  <button type="button" className="supplier
+  -back-btn" onClick={onClick}>
     <ArrowLeft size={19} />
-    Back to Vendors
+    Back to Suppliers
   </button>
 );
 
 const Vendor = () => {
-  const [vendors, setVendors] = useState(initialVendors);
+  const [Suppliers, setSuppliers] = useState(initialSuppliers);
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -298,26 +299,26 @@ const Vendor = () => {
   // SUMMARY STATS
   // ======================================================
   const summary = useMemo(() => {
-    const totalVendors = vendors.length;
-    const totalOrders = vendors.reduce(
+    const totalSuppliers = Suppliers.length;
+    const totalOrders = Suppliers.reduce(
       (sum, v) => sum + (Number(v.totalOrders) || 0),
       0
     );
-    const totalPaid = vendors.reduce(
+    const totalPaid = Suppliers.reduce(
       (sum, v) => sum + (Number(v.totalPaid) || 0),
       0
     );
-    const totalDue = vendors.reduce(
+    const totalDue = Suppliers.reduce(
       (sum, v) => sum + (Number(v.totalDue) || 0),
       0
     );
-    const totalStock = vendors.reduce(
+    const totalStock = Suppliers.reduce(
       (sum, v) => sum + (Number(v.stockReceived) || 0),
       0
     );
 
-    return { totalVendors, totalOrders, totalPaid, totalDue, totalStock };
-  }, [vendors]);
+    return { totalSuppliers, totalOrders, totalPaid, totalDue, totalStock };
+  }, [Suppliers]);
 
   const handleResetFilters = () => {
     setSearchInput("");
@@ -328,7 +329,7 @@ const Vendor = () => {
 
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this vendor?")) {
-      setVendors((prev) => prev.filter((v) => v.id !== id));
+      setSuppliers((prev) => prev.filter((v) => v.id !== id));
       if (selectedVendor?.id === id) {
         setSelectedVendor(null);
         setScreen("list");
@@ -390,13 +391,13 @@ const Vendor = () => {
 
     if (screen === "add") {
       const nextId =
-        vendors.length > 0
-          ? Math.max(...vendors.map((v) => v.id)) + 1
+        Suppliers.length > 0
+          ? Math.max(...Suppliers.map((v) => v.id)) + 1
           : 1;
-      setVendors((prev) => [{ ...cleaned, id: nextId }, ...prev]);
+      setSuppliers((prev) => [{ ...cleaned, id: nextId }, ...prev]);
       handleResetFilters();
     } else {
-      setVendors((prev) =>
+      setSuppliers((prev) =>
         prev.map((v) => (v.id === cleaned.id ? cleaned : v))
       );
       setSelectedVendor(cleaned);
@@ -404,9 +405,9 @@ const Vendor = () => {
     setScreen("list");
   };
 
-  const filteredVendors = useMemo(() => {
+  const filteredSuppliers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return vendors.filter((v) => {
+    return Suppliers.filter((v) => {
       const matchesStatus =
         statusFilter === "All" || v.status === statusFilter;
       if (!matchesStatus) return false;
@@ -418,16 +419,16 @@ const Vendor = () => {
         v.supplies.toLowerCase().includes(q)
       );
     });
-  }, [vendors, searchQuery, statusFilter]);
+  }, [Suppliers, searchQuery, statusFilter]);
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredVendors.length / itemsPerPage)
+    Math.ceil(filteredSuppliers.length / itemsPerPage)
   );
   const safePage = Math.min(currentPage, totalPages);
   const indexOfLastItem = safePage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = filteredVendors.slice(
+  const currentItems = filteredSuppliers.slice(
     indexOfFirstItem,
     indexOfLastItem
   );
@@ -908,7 +909,7 @@ const Vendor = () => {
       {/* HEADER */}
       <div className="vendor-page-header">
         <div>
-          <h1>Vendors</h1>
+          <h1>Suppliers</h1>
           <p>
             Manage gym suppliers — Supplements, Accessories, Clothing & Drinks.
           </p>
@@ -965,8 +966,8 @@ const Vendor = () => {
             <Building2 size={22} />
           </div>
           <div className="vendor-summary-body">
-            <span>Total Vendors</span>
-            <strong>{summary.totalVendors}</strong>
+            <span>Total Suppliers</span>
+            <strong>{summary.totalSuppliers}</strong>
           </div>
         </div>
 
@@ -1044,11 +1045,11 @@ const Vendor = () => {
         </div>
       </div>
 
-      {/* VENDORS */}
+      {/* Suppliers */}
       {currentItems.length === 0 ? (
         <div className="vendor-empty">
           <Building2 size={48} />
-          <h3>No vendors found</h3>
+          <h3>No Suppliers found</h3>
           <p>Try adjusting your search or filter criteria.</p>
         </div>
       ) : viewMode === "grid" ? (
@@ -1290,14 +1291,14 @@ const Vendor = () => {
       )}
 
       {/* PAGINATION */}
-      {filteredVendors.length > 0 && (
+      {filteredSuppliers.length > 0 && (
         <div className="vendor-pagination">
           <span>
             Showing <strong>{indexOfFirstItem + 1}</strong> to{" "}
             <strong>
-              {Math.min(indexOfLastItem, filteredVendors.length)}
+              {Math.min(indexOfLastItem, filteredSuppliers.length)}
             </strong>{" "}
-            of <strong>{filteredVendors.length}</strong> vendors
+            of <strong>{filteredSuppliers.length}</strong> Suppliers
           </span>
 
           <div className="vendor-pagination-controls">
