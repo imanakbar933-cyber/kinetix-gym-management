@@ -38,7 +38,7 @@ import Customer from "./Customer";
 // ===== NEW: VENDOR (Point of Sale) =====
 import Vendor from "./Suppliers";
 // ========================================
-
+import TotalBills from "./Total-Bills";
 import "./DashboardPage.css";
 
 // ======================================================
@@ -268,8 +268,8 @@ const DashboardPage = ({ page }) => {
       case "pos-Suppliers":
         return <Vendor />;
 
-      case "pos-bills":
-        return <AllBills />;
+     case "pos-bills":
+  return <TotalBills />;
 
       case "pos-invoices":
         return <AllInvoices />;
