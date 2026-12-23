@@ -65,7 +65,7 @@ const UserManagementUsers = () => (
 // ===== Point of Sale sub-pages =====
 const AllProducts = () => <InlinePlaceholder title="All Products" />;
 const Customer = () => <InlinePlaceholder title="Customer" />;
-const Vendor = () => <InlinePlaceholder title="Vendor" />;
+const Suppliers = () => <InlinePlaceholder title="Suppliers" />;
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
 const AllInvoices = () => <InlinePlaceholder title="All Invoices" />;
 const Expenses = () => <InlinePlaceholder title="Expenses" />;
@@ -288,8 +288,8 @@ const DashboardPage = ({ page }) => {
       case "pos-customers":
         return <Customer />;
 
-      case "pos-vendors":
-        return <Vendor />;
+      case "pos-Supplierss":
+        return <Suppliers />;
 
       case "pos-bills":
         return <AllBills />;

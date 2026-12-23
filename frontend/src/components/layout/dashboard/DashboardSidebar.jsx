@@ -29,7 +29,7 @@ import {
   // ===== Point of Sale dropdown icons =====
   Package,            // All Products
   Contact,            // Customer
-  Truck,              // Vendor
+  Truck,              // Supplier
   Receipt,            // All Bills
   FileSpreadsheet,    // All Invoices
   Wallet              // Expenses
@@ -387,15 +387,15 @@ const DashboardSidebar = ({
                 </Link>
 
                 <Link
-                  to="/billing/vendors"
+                  to="/billing/Suppliers"
                   className={
-                    location.pathname.startsWith("/billing/vendors")
+                    location.pathname.startsWith("/billing/Suppliers")
                       ? "dash-exercise-sublink active"
                       : "dash-exercise-sublink"
                   }
                 >
                   <Truck size={17} />
-                  <span>Vendor</span>
+                  <span>Supplier</span>
                 </Link>
 
                 <Link
