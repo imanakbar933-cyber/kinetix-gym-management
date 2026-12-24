@@ -39,6 +39,7 @@ import Customer from "./Customer";
 import Vendor from "./Suppliers";
 // ========================================
 import TotalBills from "./Total-Bills";
+import Invoices from "./Invoices";
 import "./DashboardPage.css";
 
 // ======================================================
@@ -74,7 +75,7 @@ const UserManagementUsers = () => <InlinePlaceholder title="Users" />;
 
 // ===== Point of Sale sub-pages (baaki placeholders) =====
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
-const AllInvoices = () => <InlinePlaceholder title="All Invoices" />;
+
 const Expenses = () => <InlinePlaceholder title="Expenses" />;
 
 // ======================================================
@@ -271,8 +272,8 @@ const DashboardPage = ({ page }) => {
      case "pos-bills":
   return <TotalBills />;
 
-      case "pos-invoices":
-        return <AllInvoices />;
+    case "pos-invoices":
+  return <Invoices />;
 
       case "pos-expenses":
         return <Expenses />;
