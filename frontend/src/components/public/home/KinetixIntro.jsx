@@ -1,6 +1,6 @@
-
-import React from "react";
-import "./Hero.css";
+// src/components/Hero/Hero.jsx  (apni existing Hero.jsx ki jagah replace karein)
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import "./KinetixIntro.css";
 
 const defaultPalettes = {
   dark: {
@@ -11,7 +11,6 @@ const defaultPalettes = {
     textMuted: "#a0a0a0",
     accent: "#03ea04",
   },
-
   light: {
     bgMain: "#f4f4f4",
     bgCard: "#ffffff",
@@ -20,7 +19,6 @@ const defaultPalettes = {
     textMuted: "#999999",
     accent: "#16a326",
   },
-
   custom: {
     bgMain: "#050706",
     bgCard: "#111513",
@@ -31,208 +29,183 @@ const defaultPalettes = {
   },
 };
 
-// =========================================
-// GET EXACT SAVED NAVBAR THEME SETTINGS
-// =========================================
-
+/* Navbar ki saved theme settings (localStorage) wapas lena */
 function getIntroTheme() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("themeSettings")
-    );
+    const saved = JSON.parse(localStorage.getItem("themeSettings") || "null");
 
     if (saved) {
-      const theme = saved.theme || "dark";
+      const theme = ["dark", "light", "custom"].includes(saved.theme)
+        ? saved.theme
+        : "dark";
 
       const palettes = {
-        dark: {
-          ...defaultPalettes.dark,
-          ...saved.palettes?.dark,
-        },
-
-        light: {
-          ...defaultPalettes.light,
-          ...saved.palettes?.light,
-        },
-
-        custom: {
-          ...defaultPalettes.custom,
-          ...saved.palettes?.custom,
-        },
+        dark: { ...defaultPalettes.dark, ...saved.palettes?.dark },
+        light: { ...defaultPalettes.light, ...saved.palettes?.light },
+        custom: { ...defaultPalettes.custom, ...saved.palettes?.custom },
       };
 
-      return {
-        theme,
-        colors: palettes[theme] || palettes.dark,
-      };
+      return { theme, colors: palettes[theme] };
     }
 
-    // Support old saved themes
-    const oldCustom = JSON.parse(
-      localStorage.getItem("customTheme") || "null"
-    );
-
-    const oldLight = JSON.parse(
-      localStorage.getItem("lightTextColors") || "null"
-    );
-
-    const theme = localStorage.getItem("theme") || "dark";
+    const oldCustom = JSON.parse(localStorage.getItem("customTheme") || "null");
+    const oldLight = JSON.parse(localStorage.getItem("lightTextColors") || "null");
+    const oldTheme = localStorage.getItem("theme");
+    const theme = ["dark", "light", "custom"].includes(oldTheme)
+      ? oldTheme
+      : "dark";
 
     const palettes = {
       dark: { ...defaultPalettes.dark },
-
-      light: {
-        ...defaultPalettes.light,
-        ...(oldLight || {}),
-      },
-
-      custom: {
-        ...defaultPalettes.custom,
-        ...(oldCustom || {}),
-      },
+      light: { ...defaultPalettes.light, ...(oldLight || {}) },
+      custom: { ...defaultPalettes.custom, ...(oldCustom || {}) },
     };
 
-    return {
-      theme,
-      colors: palettes[theme] || palettes.dark,
-    };
-  } catch (error) {
-    return {
-      theme: "dark",
-      colors: defaultPalettes.dark,
-    };
+    return { theme, colors: palettes[theme] };
+  } catch {
+    return { theme: "dark", colors: defaultPalettes.dark };
   }
 }
 
-// =========================================
-// KINETIX INTRO COMPONENT
-// =========================================
+const LETTERS = "KINETIX".split("");
 
-function KinetixIntro() {
-  const letters = "KINETIX".split("");
+/*
+  Logo geometry (viewBox 0 0 120 120):
+  - Box   : x 10 -> 110, y 10 -> 110  (center 60, 60)
+  - K     : x 30 -> 90,  y 28 -> 92   (center 60, 60)  => box ke andar bilkul beech mein
+*/
+const K_PATH =
+  "M30 28 H46 V54 L68 28 H88 L62 58 L90 92 H69 L46 63 V92 H30 Z";
+const BOX_PATH = "M10 10 H110 V110 H10 Z";
 
-  // Get currently saved theme
-  const { theme, colors } = getIntroTheme();
+/*
+  duration   : intro kitni der chalega (ms). Loading bar aur percentage isi se sync hain.
+  onComplete : (optional) jab 100% ho jaye tab call hota hai.
+  Parent ka timer kam az kam 3800ms rakhein taake animation poori dikhe.
+*/
+function KinetixIntro({ duration = 3400, onComplete }) {
+  const rootRef = useRef(null);
+  const completeRef = useRef(onComplete);
+  const [{ theme, colors }] = useState(getIntroTheme);
+  const [percent, setPercent] = useState(0);
 
-  // Validate accent color
-  const validHex = /^#[0-9A-Fa-f]{6}$/.test(colors.accent)
-    ? colors.accent
-    : "#03ea04";
+  completeRef.current = onComplete;
 
-  // Convert accent HEX into RGB
-  const r = parseInt(validHex.slice(1, 3), 16);
-  const g = parseInt(validHex.slice(3, 5), 16);
-  const b = parseInt(validHex.slice(5, 7), 16);
+  /* Theme variables ref se set hote hain (inline style ke baghair) */
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
 
-  // Apply exact Navbar theme variables to intro
-  const introThemeStyles = {
-    "--bg-main": colors.bgMain,
-    "--bg-card": colors.bgCard,
+    const validHex = /^#[0-9A-Fa-f]{6}$/.test(colors.accent)
+      ? colors.accent
+      : "#03ea04";
 
-    "--text-main": colors.textMain,
-    "--text-secondary": colors.textSecondary,
-    "--text-muted": colors.textMuted,
+    const r = parseInt(validHex.slice(1, 3), 16);
+    const g = parseInt(validHex.slice(3, 5), 16);
+    const b = parseInt(validHex.slice(5, 7), 16);
 
-    "--accent": validHex,
-    "--accent-rgb": `${r}, ${g}, ${b}`,
+    el.style.setProperty("--bg-main", colors.bgMain);
+    el.style.setProperty("--bg-card", colors.bgCard);
+    el.style.setProperty("--text-main", colors.textMain);
+    el.style.setProperty("--text-secondary", colors.textSecondary);
+    el.style.setProperty("--text-muted", colors.textMuted);
+    el.style.setProperty("--accent", validHex);
+    el.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+    el.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.15)`);
+    el.style.setProperty("--accent-glow", `rgba(${r}, ${g}, ${b}, 0.45)`);
+    el.style.setProperty("--kx-load", `${duration}ms`);
+  }, [colors, duration]);
 
-    "--accent-soft": `rgba(${r}, ${g}, ${b}, 0.15)`,
-    "--accent-glow": `rgba(${r}, ${g}, ${b}, 0.4)`,
-    "--accent-glow-strong": `rgba(${r}, ${g}, ${b}, 0.65)`,
-  };
+  /* Percentage counter */
+  useEffect(() => {
+    let frame;
+    const start = performance.now();
+
+    const tick = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      setPercent(Math.round(t * 100));
+
+      if (t < 1) {
+        frame = requestAnimationFrame(tick);
+      } else if (completeRef.current) {
+        completeRef.current();
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [duration]);
 
   return (
-    <div
-      className="kinetix-intro"
-      data-theme={theme}
-      style={introThemeStyles}
-    >
-      {/* BACKGROUND GRID */}
-      <div className="intro-grid"></div>
+    <div className="kx-intro" data-theme={theme} ref={rootRef}>
+      {/* Background */}
+      <div className="kx-grid" />
+      <div className="kx-glow kx-glow-one" />
+      <div className="kx-glow kx-glow-two" />
+      <div className="kx-scan" />
 
-      {/* AMBIENT GLOW */}
-      <div className="intro-glow intro-glow-one"></div>
-      <div className="intro-glow intro-glow-two"></div>
+      {/* Corner frame */}
+      <span className="kx-corner kx-corner-tl" />
+      <span className="kx-corner kx-corner-tr" />
+      <span className="kx-corner kx-corner-bl" />
+      <span className="kx-corner kx-corner-br" />
 
-      {/* MAIN INTRO CONTENT */}
-      <div className="intro-content">
+      {/* Top label */}
+      <div className="kx-top-label">
+        <span className="kx-dot" />
+        EST. FOR STRENGTH
+      </div>
 
-        {/* KINETIX LOGO */}
-        <div className="intro-logo">
-          <svg viewBox="0 0 120 120" className="intro-logo-svg">
-
-            <path
-              d="M28 17 H48 V49 L78 17 H105 L66 59 L107 103 H79 L48 70 V103 H28 Z"
-              fill="currentColor"
-              className="logo-main-shape"
-            />
-
-            <path
-              d="M15 8 H105 V112 H15 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="logo-frame"
-            />
-
-            <path
-              d="M15 29 V8 H37"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              className="logo-corner"
-            />
-
-            <path
-              d="M83 112 H105 V90"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              className="logo-corner"
-            />
-
+      {/* Main content */}
+      <div className="kx-content">
+        <div className="kx-logo">
+          <span className="kx-ring" />
+          <svg viewBox="0 0 120 120" className="kx-logo-svg" aria-hidden="true">
+            {/* K ka fill (box ke beech mein) */}
+            <path className="kx-logo-fill" d={K_PATH} />
+            {/* K ki outline draw animation */}
+            <path className="kx-draw" pathLength="1" d={K_PATH} />
+            {/* Box ki outline draw animation */}
+            <path className="kx-draw kx-draw-frame" pathLength="1" d={BOX_PATH} />
+            {/* Box ke do corner marks */}
+            <path className="kx-corner-mark" d="M10 30 V10 H30" />
+            <path className="kx-corner-mark" d="M90 110 H110 V90" />
           </svg>
         </div>
 
-        {/* BRAND LABEL */}
-        <div className="intro-brand-label">
-          EST. FOR STRENGTH
-        </div>
-
-        {/* ANIMATED KINETIX WORD */}
-        <div className="intro-word">
-          {letters.map((letter, index) => (
-            <span
-              className="intro-letter"
-              key={`${letter}-${index}`}
-              style={{
-                animationDelay: `${0.35 + index * 0.18}s`,
-              }}
-            >
+        <h1 className="kx-word" aria-label="KINETIX">
+          {LETTERS.map((letter, index) => (
+            <span className="kx-letter" key={`${letter}-${index}`} aria-hidden="true">
               {letter}
             </span>
           ))}
-        </div>
+        </h1>
 
-        {/* ANIMATED LINE */}
-        <div className="intro-line"></div>
+        <div className="kx-line" />
 
-        {/* TAGLINE */}
-        <p className="intro-tagline">
+        <p className="kx-tagline">
           FITNESS <span>•</span> STRENGTH <span>•</span> PERFORMANCE
         </p>
 
+        {/* Loader */}
+        <div
+          className="kx-loader"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={percent}
+        >
+          <div className="kx-loader-top">
+            <span>LOADING EXPERIENCE</span>
+            <strong>{percent}%</strong>
+          </div>
+          <div className="kx-loader-track">
+            <div className="kx-loader-fill" />
+          </div>
+        </div>
       </div>
 
-      {/* BOTTOM BRAND */}
-      <div className="intro-bottom">
-        <span>WELCOME TO</span>
-
-        <span className="intro-bottom-brand">
-          KINETIX FITNESS CLUB
-        </span>
-      </div>
-
+     
     </div>
   );
 }

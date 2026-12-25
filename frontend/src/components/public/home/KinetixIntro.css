@@ -1,0 +1,393 @@
+/* src/components/Hero/KinetixIntro.css  (NAYI file banayein, Hero.css ko mat chhedein) */
+
+.kx-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-main, #fff);
+  background: var(--bg-main, #050706);
+  user-select: none;
+}
+
+/* ---------------- BACKGROUND ---------------- */
+
+.kx-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb, 3, 234, 4), 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb, 3, 234, 4), 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+  animation: kxGridDrift 14s linear infinite;
+}
+
+.kx-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.kx-glow-one {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -120px;
+  background: var(--accent-glow, rgba(3, 234, 4, 0.4));
+  opacity: 0.35;
+  animation: kxGlowFloat 7s ease-in-out infinite;
+}
+
+.kx-glow-two {
+  width: 460px;
+  height: 460px;
+  right: -120px;
+  bottom: -140px;
+  background: var(--accent-glow, rgba(3, 234, 4, 0.4));
+  opacity: 0.28;
+  animation: kxGlowFloat 8s ease-in-out infinite reverse;
+}
+
+.kx-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(var(--accent-rgb, 3, 234, 4), 0.07),
+    transparent
+  );
+  animation: kxScan 4.2s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------------- CORNERS ---------------- */
+
+.kx-corner {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-color: var(--accent, #03ea04);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.8;
+  animation: kxFade 0.8s ease 0.2s backwards;
+}
+
+.kx-corner-tl { top: 28px; left: 28px; border-top-width: 2px; border-left-width: 2px; }
+.kx-corner-tr { top: 28px; right: 28px; border-top-width: 2px; border-right-width: 2px; }
+.kx-corner-bl { bottom: 28px; left: 28px; border-bottom-width: 2px; border-left-width: 2px; }
+.kx-corner-br { bottom: 28px; right: 28px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ---------------- TOP LABEL ---------------- */
+
+.kx-top-label {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary, #d0d0d0);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  white-space: nowrap;
+  animation: kxFade 0.9s ease 0.4s backwards;
+}
+
+.kx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #03ea04);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: kxBlink 1.4s ease-in-out infinite;
+}
+
+/* ---------------- CONTENT ---------------- */
+
+.kx-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Logo */
+
+.kx-logo {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+  color: var(--accent, #03ea04);
+}
+
+.kx-ring {
+  position: absolute;
+  inset: -14px;
+  border: 1px dashed rgba(var(--accent-rgb, 3, 234, 4), 0.45);
+  border-radius: 50%;
+  animation: kxSpin 14s linear infinite, kxFade 1s ease 0.3s backwards;
+}
+
+.kx-logo-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+}
+
+.kx-logo-fill {
+  fill: var(--accent, #03ea04);
+  animation: kxFade 0.7s ease 1.3s backwards;
+}
+
+.kx-draw {
+  fill: none;
+  stroke: var(--accent, #03ea04);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: kxDraw 1.5s ease 0.3s backwards;
+}
+
+.kx-draw-frame {
+  stroke-width: 1.5;
+  opacity: 0.7;
+  animation-delay: 0.5s;
+}
+
+.kx-corner-mark {
+  fill: none;
+  stroke: var(--accent, #03ea04);
+  stroke-width: 4;
+  animation: kxFade 0.6s ease 1.5s backwards;
+}
+
+/* Word */
+
+.kx-word {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  font-size: clamp(46px, 11vw, 128px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+}
+
+.kx-letter {
+  display: inline-block;
+  color: var(--text-main, #fff);
+  animation: kxLetterIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.kx-letter:nth-child(1) { animation-delay: 0.9s; }
+.kx-letter:nth-child(2) { animation-delay: 1.0s; }
+.kx-letter:nth-child(3) { animation-delay: 1.1s; }
+.kx-letter:nth-child(4) { animation-delay: 1.2s; }
+.kx-letter:nth-child(5) { animation-delay: 1.3s; }
+.kx-letter:nth-child(6) { animation-delay: 1.4s; }
+.kx-letter:nth-child(7) {
+  animation-delay: 1.5s;
+  color: var(--accent, #03ea04);
+  text-shadow: 0 0 28px var(--accent-glow);
+}
+
+/* Line + tagline */
+
+.kx-line {
+  width: min(420px, 70vw);
+  height: 2px;
+  margin: 26px 0 20px;
+  background: linear-gradient(90deg, transparent, var(--accent, #03ea04), transparent);
+  box-shadow: 0 0 14px var(--accent-glow);
+  animation: kxLine 1s ease 1.7s backwards;
+}
+
+.kx-tagline {
+  margin: 0;
+  color: var(--text-secondary, #d0d0d0);
+  font-size: clamp(11px, 1.6vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  animation: kxRise 0.8s ease 1.95s backwards;
+}
+
+.kx-tagline span {
+  margin: 0 0.4em;
+  color: var(--accent, #03ea04);
+}
+
+/* Loader */
+
+.kx-loader {
+  width: min(360px, 80vw);
+  margin-top: 54px;
+  animation: kxFade 0.8s ease 0.6s backwards;
+}
+
+.kx-loader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--text-muted, #a0a0a0);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+}
+
+.kx-loader-top strong {
+  color: var(--accent, #03ea04);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.kx-loader-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb, 3, 234, 4), 0.15);
+}
+
+.kx-loader-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent, #03ea04);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform-origin: left center;
+  animation: kxLoad var(--kx-load, 3400ms) linear both;
+}
+
+/* Bottom */
+
+.kx-bottom {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: kxFade 1s ease 2.1s backwards;
+}
+
+.kx-bottom span {
+  color: var(--text-muted, #a0a0a0);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+}
+
+.kx-bottom strong {
+  color: var(--text-main, #fff);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+}
+
+/* ---------------- KEYFRAMES ---------------- */
+
+@keyframes kxFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes kxRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kxDraw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes kxLetterIn {
+  from { opacity: 0; transform: translateY(46px) scale(0.9); filter: blur(14px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes kxLine {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes kxLoad {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes kxSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kxScan {
+  from { transform: translateY(-160px); }
+  to   { transform: translateY(100vh); }
+}
+
+@keyframes kxGridDrift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 56px 56px, 56px 56px; }
+}
+
+@keyframes kxGlowFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(30px, 24px); }
+}
+
+@keyframes kxBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 600px) {
+  .kx-logo { width: 118px; height: 118px; margin-bottom: 20px; }
+  .kx-corner { width: 30px; height: 30px; }
+  .kx-corner-tl, .kx-corner-tr { top: 16px; }
+  .kx-corner-bl, .kx-corner-br { bottom: 16px; }
+  .kx-corner-tl, .kx-corner-bl { left: 16px; }
+  .kx-corner-tr, .kx-corner-br { right: 16px; }
+  .kx-top-label { top: 26px; font-size: 9px; letter-spacing: 0.28em; }
+  .kx-loader { margin-top: 40px; }
+  .kx-bottom { bottom: 26px; }
+  .kx-bottom strong { font-size: 11px; letter-spacing: 0.22em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-intro *,
+  .kx-intro *::before,
+  .kx-intro *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+
+  .kx-loader-fill { animation: none; transform: scaleX(1); }
+}
