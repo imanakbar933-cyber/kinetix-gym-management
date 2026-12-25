@@ -55,87 +55,50 @@ function AppLayout() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // STARTUP INTRO ON HOME REFRESH
   const [showStartupIntro, setShowStartupIntro] = useState(
     () => window.location.pathname === "/"
   );
 
-  // HOME CLICK INTRO
   const [showHomeIntro, setShowHomeIntro] = useState(false);
 
   const introTimer = React.useRef(null);
 
-  // ========================================
-  // PLAY INTRO
-  // ========================================
-
   const playIntro = () => {
     clearTimeout(introTimer.current);
-
     setShowStartupIntro(false);
     setShowHomeIntro(true);
-
     introTimer.current = setTimeout(() => {
       setShowHomeIntro(false);
     }, 4000);
   };
 
-  // ========================================
-  // STARTUP INTRO TIMER
-  // ========================================
-
   useEffect(() => {
     if (!showStartupIntro) return;
-
     introTimer.current = setTimeout(() => {
       setShowStartupIntro(false);
     }, 4000);
-
     return () => clearTimeout(introTimer.current);
   }, [showStartupIntro]);
-
-  // ========================================
-  // LISTEN TO NAVBAR HOME EVENT
-  // ========================================
 
   useEffect(() => {
     const handleHomeAnimation = () => {
       playIntro();
     };
-
-    window.addEventListener(
-      "triggerHomeAnimation",
-      handleHomeAnimation
-    );
-
+    window.addEventListener("triggerHomeAnimation", handleHomeAnimation);
     return () => {
-      window.removeEventListener(
-        "triggerHomeAnimation",
-        handleHomeAnimation
-      );
-
+      window.removeEventListener("triggerHomeAnimation", handleHomeAnimation);
       clearTimeout(introTimer.current);
     };
   }, []);
-
-  // ========================================
-  // AUTH PAGES
-  // ========================================
 
   const isAuthPage =
     location.pathname === "/login" ||
     location.pathname === "/signup";
 
-  // ========================================
-  // DASHBOARD PAGES
-  // NOTE: /profile aur /trainer-profile bhi
-  //       add kiye taaki yeh dashboard block
-  //       mein render hon (Navbar/Footer ke bina)
-  // ========================================
-
   const isDashboard =
     location.pathname.startsWith("/dashboard") ||
     location.pathname.startsWith("/members") ||
+    location.pathname.startsWith("/attendance") ||
     location.pathname.startsWith("/workouts") ||
     location.pathname.startsWith("/diet") ||
     location.pathname.startsWith("/batch-schedule") ||
@@ -148,10 +111,6 @@ function AppLayout() {
     location.pathname.startsWith("/trainer-profile");
 
   const isPlansPage = location.pathname === "/plans";
-
-  // ========================================
-  // INTRO DISPLAY
-  // ========================================
 
   if (showStartupIntro || showHomeIntro) {
     return <KinetixIntro key={showHomeIntro ? "home-intro" : "startup-intro"} />;
@@ -172,6 +131,11 @@ function AppLayout() {
         <Route
           path="/members"
           element={<DashboardPage page="members" />}
+        />
+
+        <Route
+          path="/attendance"
+          element={<DashboardPage page="attendance" />}
         />
 
         <Route
@@ -199,9 +163,40 @@ function AppLayout() {
           element={<DashboardPage page="trainers" />}
         />
 
+        {/* ===== POINT OF SALE ===== */}
         <Route
           path="/billing"
           element={<DashboardPage page="billing" />}
+        />
+
+        <Route
+          path="/billing/products"
+          element={<DashboardPage page="pos-products" />}
+        />
+
+        <Route
+          path="/billing/customers"
+          element={<DashboardPage page="pos-customers" />}
+        />
+
+        <Route
+          path="/billing/Suppliers"
+          element={<DashboardPage page="pos-Suppliers" />}
+        />
+
+        <Route
+          path="/billing/bills"
+          element={<DashboardPage page="pos-bills" />}
+        />
+
+        <Route
+          path="/billing/invoices"
+          element={<DashboardPage page="pos-invoices" />}
+        />
+
+        <Route
+          path="/billing/expenses"
+          element={<DashboardPage page="pos-expenses" />}
         />
 
         <Route
@@ -244,7 +239,16 @@ function AppLayout() {
           element={<DashboardPage page="exercise-detail" />}
         />
 
-        {/* USER & TRAINER PROFILE — dashboard layout ke andar, Navbar/Footer nahi */}
+        <Route
+          path="/dashboard/user-management/roles"
+          element={<DashboardPage page="user-management-roles" />}
+        />
+
+        <Route
+          path="/dashboard/user-management/users"
+          element={<DashboardPage page="user-management-users" />}
+        />
+
         <Route path="/profile" element={<UserProfile />} />
         <Route path="/trainer-profile" element={<TrainerProfile />} />
       </Routes>
@@ -270,40 +274,18 @@ function AppLayout() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
-
           <Route path="/about" element={<About />} />
-
           <Route path="/gym-home" element={<GymHome />} />
-
           <Route path="/team" element={<Team />} />
-
-          <Route
-            path="/team/:memberId"
-            element={<TeamMember1 />}
-          />
-
+          <Route path="/team/:memberId" element={<TeamMember1 />} />
           <Route path="/faqpage" element={<FaqPage />} />
-
-          <Route
-            path="/ClassroomPage"
-            element={<ClassroomPage />}
-          />
-
-          <Route
-            path="/class-detail/:classId"
-            element={<ClassDetail />}
-          />
-
+          <Route path="/ClassroomPage" element={<ClassroomPage />} />
+          <Route path="/class-detail/:classId" element={<ClassDetail />} />
           <Route path="/GalleryPage" element={<GalleryPage />} />
-
           <Route path="/contact" element={<Contact />} />
-
           <Route path="/schedules" element={<SchedulePage />} />
-
           <Route path="/login" element={<Login />} />
-
           <Route path="/signup" element={<SignUp />} />
-
           <Route path="/trainers" element={<Team />} />
 
           <Route
@@ -315,7 +297,6 @@ function AppLayout() {
                     <h1>MEMBERSHIP</h1>
                   </div>
                 </div>
-
                 <div className="plans-content-container">
                   <MembershipPlans />
                 </div>
@@ -323,10 +304,7 @@ function AppLayout() {
             }
           />
 
-          <Route
-            path="/services/:slug"
-            element={<ServiceDetail />}
-          />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
         </Routes>
       </div>
 
@@ -334,10 +312,6 @@ function AppLayout() {
     </>
   );
 }
-
-// ========================================
-// ROOT RENDER
-// ========================================
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
