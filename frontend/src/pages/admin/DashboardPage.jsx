@@ -27,6 +27,19 @@ import ExerciseLibrary from "./ExerciseLibrary";
 import ExerciseDetail from "./ExerciseDetail";
 // ===============================
 
+// ===== NEW: ALL PRODUCTS (Point of Sale) =====
+import AllProducts from "./AllProducts";
+// =============================================
+
+// ===== NEW: CUSTOMER (Point of Sale) =====
+import Customer from "./Customer";
+// ==========================================
+
+// ===== NEW: VENDOR (Point of Sale) =====
+import Vendor from "./Suppliers";
+// ========================================
+import TotalBills from "./Total-Bills";
+import Invoices from "./Invoices";
 import "./DashboardPage.css";
 
 // ======================================================
@@ -40,14 +53,13 @@ const DEFAULT_APPEARANCE = {
   animations: true,
 };
 
-// SIDEBAR LIMITS
 const MIN_WIDTH = 220;
 const MAX_WIDTH = 380;
 const DEFAULT_WIDTH = 280;
 const MIN_HEIGHT = 500;
 
 // ======================================================
-// INLINE PLACEHOLDER PAGES (no extra files needed)
+// INLINE PLACEHOLDER PAGES
 // ======================================================
 
 const InlinePlaceholder = ({ title }) => (
@@ -59,15 +71,11 @@ const InlinePlaceholder = ({ title }) => (
 
 const Attendance = () => <InlinePlaceholder title="Attendance" />;
 const UserManagementRoles = () => <InlinePlaceholder title="Roles" />;
-const UserManagementUsers = () => (
-  <InlinePlaceholder title="Users" />
-);
-// ===== Point of Sale sub-pages =====
-const AllProducts = () => <InlinePlaceholder title="All Products" />;
-const Customer = () => <InlinePlaceholder title="Customer" />;
-const Suppliers = () => <InlinePlaceholder title="Suppliers" />;
+const UserManagementUsers = () => <InlinePlaceholder title="Users" />;
+
+// ===== Point of Sale sub-pages (baaki placeholders) =====
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
-const AllInvoices = () => <InlinePlaceholder title="All Invoices" />;
+
 const Expenses = () => <InlinePlaceholder title="Expenses" />;
 
 // ======================================================
@@ -81,7 +89,6 @@ const DashboardPage = ({ page }) => {
     const saved = Number(
       localStorage.getItem("kinetix_sidebar_width")
     );
-
     return saved >= MIN_WIDTH && saved <= MAX_WIDTH
       ? saved
       : DEFAULT_WIDTH;
@@ -91,10 +98,7 @@ const DashboardPage = ({ page }) => {
     const saved = Number(
       localStorage.getItem("kinetix_sidebar_height")
     );
-
-    return saved >= MIN_HEIGHT
-      ? saved
-      : window.innerHeight;
+    return saved >= MIN_HEIGHT ? saved : window.innerHeight;
   });
 
   const isResizingWidth = useRef(false);
@@ -103,12 +107,8 @@ const DashboardPage = ({ page }) => {
   const [appearance, setAppearance] = useState(() => {
     try {
       const saved = localStorage.getItem("kinetix_appearance");
-
       return saved
-        ? {
-            ...DEFAULT_APPEARANCE,
-            ...JSON.parse(saved),
-          }
+        ? { ...DEFAULT_APPEARANCE, ...JSON.parse(saved) }
         : { ...DEFAULT_APPEARANCE };
     } catch {
       return { ...DEFAULT_APPEARANCE };
@@ -119,13 +119,9 @@ const DashboardPage = ({ page }) => {
     const loadAppearance = () => {
       try {
         const saved = localStorage.getItem("kinetix_appearance");
-
         setAppearance(
           saved
-            ? {
-                ...DEFAULT_APPEARANCE,
-                ...JSON.parse(saved),
-              }
+            ? { ...DEFAULT_APPEARANCE, ...JSON.parse(saved) }
             : { ...DEFAULT_APPEARANCE }
         );
       } catch (error) {
@@ -138,25 +134,19 @@ const DashboardPage = ({ page }) => {
     window.addEventListener("storage", loadAppearance);
 
     return () => {
-      window.removeEventListener(
-        "appearanceUpdated",
-        loadAppearance
-      );
-
+      window.removeEventListener("appearanceUpdated", loadAppearance);
       window.removeEventListener("storage", loadAppearance);
     };
   }, []);
 
   const handleWidthMouseDown = useCallback(() => {
     isResizingWidth.current = true;
-
     document.body.style.cursor = "col-resize";
     document.body.style.userSelect = "none";
   }, []);
 
   const handleHeightMouseDown = useCallback(() => {
     isResizingHeight.current = true;
-
     document.body.style.cursor = "row-resize";
     document.body.style.userSelect = "none";
   }, []);
@@ -168,16 +158,13 @@ const DashboardPage = ({ page }) => {
           MAX_WIDTH,
           Math.max(MIN_WIDTH, event.clientX)
         );
-
         setSidebarWidth(newWidth);
       }
-
       if (isResizingHeight.current) {
         const newHeight = Math.min(
           window.innerHeight,
           Math.max(MIN_HEIGHT, event.clientY)
         );
-
         setSidebarHeight(newHeight);
       }
     };
@@ -185,30 +172,24 @@ const DashboardPage = ({ page }) => {
     const handleMouseUp = () => {
       if (isResizingWidth.current) {
         isResizingWidth.current = false;
-
         setSidebarWidth((currentWidth) => {
           localStorage.setItem(
             "kinetix_sidebar_width",
             String(currentWidth)
           );
-
           return currentWidth;
         });
       }
-
       if (isResizingHeight.current) {
         isResizingHeight.current = false;
-
         setSidebarHeight((currentHeight) => {
           localStorage.setItem(
             "kinetix_sidebar_height",
             String(currentHeight)
           );
-
           return currentHeight;
         });
       }
-
       document.body.style.cursor = "";
       document.body.style.userSelect = "";
     };
@@ -219,7 +200,6 @@ const DashboardPage = ({ page }) => {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
-
       document.body.style.cursor = "";
       document.body.style.userSelect = "";
     };
@@ -232,7 +212,6 @@ const DashboardPage = ({ page }) => {
         String(sidebarWidth)
       );
     }, 300);
-
     return () => clearTimeout(timer);
   }, [sidebarWidth]);
 
@@ -243,7 +222,6 @@ const DashboardPage = ({ page }) => {
         String(sidebarHeight)
       );
     }, 300);
-
     return () => clearTimeout(timer);
   }, [sidebarHeight]);
 
@@ -288,14 +266,14 @@ const DashboardPage = ({ page }) => {
       case "pos-customers":
         return <Customer />;
 
-      case "pos-Supplierss":
-        return <Suppliers />;
+      case "pos-Suppliers":
+        return <Vendor />;
 
-      case "pos-bills":
-        return <AllBills />;
+     case "pos-bills":
+  return <TotalBills />;
 
-      case "pos-invoices":
-        return <AllInvoices />;
+    case "pos-invoices":
+  return <Invoices />;
 
       case "pos-expenses":
         return <Expenses />;
@@ -331,7 +309,7 @@ const DashboardPage = ({ page }) => {
         return <UserManagementRoles />;
 
       case "user-management-users":
-      return <UserManagementUsers />;
+        return <UserManagementUsers />;
 
       default:
         return <Placeholder title="Page Not Found" />;
@@ -339,71 +317,34 @@ const DashboardPage = ({ page }) => {
   };
 
   const isLight = appearance.theme === "light";
-
-  const themeClass = isLight
-    ? "dashboard-light"
-    : "dashboard-dark";
-
-  const compactClass = appearance.compact
-    ? "dashboard-compact"
-    : "";
-
-  const animClass = appearance.animations
-    ? ""
-    : "dashboard-no-animations";
-
+  const themeClass = isLight ? "dashboard-light" : "dashboard-dark";
+  const compactClass = appearance.compact ? "dashboard-compact" : "";
+  const animClass = appearance.animations ? "" : "dashboard-no-animations";
   const accentColor = appearance.accent || "#03ea04";
 
   const themeVariables = {
     "--accent": accentColor,
     "--dash-accent": accentColor,
-
     "--bg-main": isLight ? "#f4f6f8" : "#050706",
     "--bg-card": isLight ? "#ffffff" : "#111412",
-
     "--dash-bg": isLight ? "#f4f6f8" : "#050706",
     "--dash-card-bg": isLight ? "#ffffff" : "#1a1a1a",
-
     "--dash-sidebar-bg": isLight ? "#ffffff" : "#0a0d0b",
     "--dash-navbar-bg": isLight ? "#ffffff" : "#0a0d0b",
-
     "--text-main": isLight ? "#111827" : "#ffffff",
     "--text-muted": isLight ? "#6b7280" : "#888888",
-
     "--dash-text": isLight ? "#111827" : "#ffffff",
-    "--dash-text-muted": isLight
-      ? "#6b7280"
-      : "rgba(255,255,255,0.6)",
-
+    "--dash-text-muted": isLight ? "#6b7280" : "rgba(255,255,255,0.6)",
     "--dash-muted": isLight ? "#6b7280" : "#888888",
-
     "--dash-input-bg": isLight ? "#f3f4f6" : "#050706",
-
-    "--dash-control-bg": isLight
-      ? "#ffffff"
-      : "transparent",
-
-    "--dash-shortcut-bg": isLight
-      ? "#ffffff"
-      : "rgba(255,255,255,0.05)",
-
+    "--dash-control-bg": isLight ? "#ffffff" : "transparent",
+    "--dash-shortcut-bg": isLight ? "#ffffff" : "rgba(255,255,255,0.05)",
     "--dash-tooltip-bg": isLight ? "#111827" : "#111111",
     "--dash-tooltip-text": "#ffffff",
-
     "--dash-modal-bg": isLight ? "#ffffff" : "#101410",
-
-    "--border-color": isLight
-      ? "#e5e7eb"
-      : "rgba(255,255,255,0.08)",
-
-    "--dash-border": isLight
-      ? "#e5e7eb"
-      : "rgba(255,255,255,0.08)",
-
-    "--dash-sidebar-width": appearance.compact
-      ? "240px"
-      : `${sidebarWidth}px`,
-
+    "--border-color": isLight ? "#e5e7eb" : "rgba(255,255,255,0.08)",
+    "--dash-border": isLight ? "#e5e7eb" : "rgba(255,255,255,0.08)",
+    "--dash-sidebar-width": appearance.compact ? "240px" : `${sidebarWidth}px`,
     "--dash-sidebar-height": `${sidebarHeight}px`,
   };
 
@@ -424,9 +365,7 @@ const DashboardPage = ({ page }) => {
       />
 
       <main
-        className={`dashboard-content ${
-          isSidebarOpen ? "shifted" : ""
-        }`}
+        className={`dashboard-content ${isSidebarOpen ? "shifted" : ""}`}
       >
         {renderContent()}
       </main>

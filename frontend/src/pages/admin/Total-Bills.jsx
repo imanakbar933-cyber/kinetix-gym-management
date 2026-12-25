@@ -6,7 +6,6 @@ import {
   Eye,
   Pencil,
   Trash2,
-  Receipt,
   ArrowLeft,
   Save,
   RotateCcw,
@@ -23,14 +22,14 @@ import {
   CheckCircle2,
   Clock,
   AlertCircle,
-  Building2,
-  Package
+  Banknote,
+  Landmark
 } from "lucide-react";
 
 import "./Total-Bills.css";
 
 // ======================================================
-// BILL TYPES (aapki list ke hisaab se)
+// BILL TYPES (10 — no invoices)
 // ======================================================
 const BILL_TYPES = [
   "Membership Bills",
@@ -48,7 +47,13 @@ const BILL_TYPES = [
 // ======================================================
 // PAYMENT METHODS
 // ======================================================
-const PAYMENT_METHODS = ["Cash", "Card", "Bank Transfer", "Easypaisa", "JazzCash"];
+const PAYMENT_METHODS = [
+  "Cash",
+  "Card",
+  "Bank Transfer",
+  "Easypaisa",
+  "JazzCash"
+];
 
 // ======================================================
 // DUMMY BILLS DATA
@@ -56,7 +61,7 @@ const PAYMENT_METHODS = ["Cash", "Card", "Bank Transfer", "Easypaisa", "JazzCash
 const initialBills = [
   {
     id: 1,
-    invoiceNo: "INV-0001",
+    billNo: "BILL-0001",
     billType: "Membership Bills",
     party: "Ali Hassan",
     description: "VIP Membership — 6 Months",
@@ -69,7 +74,7 @@ const initialBills = [
   },
   {
     id: 2,
-    invoiceNo: "INV-0002",
+    billNo: "BILL-0002",
     billType: "Registration Bills",
     party: "Ahmed Raza",
     description: "New Member Registration Fee",
@@ -82,7 +87,7 @@ const initialBills = [
   },
   {
     id: 3,
-    invoiceNo: "INV-0003",
+    billNo: "BILL-0003",
     billType: "Personal Training Bills",
     party: "Fatima Noor",
     description: "Personal Trainer — 12 Sessions",
@@ -95,7 +100,7 @@ const initialBills = [
   },
   {
     id: 4,
-    invoiceNo: "INV-0004",
+    billNo: "BILL-0004",
     billType: "Locker Rental Bills",
     party: "Usman Tariq",
     description: "Locker Rental — Monthly",
@@ -108,7 +113,7 @@ const initialBills = [
   },
   {
     id: 5,
-    invoiceNo: "INV-0005",
+    billNo: "BILL-0005",
     billType: "Product Sales Bills",
     party: "Ayesha Khan",
     description: "Whey Protein 2kg + Shaker Bottle",
@@ -121,7 +126,7 @@ const initialBills = [
   },
   {
     id: 6,
-    invoiceNo: "INV-0006",
+    billNo: "BILL-0006",
     billType: "Service Bills",
     party: "Bilal Ahmed",
     description: "Diet Plan + Workout Routine Consultation",
@@ -134,7 +139,7 @@ const initialBills = [
   },
   {
     id: 7,
-    invoiceNo: "INV-0007",
+    billNo: "BILL-0007",
     billType: "Equipment Bills",
     party: "IronMaster Gym Equipment",
     description: "Treadmill Pro X1",
@@ -147,7 +152,7 @@ const initialBills = [
   },
   {
     id: 8,
-    invoiceNo: "INV-0008",
+    billNo: "BILL-0008",
     billType: "Utility Bills",
     party: "K-Electric",
     description: "Electricity — November 2026",
@@ -160,7 +165,7 @@ const initialBills = [
   },
   {
     id: 9,
-    invoiceNo: "INV-0009",
+    billNo: "BILL-0009",
     billType: "Utility Bills",
     party: "Sui Gas",
     description: "Gas Bill — November 2026",
@@ -173,7 +178,7 @@ const initialBills = [
   },
   {
     id: 10,
-    invoiceNo: "INV-0010",
+    billNo: "BILL-0010",
     billType: "Vendor Bills",
     party: "Optimum Nutrition Pakistan",
     description: "Whey Protein, Creatine, BCAA Stock",
@@ -186,7 +191,7 @@ const initialBills = [
   },
   {
     id: 11,
-    invoiceNo: "INV-0011",
+    billNo: "BILL-0011",
     billType: "Vendor Bills",
     party: "Nike Sports Wear",
     description: "Gym T-Shirts + Shorts Order",
@@ -199,7 +204,7 @@ const initialBills = [
   },
   {
     id: 12,
-    invoiceNo: "INV-0012",
+    billNo: "BILL-0012",
     billType: "Staff Salary Bills",
     party: "Trainer Team — December",
     description: "Salary for 4 trainers",
@@ -212,7 +217,7 @@ const initialBills = [
   },
   {
     id: 13,
-    invoiceNo: "INV-0013",
+    billNo: "BILL-0013",
     billType: "Membership Bills",
     party: "Hamza Siddiqui",
     description: "Gold Membership — 3 Months",
@@ -225,7 +230,7 @@ const initialBills = [
   },
   {
     id: 14,
-    invoiceNo: "INV-0014",
+    billNo: "BILL-0014",
     billType: "Staff Salary Bills",
     party: "Receptionist — December",
     description: "Salary for 2 receptionists",
@@ -238,7 +243,7 @@ const initialBills = [
   },
   {
     id: 15,
-    invoiceNo: "INV-0015",
+    billNo: "BILL-0015",
     billType: "Product Sales Bills",
     party: "Sara Ahmed",
     description: "Protein Shake + Energy Drink",
@@ -252,7 +257,7 @@ const initialBills = [
 ];
 
 const emptyForm = {
-  invoiceNo: "",
+  billNo: "",
   billType: "Membership Bills",
   party: "",
   description: "",
@@ -301,9 +306,6 @@ const TotalBills = () => {
     return "unpaid";
   };
 
-  // ======================================================
-  // SUMMARY STATS
-  // ======================================================
   const summary = useMemo(() => {
     const totalBills = bills.length;
     const totalAmount = bills.reduce(
@@ -318,19 +320,8 @@ const TotalBills = () => {
       (sum, b) => sum + (Number(b.due) || 0),
       0
     );
-    const paidCount = bills.filter((b) => b.status === "Paid").length;
-    const partialCount = bills.filter((b) => b.status === "Partial").length;
-    const unpaidCount = bills.filter((b) => b.status === "Unpaid").length;
 
-    return {
-      totalBills,
-      totalAmount,
-      totalPaid,
-      totalDue,
-      paidCount,
-      partialCount,
-      unpaidCount
-    };
+    return { totalBills, totalAmount, totalPaid, totalDue };
   }, [bills]);
 
   const handleResetFilters = () => {
@@ -359,7 +350,7 @@ const TotalBills = () => {
         : 1;
     setFormData({
       ...emptyForm,
-      invoiceNo: `INV-${String(nextNum).padStart(4, "0")}`,
+      billNo: `BILL-${String(nextNum).padStart(4, "0")}`,
       date: new Date().toISOString().split("T")[0]
     });
     setScreen("add");
@@ -385,7 +376,7 @@ const TotalBills = () => {
 
     const cleaned = {
       ...formData,
-      invoiceNo: formData.invoiceNo.trim(),
+      billNo: formData.billNo.trim(),
       party: formData.party.trim(),
       description: formData.description.trim(),
       totalAmount: totalNum,
@@ -396,7 +387,9 @@ const TotalBills = () => {
 
     if (screen === "add") {
       const nextId =
-        bills.length > 0 ? Math.max(...bills.map((b) => b.id)) + 1 : 1;
+        bills.length > 0
+          ? Math.max(...bills.map((b) => b.id)) + 1
+          : 1;
       setBills((prev) => [{ ...cleaned, id: nextId }, ...prev]);
       handleResetFilters();
     } else {
@@ -418,7 +411,7 @@ const TotalBills = () => {
       if (!matchesType || !matchesStatus) return false;
       if (!q) return true;
       return (
-        b.invoiceNo.toLowerCase().includes(q) ||
+        b.billNo.toLowerCase().includes(q) ||
         b.party.toLowerCase().includes(q) ||
         b.description.toLowerCase().includes(q) ||
         b.billType.toLowerCase().includes(q)
@@ -461,7 +454,7 @@ const TotalBills = () => {
             <h1>{screen === "add" ? "Add New Bill" : "Edit Bill"}</h1>
             <p>
               {screen === "add"
-                ? "Create a new bill / invoice in KINETIX."
+                ? "Create a new bill in KINETIX."
                 : "Update the selected bill's information."}
             </p>
           </div>
@@ -476,15 +469,15 @@ const TotalBills = () => {
 
             <div className="bill-form-row">
               <div className="bill-form-group">
-                <label>Invoice No</label>
+                <label>Bill No</label>
                 <input
                   required
                   type="text"
-                  value={formData.invoiceNo}
+                  value={formData.billNo}
                   onChange={(e) =>
-                    setFormData({ ...formData, invoiceNo: e.target.value })
+                    setFormData({ ...formData, billNo: e.target.value })
                   }
-                  placeholder="e.g. INV-0001"
+                  placeholder="e.g. BILL-0001"
                 />
               </div>
 
@@ -540,7 +533,10 @@ const TotalBills = () => {
                   type="text"
                   value={formData.description}
                   onChange={(e) =>
-                    setFormData({ ...formData, description: e.target.value })
+                    setFormData({
+                      ...formData,
+                      description: e.target.value
+                    })
                   }
                   placeholder="e.g. VIP Membership — 6 Months"
                 />
@@ -561,7 +557,10 @@ const TotalBills = () => {
                   min="0"
                   value={formData.totalAmount}
                   onChange={(e) =>
-                    setFormData({ ...formData, totalAmount: e.target.value })
+                    setFormData({
+                      ...formData,
+                      totalAmount: e.target.value
+                    })
                   }
                   placeholder="0"
                 />
@@ -667,13 +666,13 @@ const TotalBills = () => {
         <div className="bill-view-card">
           <div className="bill-view-banner">
             <div className="bill-view-banner-icon">
-              <Receipt size={40} />
+              <Banknote size={40} />
             </div>
 
             <div className="bill-view-banner-info">
               <div className="bill-view-title-row">
                 <div>
-                  <h2>{selectedBill.invoiceNo}</h2>
+                  <h2>{selectedBill.billNo}</h2>
                   <p>{selectedBill.billType}</p>
                 </div>
 
@@ -682,9 +681,13 @@ const TotalBills = () => {
                     selectedBill.status
                   )}`}
                 >
-                  {selectedBill.status === "Paid" && <CheckCircle2 size={12} />}
+                  {selectedBill.status === "Paid" && (
+                    <CheckCircle2 size={12} />
+                  )}
                   {selectedBill.status === "Partial" && <Clock size={12} />}
-                  {selectedBill.status === "Unpaid" && <AlertCircle size={12} />}
+                  {selectedBill.status === "Unpaid" && (
+                    <AlertCircle size={12} />
+                  )}
                   {selectedBill.status}
                 </span>
               </div>
@@ -711,8 +714,8 @@ const TotalBills = () => {
 
               <div className="bill-view-grid">
                 <div className="bill-view-item">
-                  <span>Invoice No</span>
-                  <strong>{selectedBill.invoiceNo}</strong>
+                  <span>Bill No</span>
+                  <strong>{selectedBill.billNo}</strong>
                 </div>
 
                 <div className="bill-view-item">
@@ -751,7 +754,8 @@ const TotalBills = () => {
                 <div className="bill-view-item">
                   <span>Total Amount</span>
                   <strong>
-                    PKR {Number(selectedBill.totalAmount).toLocaleString()}
+                    PKR{" "}
+                    {Number(selectedBill.totalAmount).toLocaleString()}
                   </strong>
                 </div>
 
@@ -857,7 +861,7 @@ const TotalBills = () => {
       <div className="bill-summary">
         <div className="bill-summary-card">
           <div className="bill-summary-icon blue">
-            <Receipt size={22} />
+            <Banknote size={22} />
           </div>
           <div className="bill-summary-body">
             <span>Total Bills</span>
@@ -902,7 +906,7 @@ const TotalBills = () => {
           <Search size={18} />
           <input
             type="text"
-            placeholder="Search by invoice no, party, description or type..."
+            placeholder="Search by bill no, party, description or type..."
             value={searchInput}
             onChange={(e) => {
               setSearchInput(e.target.value);
@@ -957,12 +961,12 @@ const TotalBills = () => {
       {/* BILLS */}
       {currentItems.length === 0 ? (
         <div className="bill-empty">
-          <Receipt size={48} />
+          <Banknote size={48} />
           <h3>No bills found</h3>
           <p>Try adjusting your search or filter criteria.</p>
         </div>
       ) : viewMode === "grid" ? (
-        /* ===================== GRID VIEW ===================== */
+        /* ===================== GRID VIEW — NEW RECEIPT STYLE ===================== */
         <div className="bill-grid">
           <AnimatePresence>
             {currentItems.map((bill, index) => (
@@ -974,46 +978,60 @@ const TotalBills = () => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25, delay: index * 0.04 }}
               >
-                <div className="bill-card-header">
-                  <div className="bill-card-icon">
-                    <Receipt size={22} />
-                  </div>
-                  <div className="bill-card-header-info">
-                    <span className="bill-card-invoice">{bill.invoiceNo}</span>
-                    <span className="bill-card-date">
-                      <CalendarDays size={12} /> {bill.date}
-                    </span>
-                  </div>
+                {/* TOP STRIP — color by status */}
+                <div
+                  className={`bill-card-strip ${getStatusClass(
+                    bill.status
+                  )}`}
+                >
+                  <span className="bill-card-strip-no">{bill.billNo}</span>
                   <span
-                    className={`bill-status ${getStatusClass(bill.status)}`}
+                    className={`bill-card-strip-status ${getStatusClass(
+                      bill.status
+                    )}`}
                   >
                     {bill.status}
                   </span>
                 </div>
 
+                {/* BODY */}
                 <div className="bill-card-body">
-                  <div className="bill-card-type">{bill.billType}</div>
-                  <h3 className="bill-card-party">{bill.party}</h3>
+                  <div className="bill-card-type-row">
+                    <span className="bill-card-type">{bill.billType}</span>
+                    <span className="bill-card-date">
+                      <CalendarDays size={12} /> {bill.date}
+                    </span>
+                  </div>
+
+                  <h3 className="bill-card-party">
+                    <User size={16} /> {bill.party}
+                  </h3>
+
                   <p className="bill-card-desc">{bill.description}</p>
 
-                  <div className="bill-card-amounts">
-                    <div className="bill-card-amount-row">
+                  {/* AMOUNTS — receipt style */}
+                  <div className="bill-card-receipt">
+                    <div className="bill-card-receipt-row">
                       <span>Total</span>
                       <strong>
-                        PKR {Number(bill.totalAmount).toLocaleString()}
+                        PKR{" "}
+                        {Number(bill.totalAmount).toLocaleString()}
                       </strong>
                     </div>
-                    <div className="bill-card-amount-row">
+                    <div className="bill-card-receipt-row">
                       <span>Paid</span>
                       <strong className="text-green">
                         PKR {Number(bill.paid).toLocaleString()}
                       </strong>
                     </div>
-                    <div className="bill-card-amount-row">
+                    <div className="bill-card-receipt-divider" />
+                    <div className="bill-card-receipt-row">
                       <span>Due</span>
                       <strong
                         className={
-                          Number(bill.due) > 0 ? "text-red" : "text-green"
+                          Number(bill.due) > 0
+                            ? "text-red"
+                            : "text-green"
                         }
                       >
                         PKR {Number(bill.due).toLocaleString()}
@@ -1063,7 +1081,7 @@ const TotalBills = () => {
             <thead>
               <tr>
                 <th>Sr No</th>
-                <th>Invoice No</th>
+                <th>Bill No</th>
                 <th>Bill Type</th>
                 <th>Party</th>
                 <th>Description</th>
@@ -1084,16 +1102,23 @@ const TotalBills = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2, delay: index * 0.02 }}
+                    transition={{
+                      duration: 0.2,
+                      delay: index * 0.02
+                    }}
                   >
                     <td>{indexOfFirstItem + index + 1}</td>
-                    <td className="bill-row-invoice">{bill.invoiceNo}</td>
+                    <td className="bill-row-no">{bill.billNo}</td>
                     <td>
-                      <span className="bill-row-type">{bill.billType}</span>
+                      <span className="bill-row-type">
+                        {bill.billType}
+                      </span>
                     </td>
                     <td className="bill-row-party">{bill.party}</td>
                     <td>
-                      <span className="bill-row-desc">{bill.description}</span>
+                      <span className="bill-row-desc">
+                        {bill.description}
+                      </span>
                     </td>
                     <td className="bill-row-date">{bill.date}</td>
                     <td className="bill-row-total">
@@ -1177,16 +1202,18 @@ const TotalBills = () => {
               <ChevronLeft size={17} />
             </button>
 
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={safePage === n ? "active" : ""}
-                onClick={() => setCurrentPage(n)}
-              >
-                {n}
-              </button>
-            ))}
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={safePage === n ? "active" : ""}
+                  onClick={() => setCurrentPage(n)}
+                >
+                  {n}
+                </button>
+              )
+            )}
 
             <button
               type="button"
