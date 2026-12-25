@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import {
   User, Briefcase, Bell, Shield, CreditCard, Palette,
   Check, Download, RotateCcw, Crown, Pencil, X,
-  Monitor, Moon, Sun, CheckCircle2, AlertCircle, Trash2,
+  Moon, Sun, CheckCircle2, AlertCircle, Trash2,
   Lock, Calendar, Wallet, Zap, Eye
 } from "lucide-react";
 
@@ -42,18 +42,15 @@ const accentColors = [
 const VALID_TABS = ["Profile", "Business", "Notifications", "Security", "Billing", "Appearance"];
 
 const SettingsPage = () => {
-  // ✅ Default tab is Profile
   const [activeTab, setActiveTab] = useState("Profile");
   const [saveStatus, setSaveStatus] = useState("idle");
   const [searchParams] = useSearchParams();
 
-  // ✅ Profile modal (open by default when ?tab=profile)
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const notificationRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  // ================= READ ?tab= FROM URL =================
   useEffect(() => {
     const tab = searchParams.get("tab");
     if (tab) {
@@ -125,7 +122,7 @@ const SettingsPage = () => {
 
   // ================= IMAGE HANDLERS =================
   const handleImageChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
@@ -243,6 +240,7 @@ const SettingsPage = () => {
 
   const restoreAppearance = () => {
     setAppearance({ ...defaultAppearance });
+    setSavedAppearance({ ...defaultAppearance });
     setAppearanceMessage("Default restored.");
     localStorage.setItem("kinetix_appearance", JSON.stringify(defaultAppearance));
     window.dispatchEvent(new Event("appearanceUpdated"));
@@ -303,10 +301,10 @@ const SettingsPage = () => {
             <p>Manage your account, business &amp; preferences</p>
           </div>
           <div className="header-actions">
-            <button className="btn-outline" onClick={handleReset}>
+            <button type="button" className="btn-outline" onClick={handleReset}>
               <RotateCcw size={15} /> Reset
             </button>
-            <button className="btn-solid" onClick={handleHeaderSave}>
+            <button type="button" className="btn-solid" onClick={handleHeaderSave}>
               <Check size={16} />
               {activeTab === "Appearance"
                 ? "Save Appearance"
@@ -337,6 +335,7 @@ const SettingsPage = () => {
               { name: "Appearance", icon: Palette },
             ].map(({ name, icon: Icon }) => (
               <button
+                type="button"
                 key={name}
                 className={`tab-btn ${activeTab === name ? "active" : ""}`}
                 onClick={() => requestTabChange(name)}
@@ -348,13 +347,13 @@ const SettingsPage = () => {
 
           {/* ================= RIGHT CONTENT ================= */}
           <section className="settings-content">
-            {/* ================= PROFILE (inline panel) ================= */}
+            {/* ================= PROFILE ================= */}
             {activeTab === "Profile" && (
               <div className="profile-panel">
                 <div className="profile-top">
                   <div
                     className="avatar-large-wrapper"
-                    onClick={() => fileInputRef.current.click()}
+                    onClick={() => fileInputRef.current?.click()}
                     title="Change photo"
                   >
                     <img src={profile.photo} alt={profile.name} />
@@ -370,12 +369,14 @@ const SettingsPage = () => {
                     </p>
                     <div className="profile-inline-actions">
                       <button
+                        type="button"
                         className="btn-outline"
                         onClick={() => setIsProfileModalOpen(true)}
                       >
                         <Pencil size={14} /> Edit Profile
                       </button>
                       <button
+                        type="button"
                         className="billing-danger-btn"
                         onClick={() => {
                           if (window.confirm("Remove profile photo?")) {
@@ -609,13 +610,12 @@ const SettingsPage = () => {
                   <div className="billing-alert">
                     <CheckCircle2 size={16} />
                     <p>{billingMessage}</p>
-                    <button onClick={() => setBillingMessage("")}>
+                    <button type="button" onClick={() => setBillingMessage("")}>
                       <X size={14} />
                     </button>
                   </div>
                 )}
 
-                {/* Plan Card */}
                 <div className="billing-plan-card">
                   <div className="billing-plan-top">
                     <span className="billing-badge">
@@ -643,10 +643,11 @@ const SettingsPage = () => {
                     </span>
                   </div>
                   <div className="billing-actions">
-                    <button className="btn-solid" onClick={openUpgradeModal}>
+                    <button type="button" className="btn-solid" onClick={openUpgradeModal}>
                       Change Plan
                     </button>
                     <button
+                      type="button"
                       className="btn-outline"
                       onClick={() => setModal("cancel")}
                     >
@@ -655,7 +656,6 @@ const SettingsPage = () => {
                   </div>
                 </div>
 
-                {/* Billing Cycle */}
                 <div className="billing-section-row">
                   <div className="billing-section-heading">
                     <div>
@@ -675,12 +675,14 @@ const SettingsPage = () => {
                     </div>
                     <div className="billing-cycle-switch">
                       <button
+                        type="button"
                         className={billingCycle === "monthly" ? "active" : ""}
                         onClick={() => setBillingCycle("monthly")}
                       >
                         Monthly
                       </button>
                       <button
+                        type="button"
                         className={billingCycle === "yearly" ? "active" : ""}
                         onClick={() => setBillingCycle("yearly")}
                       >
@@ -690,7 +692,6 @@ const SettingsPage = () => {
                   </div>
                 </div>
 
-                {/* Payment Method */}
                 <div className="billing-section-row">
                   <div className="billing-section-heading">
                     <div>
@@ -698,6 +699,7 @@ const SettingsPage = () => {
                       <p>Update your saved card information.</p>
                     </div>
                     <button
+                      type="button"
                       className="billing-update-btn"
                       onClick={() => setModal("payment")}
                     >
@@ -724,7 +726,6 @@ const SettingsPage = () => {
                   </div>
                 </div>
 
-                {/* Invoice History */}
                 <div className="billing-section-row">
                   <div className="billing-section-heading">
                     <div>
@@ -761,6 +762,7 @@ const SettingsPage = () => {
                               </td>
                               <td>
                                 <button
+                                  type="button"
                                   className="billing-update-btn"
                                   onClick={() =>
                                     alert("Downloading invoice...")
@@ -781,7 +783,6 @@ const SettingsPage = () => {
                   </div>
                 </div>
 
-                {/* Cancel Box */}
                 <div className="billing-cancel-box">
                   <div>
                     <h4>Danger Zone</h4>
@@ -791,6 +792,7 @@ const SettingsPage = () => {
                     </p>
                   </div>
                   <button
+                    type="button"
                     className="billing-danger-btn"
                     onClick={() => setModal("cancel")}
                   >
@@ -832,27 +834,32 @@ const SettingsPage = () => {
                         desc: "Bright and clean",
                         icon: Sun,
                       },
-                    ].map((t) => (
-                      <button
-                        key={t.id}
-                        className={`appearance-theme-card ${
-                          appearance.theme === t.id ? "selected" : ""
-                        }`}
-                        onClick={() => changeAppearance("theme", t.id)}
-                      >
-                        <div
-                          className={`theme-preview theme-preview-${t.id}`}
+                    ].map((t) => {
+                      const IconComp = t.icon;
+                      const isSelected = appearance.theme === t.id;
+                      return (
+                        <button
+                          type="button"
+                          key={t.id}
+                          className={`appearance-theme-card ${
+                            isSelected ? "selected" : ""
+                          }`}
+                          onClick={() => changeAppearance("theme", t.id)}
                         >
-                          <span></span>
-                          <span></span>
-                        </div>
-                        <span className="appearance-choice-label">
-                          <t.icon size={16} /> {t.name}
-                          {appearance.theme === t.id && <Check size={16} />}
-                        </span>
-                        <p>{t.desc}</p>
-                      </button>
-                    ))}
+                          <div
+                            className={`theme-preview theme-preview-${t.id}`}
+                          >
+                            <span></span>
+                            <span></span>
+                          </div>
+                          <span className="appearance-choice-label">
+                            <IconComp size={16} /> {t.name}
+                            {isSelected && <Check size={16} />}
+                          </span>
+                          <p>{t.desc}</p>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -865,26 +872,32 @@ const SettingsPage = () => {
                     </div>
                   </div>
                   <div className="appearance-colors">
-                    {accentColors.map((color) => (
-                      <button
-                        key={color.value}
-                        className={`appearance-color-option ${
-                          appearance.accent === color.value ? "selected" : ""
-                        }`}
-                        style={{ "--swatch-color": color.value }}
-                        onClick={() => changeAppearance("accent", color.value)}
-                      >
-                        <span className="appearance-color-swatch"></span>
-                        {color.name}
-                        {appearance.accent === color.value && (
-                          <Check size={16} />
-                        )}
-                      </button>
-                    ))}
+                    {accentColors.map((color) => {
+                      const isSelected =
+                        appearance.accent.toLowerCase() ===
+                        color.value.toLowerCase();
+                      return (
+                        <button
+                          type="button"
+                          key={color.value}
+                          className={`appearance-color-option ${
+                            isSelected ? "selected" : ""
+                          }`}
+                          style={{ "--swatch-color": color.value }}
+                          onClick={() => changeAppearance("accent", color.value)}
+                        >
+                          <span className="appearance-color-swatch"></span>
+                          <span>{color.name}</span>
+                          {isSelected && <Check size={16} />}
+                        </button>
+                      );
+                    })}
                     <label
                       className={`appearance-color-option appearance-custom-color ${
                         !accentColors.some(
-                          (c) => c.value === appearance.accent
+                          (c) =>
+                            c.value.toLowerCase() ===
+                            appearance.accent.toLowerCase()
                         )
                           ? "selected"
                           : ""
@@ -892,7 +905,7 @@ const SettingsPage = () => {
                       style={{ "--swatch-color": appearance.accent }}
                     >
                       <span className="appearance-color-swatch"></span>
-                      Custom Color
+                      <span>Custom Color</span>
                       <input
                         type="color"
                         value={appearance.accent}
@@ -920,6 +933,9 @@ const SettingsPage = () => {
                         <p>Reduce spacing to fit more on screen.</p>
                       </div>
                       <button
+                        type="button"
+                        role="switch"
+                        aria-checked={appearance.compact}
                         className={`appearance-toggle ${
                           appearance.compact ? "on" : ""
                         }`}
@@ -940,6 +956,9 @@ const SettingsPage = () => {
                         <p>Enable smooth transitions across the UI.</p>
                       </div>
                       <button
+                        type="button"
+                        role="switch"
+                        aria-checked={appearance.animations}
                         className={`appearance-toggle ${
                           appearance.animations ? "on" : ""
                         }`}
@@ -958,10 +977,18 @@ const SettingsPage = () => {
                 </div>
 
                 <div className="appearance-actions">
-                  <button className="btn-outline" onClick={restoreAppearance}>
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={restoreAppearance}
+                  >
                     <RotateCcw size={15} /> Restore Defaults
                   </button>
-                  <button className="btn-solid" onClick={saveAppearance}>
+                  <button
+                    type="button"
+                    className="btn-solid"
+                    onClick={saveAppearance}
+                  >
                     <Check size={16} /> Save Appearance
                   </button>
                 </div>
@@ -983,12 +1010,12 @@ const SettingsPage = () => {
       {isProfileModalOpen && (
         <div className="billing-modal-backdrop" onClick={() => setIsProfileModalOpen(false)}>
           <div className="billing-modal profile-modal-large" onClick={(e) => e.stopPropagation()}>
-            <button className="billing-close" onClick={() => setIsProfileModalOpen(false)}>
+            <button type="button" className="billing-close" onClick={() => setIsProfileModalOpen(false)}>
               <X size={20} />
             </button>
 
             <div className="profile-modal-header">
-              <div className="avatar-large-wrapper" onClick={() => fileInputRef.current.click()}>
+              <div className="avatar-large-wrapper" onClick={() => fileInputRef.current?.click()}>
                 <img src={profile.photo} alt={profile.name} />
                 <div className="avatar-edit-overlay">
                   <Pencil size={24} />
@@ -1085,7 +1112,7 @@ const SettingsPage = () => {
       {modal === "plan" && (
         <div className="billing-modal-backdrop">
           <div className="billing-modal">
-            <button className="billing-close" onClick={() => setModal("")}>
+            <button type="button" className="billing-close" onClick={() => setModal("")}>
               <X size={16} />
             </button>
             <h3>Change Plan</h3>
@@ -1095,6 +1122,7 @@ const SettingsPage = () => {
             <div className="billing-plan-choices">
               {Object.entries(planPrices).map(([name, price]) => (
                 <button
+                  type="button"
                   key={name}
                   className={`billing-choice ${
                     selectedPlan === name ? "selected" : ""
@@ -1121,10 +1149,10 @@ const SettingsPage = () => {
               This is a demo — no real payment will be charged.
             </p>
             <div className="billing-modal-actions">
-              <button className="btn-outline" onClick={() => setModal("")}>
+              <button type="button" className="btn-outline" onClick={() => setModal("")}>
                 Cancel
               </button>
-              <button className="btn-solid" onClick={confirmPlanChange}>
+              <button type="button" className="btn-solid" onClick={confirmPlanChange}>
                 Confirm Plan
               </button>
             </div>
@@ -1136,7 +1164,7 @@ const SettingsPage = () => {
       {modal === "payment" && (
         <div className="billing-modal-backdrop">
           <div className="billing-modal">
-            <button className="billing-close" onClick={() => setModal("")}>
+            <button type="button" className="billing-close" onClick={() => setModal("")}>
               <X size={16} />
             </button>
             <h3>Update Payment Method</h3>
@@ -1205,7 +1233,7 @@ const SettingsPage = () => {
       {modal === "cancel" && (
         <div className="billing-modal-backdrop">
           <div className="billing-modal">
-            <button className="billing-close" onClick={() => setModal("")}>
+            <button type="button" className="billing-close" onClick={() => setModal("")}>
               <X size={16} />
             </button>
             <h3>Cancel Subscription?</h3>
@@ -1214,10 +1242,11 @@ const SettingsPage = () => {
               will lose access at the end of the billing cycle.
             </p>
             <div className="billing-modal-actions">
-              <button className="btn-outline" onClick={() => setModal("")}>
+              <button type="button" className="btn-outline" onClick={() => setModal("")}>
                 Keep Plan
               </button>
               <button
+                type="button"
                 className="billing-danger-btn"
                 onClick={confirmCancelPlan}
               >
@@ -1240,16 +1269,17 @@ const SettingsPage = () => {
               You have unsaved appearance changes. What would you like to do?
             </p>
             <div className="appearance-confirm-actions">
-              <button className="btn-outline" onClick={cancelTabChange}>
+              <button type="button" className="btn-outline" onClick={cancelTabChange}>
                 Stay Here
               </button>
               <button
+                type="button"
                 className="appearance-discard-btn"
                 onClick={discardAndOpenTab}
               >
                 Discard
               </button>
-              <button className="btn-solid" onClick={saveAndOpenTab}>
+              <button type="button" className="btn-solid" onClick={saveAndOpenTab}>
                 Save & Continue
               </button>
             </div>

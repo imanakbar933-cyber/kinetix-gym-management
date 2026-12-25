@@ -1,5 +1,24 @@
 
 import { useEffect, useState } from "react";
+import {
+  Dumbbell,
+  Users,
+  ClipboardList,
+  Activity,
+  Plus,
+  Pencil,
+  Trash2,
+  Search,
+  ArrowLeft,
+  X,
+  Check,
+  CalendarDays,
+  Clock,
+  Target,
+  ChevronRight,
+  RotateCcw,
+} from "lucide-react";
+
 import "./WorkoutPlans.css";
 
 const weekDays = [
@@ -13,104 +32,90 @@ const weekDays = [
 ];
 
 const initialWorkouts = {
-  Monday: [
-    {
-      id: "monday-default",
-      focus: "Chest & Triceps",
-      category: "STRENGTH",
-      exercises: [
-        { name: "Bench Press", sets: 4, reps: "12", rest: "90 sec" },
-        { name: "Incline Dumbbell Press", sets: 3, reps: "12", rest: "60 sec" },
-        { name: "Cable Fly", sets: 3, reps: "15", rest: "45 sec" },
-        { name: "Tricep Pushdown", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Overhead Tricep Extension", sets: 3, reps: "12", rest: "45 sec" },
-      ],
-    },
-  ],
+  Monday: [{
+    id: "monday-default",
+    focus: "Chest & Triceps",
+    category: "STRENGTH",
+    exercises: [
+      { name: "Bench Press", sets: 4, reps: "12", rest: "90 sec" },
+      { name: "Incline Dumbbell Press", sets: 3, reps: "12", rest: "60 sec" },
+      { name: "Cable Fly", sets: 3, reps: "15", rest: "45 sec" },
+      { name: "Tricep Pushdown", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Overhead Tricep Extension", sets: 3, reps: "12", rest: "45 sec" },
+    ],
+  }],
 
-  Tuesday: [
-    {
-      id: "tuesday-default",
-      focus: "Back & Biceps",
-      category: "STRENGTH",
-      exercises: [
-        { name: "Lat Pulldown", sets: 4, reps: "12", rest: "60 sec" },
-        { name: "Seated Cable Row", sets: 3, reps: "12", rest: "60 sec" },
-        { name: "Barbell Row", sets: 3, reps: "10", rest: "90 sec" },
-        { name: "Dumbbell Curl", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Hammer Curl", sets: 3, reps: "12", rest: "45 sec" },
-      ],
-    },
-  ],
+  Tuesday: [{
+    id: "tuesday-default",
+    focus: "Back & Biceps",
+    category: "STRENGTH",
+    exercises: [
+      { name: "Lat Pulldown", sets: 4, reps: "12", rest: "60 sec" },
+      { name: "Seated Cable Row", sets: 3, reps: "12", rest: "60 sec" },
+      { name: "Barbell Row", sets: 3, reps: "10", rest: "90 sec" },
+      { name: "Dumbbell Curl", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Hammer Curl", sets: 3, reps: "12", rest: "45 sec" },
+    ],
+  }],
 
-  Wednesday: [
-    {
-      id: "wednesday-default",
-      focus: "Legs & Glutes",
-      category: "STRENGTH",
-      exercises: [
-        { name: "Barbell Squats", sets: 4, reps: "12", rest: "90 sec" },
-        { name: "Leg Press", sets: 3, reps: "12", rest: "60 sec" },
-        { name: "Leg Extension", sets: 3, reps: "15", rest: "45 sec" },
-        { name: "Leg Curl", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Calf Raises", sets: 4, reps: "15", rest: "45 sec" },
-      ],
-    },
-  ],
+  Wednesday: [{
+    id: "wednesday-default",
+    focus: "Legs & Glutes",
+    category: "STRENGTH",
+    exercises: [
+      { name: "Barbell Squats", sets: 4, reps: "12", rest: "90 sec" },
+      { name: "Leg Press", sets: 3, reps: "12", rest: "60 sec" },
+      { name: "Leg Extension", sets: 3, reps: "15", rest: "45 sec" },
+      { name: "Leg Curl", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Calf Raises", sets: 4, reps: "15", rest: "45 sec" },
+    ],
+  }],
 
-  Thursday: [
-    {
-      id: "thursday-default",
-      focus: "Shoulders & Abs",
-      category: "STRENGTH",
-      exercises: [
-        { name: "Shoulder Press", sets: 4, reps: "12", rest: "60 sec" },
-        { name: "Lateral Raises", sets: 3, reps: "15", rest: "45 sec" },
-        { name: "Front Raises", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Plank", sets: 3, reps: "45 sec", rest: "30 sec" },
-        { name: "Crunches", sets: 3, reps: "20", rest: "30 sec" },
-      ],
-    },
-  ],
+  Thursday: [{
+    id: "thursday-default",
+    focus: "Shoulders & Abs",
+    category: "STRENGTH",
+    exercises: [
+      { name: "Shoulder Press", sets: 4, reps: "12", rest: "60 sec" },
+      { name: "Lateral Raises", sets: 3, reps: "15", rest: "45 sec" },
+      { name: "Front Raises", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Plank", sets: 3, reps: "45 sec", rest: "30 sec" },
+      { name: "Crunches", sets: 3, reps: "20", rest: "30 sec" },
+    ],
+  }],
 
-  Friday: [
-    {
-      id: "friday-default",
-      focus: "Full Body",
-      category: "STRENGTH",
-      exercises: [
-        { name: "Deadlift", sets: 3, reps: "10", rest: "90 sec" },
-        { name: "Push Ups", sets: 3, reps: "15", rest: "45 sec" },
-        { name: "Goblet Squats", sets: 3, reps: "12", rest: "60 sec" },
-        { name: "Dumbbell Rows", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Mountain Climbers", sets: 3, reps: "30 sec", rest: "30 sec" },
-      ],
-    },
-  ],
+  Friday: [{
+    id: "friday-default",
+    focus: "Full Body",
+    category: "STRENGTH",
+    exercises: [
+      { name: "Deadlift", sets: 3, reps: "10", rest: "90 sec" },
+      { name: "Push Ups", sets: 3, reps: "15", rest: "45 sec" },
+      { name: "Goblet Squats", sets: 3, reps: "12", rest: "60 sec" },
+      { name: "Dumbbell Rows", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Mountain Climbers", sets: 3, reps: "30 sec", rest: "30 sec" },
+    ],
+  }],
 
-  Saturday: [
-    {
-      id: "saturday-default",
-      focus: "Cardio & Conditioning",
-      category: "CARDIO",
-      exercises: [
-        { name: "Treadmill Running", sets: 1, reps: "15 min", rest: "2 min" },
-        { name: "Cycling", sets: 1, reps: "10 min", rest: "2 min" },
-        { name: "Jump Rope", sets: 3, reps: "2 min", rest: "45 sec" },
-        { name: "Burpees", sets: 3, reps: "12", rest: "45 sec" },
-        { name: "Stretching", sets: 1, reps: "10 min", rest: "—" },
-      ],
-    },
-  ],
+  Saturday: [{
+    id: "saturday-default",
+    focus: "Cardio & Conditioning",
+    category: "CARDIO",
+    exercises: [
+      { name: "Treadmill Running", sets: 1, reps: "15 min", rest: "2 min" },
+      { name: "Cycling", sets: 1, reps: "10 min", rest: "2 min" },
+      { name: "Jump Rope", sets: 3, reps: "2 min", rest: "45 sec" },
+      { name: "Burpees", sets: 3, reps: "12", rest: "45 sec" },
+      { name: "Stretching", sets: 1, reps: "10 min", rest: "—" },
+    ],
+  }],
 
-  Sunday: [
-    {
-      id: "sunday-default",
-      focus: "Recovery & Rest",
-      category: "RECOVERY",
-      exercises: [],
-    },
-  ],
+  Sunday: [{
+    id: "sunday-default",
+    focus: "Recovery & Rest",
+    category: "RECOVERY",
+    exercises: [],
+  }],
 };
 
 const initialMembers = [
@@ -152,13 +157,13 @@ function WorkoutPlan() {
 
   const [selectedPlanId, setSelectedPlanId] = useState("monday-default");
 
+  const [view, setView] = useState("dashboard");
+  const [editingPlanId, setEditingPlanId] = useState(null);
+
   const [selectedMember, setSelectedMember] = useState("");
   const [assignDay, setAssignDay] = useState("Monday");
   const [assignPlanId, setAssignPlanId] = useState("monday-default");
-
   const [search, setSearch] = useState("");
-  const [showAssign, setShowAssign] = useState(false);
-  const [showAddPlan, setShowAddPlan] = useState(false);
 
   const [newPlan, setNewPlan] = useState({
     day: "Monday",
@@ -167,7 +172,6 @@ function WorkoutPlan() {
     exercises: [createEmptyExercise()],
   });
 
-  // SAVE PLANS AND ASSIGNMENTS
   useEffect(() => {
     localStorage.setItem(
       "kinetix-workout-plans-v2",
@@ -196,34 +200,199 @@ function WorkoutPlan() {
     member.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const trainingDays = weekDays.filter((day) =>
-    (workouts[day] || []).some((plan) => plan.exercises.length > 0)
-  ).length;
-
   const totalPlans = weekDays.reduce(
     (total, day) => total + (workouts[day] || []).length,
     0
   );
 
+  const trainingDays = weekDays.filter((day) =>
+    (workouts[day] || []).some(
+      (plan) => plan.exercises.length > 0
+    )
+  ).length;
+
   // CHANGE DAY
+
   const handleDayChange = (day) => {
     setActiveDay(day);
     setSelectedPlanId(workouts[day]?.[0]?.id || "");
   };
 
-  // ASSIGNMENT MODAL
-  const openAssignModal = () => {
+  // CREATE PLAN
+
+  const openCreatePlan = () => {
+    setEditingPlanId(null);
+
+    setNewPlan({
+      day: activeDay,
+      focus: "",
+      category: "STRENGTH",
+      exercises: [createEmptyExercise()],
+    });
+
+    setView("create");
+  };
+
+  // EDIT PLAN
+
+  const openEditPlan = (plan) => {
+    setEditingPlanId(plan.id);
+
+    setNewPlan({
+      day: activeDay,
+      focus: plan.focus,
+      category: plan.category,
+      exercises: plan.exercises.length
+        ? plan.exercises.map((exercise) => ({ ...exercise }))
+        : [createEmptyExercise()],
+    });
+
+    setView("create");
+  };
+
+  // DELETE PLAN
+
+  const handleDeletePlan = (plan) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${plan.focus}"? Its member assignments will also be removed.`
+    );
+
+    if (!confirmed) return;
+
+    setWorkouts((prev) => ({
+      ...prev,
+      [activeDay]: (prev[activeDay] || []).filter(
+        (item) => item.id !== plan.id
+      ),
+    }));
+
+    setAssignments((prev) =>
+      prev.filter((item) => item.planId !== plan.id)
+    );
+
+    const remaining = currentDayPlans.filter(
+      (item) => item.id !== plan.id
+    );
+
+    setSelectedPlanId(remaining[0]?.id || "");
+  };
+
+  // SAVE PLAN
+
+  const handleSavePlan = (e) => {
+    e.preventDefault();
+
+    const focus = newPlan.focus.trim();
+
+    if (!focus) {
+      alert("Please enter a workout plan name.");
+      return;
+    }
+
+    const validExercises = newPlan.exercises
+      .filter((exercise) => exercise.name.trim())
+      .map((exercise) => ({
+        ...exercise,
+        name: exercise.name.trim(),
+        sets: Math.max(1, Number(exercise.sets) || 1),
+        reps: String(exercise.reps).trim(),
+        rest: String(exercise.rest).trim(),
+      }));
+
+    if (
+      newPlan.category !== "RECOVERY" &&
+      validExercises.length === 0
+    ) {
+      alert("Please add at least one exercise.");
+      return;
+    }
+
+    if (editingPlanId) {
+      const updatedPlan = {
+        id: editingPlanId,
+        focus,
+        category: newPlan.category,
+        exercises: validExercises,
+      };
+
+      setWorkouts((prev) => ({
+        ...prev,
+        [activeDay]: (prev[activeDay] || []).map((plan) =>
+          plan.id === editingPlanId ? updatedPlan : plan
+        ),
+      }));
+
+      setAssignments((prev) =>
+        prev.map((item) =>
+          item.planId === editingPlanId
+            ? { ...item, workout: focus }
+            : item
+        )
+      );
+
+      setSelectedPlanId(editingPlanId);
+    } else {
+      const createdPlan = {
+        id: `custom-${Date.now()}`,
+        focus,
+        category: newPlan.category,
+        exercises: validExercises,
+      };
+
+      setWorkouts((prev) => ({
+        ...prev,
+        [newPlan.day]: [
+          ...(prev[newPlan.day] || []),
+          createdPlan,
+        ],
+      }));
+
+      setActiveDay(newPlan.day);
+      setSelectedPlanId(createdPlan.id);
+    }
+
+    setEditingPlanId(null);
+    setView("dashboard");
+  };
+
+  // EXERCISE BUILDER
+
+  const updateExercise = (index, field, value) => {
+    setNewPlan((prev) => ({
+      ...prev,
+      exercises: prev.exercises.map((exercise, i) =>
+        i === index
+          ? { ...exercise, [field]: value }
+          : exercise
+      ),
+    }));
+  };
+
+  const addExerciseRow = () => {
+    setNewPlan((prev) => ({
+      ...prev,
+      exercises: [
+        ...prev.exercises,
+        createEmptyExercise(),
+      ],
+    }));
+  };
+
+  const removeExerciseRow = (index) => {
+    setNewPlan((prev) => ({
+      ...prev,
+      exercises: prev.exercises.filter((_, i) => i !== index),
+    }));
+  };
+
+  // ASSIGN WORKOUT
+
+  const openAssignPage = () => {
     setAssignDay(activeDay);
     setAssignPlanId(currentWorkout?.id || "");
     setSelectedMember("");
     setSearch("");
-    setShowAssign(true);
-  };
-
-  const closeAssignModal = () => {
-    setShowAssign(false);
-    setSelectedMember("");
-    setSearch("");
+    setView("assign");
   };
 
   const handleAssignDayChange = (day) => {
@@ -232,9 +401,18 @@ function WorkoutPlan() {
     setSelectedMember("");
   };
 
-  const handleAssign = () => {
+  const isMemberAssigned = (memberId) =>
+    assignments.some(
+      (item) =>
+        item.memberId === memberId &&
+        item.day === assignDay
+    );
+
+  const handleAssign = (e) => {
+    e.preventDefault();
+
     if (!selectedMember) {
-      alert("Please select a member first.");
+      alert("Please select a member.");
       return;
     }
 
@@ -247,17 +425,11 @@ function WorkoutPlan() {
     );
 
     if (!member || !workout) {
-      alert("Please select a valid member and workout plan.");
+      alert("Please select a valid member and workout.");
       return;
     }
 
-    const alreadyAssigned = assignments.some(
-      (item) =>
-        item.memberId === member.id &&
-        item.day === assignDay
-    );
-
-    if (alreadyAssigned) {
+    if (isMemberAssigned(member.id)) {
       alert("This member already has a workout assigned for this day.");
       return;
     }
@@ -274,152 +446,493 @@ function WorkoutPlan() {
       },
     ]);
 
-    closeAssignModal();
+    setView("dashboard");
+    setActiveDay(assignDay);
+    setSelectedPlanId(workout.id);
   };
 
-  const removeAssignment = (memberId, day) => {
+  const removeAssignment = (assignment) => {
+    const confirmed = window.confirm(
+      `Remove ${assignment.memberName}'s workout assignment?`
+    );
+
+    if (!confirmed) return;
+
     setAssignments((prev) =>
-      prev.filter(
-        (item) => !(item.memberId === memberId && item.day === day)
-      )
+      prev.filter((item) => item.id !== assignment.id)
     );
   };
 
-  // ADD NEW WORKOUT PLAN
-  const openAddPlanModal = () => {
-    setNewPlan({
-      day: activeDay,
-      focus: "",
-      category: "STRENGTH",
-      exercises: [createEmptyExercise()],
-    });
-
-    setShowAddPlan(true);
+  const backToDashboard = () => {
+    setView("dashboard");
+    setEditingPlanId(null);
   };
 
-  const closeAddPlanModal = () => {
-    setShowAddPlan(false);
-  };
+  // =====================================
+  // CREATE / EDIT PAGE
+  // =====================================
 
-  const updateExercise = (index, field, value) => {
-    setNewPlan((prev) => ({
-      ...prev,
-      exercises: prev.exercises.map((exercise, i) =>
-        i === index
-          ? { ...exercise, [field]: value }
-          : exercise
-      ),
-    }));
-  };
+  if (view === "create") {
+    return (
+      <div className="workout-page">
 
-  const addExerciseRow = () => {
-    setNewPlan((prev) => ({
-      ...prev,
-      exercises: [...prev.exercises, createEmptyExercise()],
-    }));
-  };
+        <div className="form-page-top">
+          <button className="back-btn" onClick={backToDashboard}>
+            <ArrowLeft size={19} />
+            Back to Workout Plans
+          </button>
 
-  const removeExerciseRow = (index) => {
-    setNewPlan((prev) => ({
-      ...prev,
-      exercises: prev.exercises.filter((_, i) => i !== index),
-    }));
-  };
+          <div className="form-page-heading">
+            <span className="workout-eyebrow">
+              KINETIX / WORKOUT MANAGEMENT
+            </span>
 
-  const handleCreatePlan = (e) => {
-    e.preventDefault();
+            <h1>
+              {editingPlanId ? "EDIT" : "CREATE"}{" "}
+              <span>WORKOUT PLAN</span>
+            </h1>
 
-    const focus = newPlan.focus.trim();
+            <p>
+              {editingPlanId
+                ? "Update your existing training schedule and exercises."
+                : "Build a new workout and add it to your weekly schedule."}
+            </p>
+          </div>
+        </div>
 
-    if (!focus) {
-      alert("Please enter a workout plan name.");
-      return;
-    }
+        <form className="plan-form-card" onSubmit={handleSavePlan}>
 
-    const validExercises = newPlan.exercises
-      .filter((exercise) => exercise.name.trim())
-      .map((exercise) => ({
-        ...exercise,
-        name: exercise.name.trim(),
-        sets: Number(exercise.sets) || 1,
-        reps: String(exercise.reps).trim(),
-        rest: String(exercise.rest).trim(),
-      }));
+          <div className="form-section-title">
+            <div className="form-section-icon">
+              <Target size={22} />
+            </div>
 
-    if (
-      newPlan.category !== "RECOVERY" &&
-      validExercises.length === 0
-    ) {
-      alert("Please add at least one exercise.");
-      return;
-    }
+            <div>
+              <h2>Workout Information</h2>
+              <p>Enter the basic details of your training plan.</p>
+            </div>
+          </div>
 
-    const createdPlan = {
-      id: `custom-${Date.now()}`,
-      focus,
-      category: newPlan.category,
-      exercises: validExercises,
-    };
+          <div className="form-grid">
 
-    setWorkouts((prev) => ({
-      ...prev,
-      [newPlan.day]: [
-        ...(prev[newPlan.day] || []),
-        createdPlan,
-      ],
-    }));
+            <div className="form-field">
+              <label>WORKOUT DAY</label>
 
-    setActiveDay(newPlan.day);
-    setSelectedPlanId(createdPlan.id);
-    setShowAddPlan(false);
-  };
+              <select
+                value={newPlan.day}
+                disabled={!!editingPlanId}
+                onChange={(e) =>
+                  setNewPlan((prev) => ({
+                    ...prev,
+                    day: e.target.value,
+                  }))
+                }
+              >
+                {weekDays.map((day) => (
+                  <option key={day} value={day}>{day}</option>
+                ))}
+              </select>
+            </div>
 
-  const isMemberAssigned = (memberId) =>
-    assignments.some(
-      (item) =>
-        item.memberId === memberId &&
-        item.day === assignDay
+            <div className="form-field">
+              <label>WORKOUT CATEGORY</label>
+
+              <select
+                value={newPlan.category}
+                onChange={(e) =>
+                  setNewPlan((prev) => ({
+                    ...prev,
+                    category: e.target.value,
+                  }))
+                }
+              >
+                <option value="STRENGTH">Strength</option>
+                <option value="CARDIO">Cardio</option>
+                <option value="RECOVERY">Recovery</option>
+                <option value="FLEXIBILITY">Flexibility</option>
+              </select>
+            </div>
+
+            <div className="form-field full-field">
+              <label>WORKOUT NAME / TRAINING FOCUS</label>
+
+              <input
+                type="text"
+                placeholder="Example: Upper Body Strength"
+                value={newPlan.focus}
+                onChange={(e) =>
+                  setNewPlan((prev) => ({
+                    ...prev,
+                    focus: e.target.value,
+                  }))
+                }
+                required
+              />
+            </div>
+
+          </div>
+
+          <div className="form-divider" />
+
+          <div className="exercise-builder-heading">
+            <div>
+              <span className="workout-eyebrow">PLAN CONTENT</span>
+              <h2>Workout Exercises</h2>
+              <p>Add exercises with sets, reps and rest time.</p>
+            </div>
+
+            <button
+              type="button"
+              className="secondary-green-btn"
+              onClick={addExerciseRow}
+              disabled={newPlan.category === "RECOVERY"}
+            >
+              <Plus size={17} />
+              Add Exercise
+            </button>
+          </div>
+
+          {newPlan.category === "RECOVERY" ? (
+            <div className="recovery-note">
+              <RotateCcw size={22} />
+              Recovery plans do not require exercises.
+            </div>
+          ) : (
+            <div className="exercise-builder-list">
+
+              {newPlan.exercises.map((exercise, index) => (
+                <div className="exercise-builder-row" key={index}>
+
+                  <div className="builder-exercise-title">
+                    <strong>Exercise {String(index + 1).padStart(2, "0")}</strong>
+
+                    {newPlan.exercises.length > 1 && (
+                      <button
+                        type="button"
+                        className="remove-exercise-btn"
+                        onClick={() => removeExerciseRow(index)}
+                      >
+                        <Trash2 size={15} />
+                        Remove
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="form-field">
+                    <label>EXERCISE NAME</label>
+
+                    <input
+                      type="text"
+                      placeholder="Example: Bench Press"
+                      value={exercise.name}
+                      onChange={(e) =>
+                        updateExercise(index, "name", e.target.value)
+                      }
+                    />
+                  </div>
+
+                  <div className="exercise-input-grid">
+
+                    <div className="form-field">
+                      <label>SETS</label>
+
+                      <input
+                        type="number"
+                        min="1"
+                        value={exercise.sets}
+                        onChange={(e) =>
+                          updateExercise(index, "sets", e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="form-field">
+                      <label>REPS / DURATION</label>
+
+                      <input
+                        type="text"
+                        placeholder="12"
+                        value={exercise.reps}
+                        onChange={(e) =>
+                          updateExercise(index, "reps", e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="form-field">
+                      <label>REST TIME</label>
+
+                      <input
+                        type="text"
+                        placeholder="60 sec"
+                        value={exercise.rest}
+                        onChange={(e) =>
+                          updateExercise(index, "rest", e.target.value)
+                        }
+                      />
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+
+            </div>
+          )}
+
+          <div className="form-bottom-actions">
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={backToDashboard}
+            >
+              Cancel
+            </button>
+
+            <button type="submit" className="primary-green-btn">
+              <Check size={18} />
+              {editingPlanId ? "Save Changes" : "Create Workout Plan"}
+            </button>
+          </div>
+
+        </form>
+      </div>
     );
+  }
+
+  // =====================================
+  // ASSIGN WORKOUT PAGE
+  // =====================================
+
+  if (view === "assign") {
+    const availablePlans = workouts[assignDay] || [];
+
+    return (
+      <div className="workout-page">
+
+        <div className="form-page-top">
+          <button className="back-btn" onClick={backToDashboard}>
+            <ArrowLeft size={19} />
+            Back to Workout Plans
+          </button>
+
+          <div className="form-page-heading">
+            <span className="workout-eyebrow">
+              KINETIX / MEMBER MANAGEMENT
+            </span>
+
+            <h1>ASSIGN <span>WORKOUT</span></h1>
+
+            <p>Choose a member and assign their weekly workout.</p>
+          </div>
+        </div>
+
+        <form className="plan-form-card assign-form-card" onSubmit={handleAssign}>
+
+          <div className="form-section-title">
+            <div className="form-section-icon">
+              <Users size={22} />
+            </div>
+
+            <div>
+              <h2>Member Selection</h2>
+              <p>Select the gym member who will receive this workout.</p>
+            </div>
+          </div>
+
+          <div className="form-field">
+            <label>SEARCH GYM MEMBER</label>
+
+            <div className="search-input-wrap">
+              <Search size={19} />
+
+              <input
+                type="text"
+                placeholder="Search member by name..."
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setSelectedMember("");
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="assign-member-list">
+            {filteredMembers.map((member) => {
+              const assigned = isMemberAssigned(member.id);
+
+              return (
+                <button
+                  type="button"
+                  key={member.id}
+                  disabled={assigned}
+                  className={`assign-member-option ${
+                    selectedMember === String(member.id) ? "selected" : ""
+                  } ${assigned ? "already-assigned" : ""}`}
+                  onClick={() => setSelectedMember(String(member.id))}
+                >
+                  <div className="member-avatar">
+                    {member.name.charAt(0)}
+                  </div>
+
+                  <div className="assign-member-info">
+                    <strong>{member.name}</strong>
+                    <span>{member.plan} Member</span>
+                  </div>
+
+                  {assigned ? (
+                    <span className="assigned-label">ALREADY ASSIGNED</span>
+                  ) : selectedMember === String(member.id) ? (
+                    <Check color="#03ea04" size={21} />
+                  ) : (
+                    <Plus color="#03ea04" size={21} />
+                  )}
+                </button>
+              );
+            })}
+
+            {filteredMembers.length === 0 && (
+              <p className="no-members-found">No members found.</p>
+            )}
+          </div>
+
+          <div className="form-divider" />
+
+          <div className="form-section-title">
+            <div className="form-section-icon">
+              <CalendarDays size={22} />
+            </div>
+
+            <div>
+              <h2>Workout Schedule</h2>
+              <p>Choose the day and workout plan to assign.</p>
+            </div>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-field">
+              <label>SELECT DAY</label>
+
+              <select
+                value={assignDay}
+                onChange={(e) => handleAssignDayChange(e.target.value)}
+              >
+                {weekDays.map((day) => (
+                  <option key={day} value={day}>{day}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-field">
+              <label>SELECT WORKOUT</label>
+
+              <select
+                value={assignPlanId}
+                onChange={(e) => setAssignPlanId(e.target.value)}
+                disabled={availablePlans.length === 0}
+              >
+                {availablePlans.map((plan) => (
+                  <option key={plan.id} value={plan.id}>
+                    {plan.focus}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {availablePlans.length === 0 ? (
+            <div className="recovery-note">
+              No workout plan is available for {assignDay}. Create a plan first.
+            </div>
+          ) : (
+            <div className="assignment-preview">
+              <span>SELECTED WORKOUT</span>
+
+              <h3>
+                {availablePlans.find((plan) => plan.id === assignPlanId)?.focus}
+              </h3>
+
+              <div className="preview-details">
+                <span>
+                  <Dumbbell size={16} />
+                  {availablePlans.find((plan) => plan.id === assignPlanId)?.exercises.length || 0} Exercises
+                </span>
+
+                <span>
+                  <Target size={16} />
+                  {availablePlans.find((plan) => plan.id === assignPlanId)?.category}
+                </span>
+              </div>
+            </div>
+          )}
+
+          <div className="form-bottom-actions">
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={backToDashboard}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              className="primary-green-btn"
+              disabled={
+                !selectedMember ||
+                !assignPlanId ||
+                availablePlans.length === 0
+              }
+            >
+              <Check size={18} />
+              Assign Workout
+            </button>
+          </div>
+
+        </form>
+      </div>
+    );
+  }
+
+  // =====================================
+  // MAIN DASHBOARD
+  // =====================================
 
   return (
     <div className="workout-page">
+
       {/* HEADER */}
+
       <div className="workout-header">
         <div>
-          <span className="workout-eyebrow">
+          {/* <span className="workout-eyebrow">
             KINETIX FITNESS CLUB / MANAGEMENT
-          </span>
+          </span> */}
 
-          <h1>
-            WORKOUT <span>PLANS</span>
-          </h1>
+          <h1>WORKOUT <span>PLANS</span></h1>
 
-          <p>
-            Create weekly training schedules and manage member workouts.
-          </p>
+          {/* <p>Manage weekly training schedules and member workouts.</p> */}
         </div>
 
         <div className="workout-header-actions">
-          <button
-            className="add-plan-main-btn"
-            onClick={openAddPlanModal}
-          >
-            + Create New Plan
+          <button className="secondary-green-btn" onClick={openCreatePlan}>
+            <Plus size={19} />
+            Create New Plan
           </button>
 
-          <button
-            className="assign-main-btn"
-            onClick={openAssignModal}
-          >
-            + Assign Workout
+          <button className="primary-green-btn" onClick={openAssignPage}>
+            <Users size={18} />
+            Assign Workout
           </button>
         </div>
       </div>
 
-      {/* STATISTICS */}
+      {/* STATS */}
+
       <div className="workout-stats">
+
         <div className="workout-stat-card">
-          <div className="stat-icon">▣</div>
+          <div className="stat-icon"><CalendarDays /></div>
           <div>
             <span>WEEKLY SCHEDULE</span>
             <h2>07 <small>Days</small></h2>
@@ -427,103 +940,105 @@ function WorkoutPlan() {
         </div>
 
         <div className="workout-stat-card">
-          <div className="stat-icon">♟</div>
+          <div className="stat-icon"><Users /></div>
           <div>
             <span>TOTAL MEMBERS</span>
-            <h2>{members.length.toString().padStart(2, "0")}</h2>
+            <h2>{String(members.length).padStart(2, "0")}</h2>
           </div>
         </div>
 
         <div className="workout-stat-card">
-          <div className="stat-icon">✓</div>
+          <div className="stat-icon"><ClipboardList /></div>
           <div>
             <span>ASSIGNMENTS</span>
-            <h2>{assignments.length.toString().padStart(2, "0")}</h2>
+            <h2>{String(assignments.length).padStart(2, "0")}</h2>
           </div>
         </div>
 
         <div className="workout-stat-card">
-          <div className="stat-icon">⚡</div>
+          <div className="stat-icon"><Activity /></div>
           <div>
             <span>TRAINING DAYS</span>
             <h2>{String(trainingDays).padStart(2, "0")}</h2>
           </div>
         </div>
+
       </div>
 
       {/* WEEKLY SCHEDULE */}
-      <div className="days-section">
-        <div className="workout-section-heading">
+
+      <section className="days-section">
+
+        <div className="section-heading">
           <div>
-            <span>YOUR TRAINING SCHEDULE</span>
-            <h2>
-              Weekly <span>Workout Split</span>
-            </h2>
+            <span className="workout-eyebrow">YOUR TRAINING SCHEDULE</span>
+            <h2>Weekly <span>Workout Split</span></h2>
           </div>
 
-          <span className="week-label">
-            {totalPlans} WORKOUT PLANS
-          </span>
+          <span className="section-count">{totalPlans} TOTAL PLANS</span>
         </div>
 
         <div className="days-navigation">
           {weekDays.map((day, index) => (
             <button
               key={day}
-              className={`day-tab ${
-                activeDay === day ? "active" : ""
-              }`}
+              className={`day-tab ${activeDay === day ? "active" : ""}`}
               onClick={() => handleDayChange(day)}
             >
-              <span className="day-number">
-                DAY 0{index + 1}
-              </span>
-
+              <span>DAY 0{index + 1}</span>
               <strong>{day.slice(0, 3).toUpperCase()}</strong>
-
-              <span className="day-dot"></span>
-
-              {(workouts[day] || []).length > 1 && (
-                <span className="day-plan-count">
-                  {(workouts[day] || []).length} PLANS
-                </span>
-              )}
+              <small>{(workouts[day] || []).length} PLANS</small>
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* WORKOUT DETAILS */}
-      <div className="workout-content">
+
+      <section className="workout-content">
+
         <div className="workout-content-header">
+
           <div>
-            <span className="content-eyebrow">
-              DAY {String(weekDays.indexOf(activeDay) + 1).padStart(2, "0")}
-              {" / WEEKLY TRAINING"}
+            <span className="workout-eyebrow">
+              DAY {String(weekDays.indexOf(activeDay) + 1).padStart(2, "0")} / WEEKLY TRAINING
             </span>
 
             <h2>{currentWorkout?.focus || "No Workout Plan"}</h2>
 
-            <p>
-              Your scheduled training exercises for {activeDay}.
-            </p>
+            <p>Training schedule for {activeDay}.</p>
           </div>
 
           {currentWorkout && (
-            <span
-              className={`category-badge ${currentWorkout.category.toLowerCase()}`}
-            >
-              {currentWorkout.category}
-            </span>
+            <div className="workout-management-actions">
+              <span className={`category-badge ${currentWorkout.category.toLowerCase()}`}>
+                {currentWorkout.category}
+              </span>
+
+              <button
+                className="edit-workout-btn"
+                onClick={() => openEditPlan(currentWorkout)}
+              >
+                <Pencil size={16} />
+                Edit
+              </button>
+
+              <button
+                className="delete-workout-btn"
+                onClick={() => handleDeletePlan(currentWorkout)}
+              >
+                <Trash2 size={16} />
+                Delete
+              </button>
+            </div>
           )}
         </div>
 
-        {/* MULTIPLE PLANS SELECTOR */}
+        {/* MULTIPLE PLANS */}
+
         {currentDayPlans.length > 1 && (
           <div className="day-plan-selector">
-            <span className="plan-selector-label">
-              SELECT WORKOUT PLAN
-            </span>
+            <span>SELECT WORKOUT PLAN</span>
 
             <div className="day-plan-buttons">
               {currentDayPlans.map((plan) => (
@@ -541,40 +1056,39 @@ function WorkoutPlan() {
           </div>
         )}
 
+        {/* EXERCISE TABLE */}
+
         {currentWorkout ? (
           currentWorkout.exercises.length > 0 ? (
             <>
-              <div className="exercise-table">
-                <div className="exercise-table-header">
-                  <span>EXERCISE NAME</span>
-                  <span>SETS</span>
-                  <span>REPS / DURATION</span>
-                  <span>REST TIME</span>
-                </div>
+              <div className="exercise-table-wrap">
+                <table className="exercise-table">
+                  <thead>
+                    <tr>
+                      <th>EXERCISE NAME</th>
+                      <th>SETS</th>
+                      <th>REPS / DURATION</th>
+                      <th>REST TIME</th>
+                    </tr>
+                  </thead>
 
-                {currentWorkout.exercises.map((exercise, index) => (
-                  <div className="exercise-row" key={`${exercise.name}-${index}`}>
-                    <div className="exercise-name">
-                      <span className="exercise-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                  <tbody>
+                    {currentWorkout.exercises.map((exercise, index) => (
+                      <tr key={`${exercise.name}-${index}`}>
+                        <td>
+                          <div className="exercise-name">
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            <strong>{exercise.name}</strong>
+                          </div>
+                        </td>
 
-                      <strong>{exercise.name}</strong>
-                    </div>
-
-                    <span className="exercise-value">
-                      {exercise.sets}
-                    </span>
-
-                    <span className="exercise-value">
-                      {exercise.reps}
-                    </span>
-
-                    <span className="exercise-rest">
-                      {exercise.rest}
-                    </span>
-                  </div>
-                ))}
+                        <td>{exercise.sets}</td>
+                        <td>{exercise.reps}</td>
+                        <td className="rest-value">{exercise.rest}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
 
               <div className="workout-footer">
@@ -588,67 +1102,53 @@ function WorkoutPlan() {
                   <strong>{currentWorkout.focus}</strong>
                 </div>
 
-                <button
-                  className="footer-assign-btn"
-                  onClick={openAssignModal}
-                >
-                  + Assign to Member
+                <button className="footer-assign-btn" onClick={openAssignPage}>
+                  <Plus size={17} />
+                  Assign to Member
                 </button>
               </div>
             </>
           ) : (
             <div className="rest-day-card">
-              <div className="rest-icon">✦</div>
-
+              <RotateCcw size={42} />
               <h2>REST & RECOVERY</h2>
-
               <p>
                 Recovery is part of your progress. Give your muscles
                 time to repair, hydrate and prepare for the next week.
               </p>
-
-              <span>RECOVER • REBUILD • REPEAT</span>
-
-              <button
-                className="rest-assign-btn"
-                onClick={openAssignModal}
-              >
-                + Assign Recovery Plan
+              <button className="primary-green-btn" onClick={openAssignPage}>
+                Assign Recovery Plan
               </button>
             </div>
           )
         ) : (
           <div className="no-day-plan">
-            <h3>No workout plan for this day</h3>
+            <Dumbbell size={38} />
+            <h3>No Workout Plan</h3>
             <p>Create a new plan to add training for {activeDay}.</p>
-            <button onClick={openAddPlanModal}>
-              + Create Workout Plan
+            <button className="primary-green-btn" onClick={openCreatePlan}>
+              <Plus size={17} />
+              Create Workout Plan
             </button>
           </div>
         )}
 
-        {/* MEMBERS ASSIGNED TO THIS DAY */}
+        {/* DAILY MEMBERS */}
+
         <div className="day-members-section">
-          <div className="day-members-heading">
+          <div className="section-heading">
             <div>
-              <span>DAILY MEMBER OVERVIEW</span>
-              <h3>
-                Members Assigned <span>Today</span>
-              </h3>
+              <span className="workout-eyebrow">DAILY MEMBER OVERVIEW</span>
+              <h2>Members Assigned <span>Today</span></h2>
             </div>
 
-            <span className="day-members-count">
-              {dayAssignments.length} ASSIGNED
-            </span>
+            <span className="section-count">{dayAssignments.length} ASSIGNED</span>
           </div>
 
           {dayAssignments.length > 0 ? (
             <div className="day-members-list">
               {dayAssignments.map((assignment) => (
-                <div
-                  className="day-member-card"
-                  key={assignment.id || `${assignment.memberId}-${assignment.day}`}
-                >
+                <div className="day-member-card" key={assignment.id}>
                   <div className="member-avatar">
                     {assignment.memberName.charAt(0)}
                   </div>
@@ -659,30 +1159,30 @@ function WorkoutPlan() {
                   </div>
 
                   <span className="assigned-status">
-                    ✓ ASSIGNED
+                    <Check size={14} /> Assigned
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="day-members-empty">
+            <p className="empty-message">
               No members assigned to {activeDay} yet.
             </p>
           )}
         </div>
-      </div>
+      </section>
 
       {/* ALL ASSIGNMENTS */}
-      <div className="assignments-section">
-        <div className="workout-section-heading">
+
+      <section className="assignments-section">
+
+        <div className="section-heading">
           <div>
-            <span>MEMBER MANAGEMENT</span>
-            <h2>
-              Assigned <span>Workouts</span>
-            </h2>
+            <span className="workout-eyebrow">MEMBER MANAGEMENT</span>
+            <h2>Assigned <span>Workouts</span></h2>
           </div>
 
-          <span className="week-label">
+          <span className="section-count">
             {assignments.length} ASSIGNMENTS
           </span>
         </div>
@@ -690,10 +1190,8 @@ function WorkoutPlan() {
         {assignments.length > 0 ? (
           <div className="assignment-list">
             {assignments.map((assignment) => (
-              <div
-                className="assignment-row"
-                key={assignment.id || `${assignment.memberId}-${assignment.day}`}
-              >
+              <div className="assignment-row" key={assignment.id}>
+
                 <div className="member-avatar">
                   {assignment.memberName.charAt(0)}
                 </div>
@@ -708,418 +1206,35 @@ function WorkoutPlan() {
                 </span>
 
                 <span className="assigned-status">
-                  ASSIGNED
+                  <Check size={14} /> Assigned
                 </span>
 
                 <button
                   className="remove-assignment"
-                  onClick={() =>
-                    removeAssignment(
-                      assignment.memberId,
-                      assignment.day
-                    )
-                  }
                   title="Remove assignment"
+                  onClick={() => removeAssignment(assignment)}
                 >
-                  ✕
+                  <Trash2 size={17} />
                 </button>
+
               </div>
             ))}
           </div>
         ) : (
           <div className="empty-assignments">
-            <span>◎</span>
+            <ClipboardList size={38} />
             <h3>No Workout Assignments Yet</h3>
-            <p>
-              Assign a weekly workout to your gym members to get started.
-            </p>
-            <button onClick={openAssignModal}>
-              + Assign First Workout
+            <p>Assign workouts to your gym members to get started.</p>
+
+            <button className="primary-green-btn" onClick={openAssignPage}>
+              <Plus size={17} />
+              Assign First Workout
             </button>
           </div>
         )}
-      </div>
 
-      {/* ASSIGN MEMBER MODAL */}
-      {showAssign && (
-        <div
-          className="workout-modal-overlay"
-          onClick={closeAssignModal}
-        >
-          <div
-            className="workout-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-top-line"></div>
+      </section>
 
-            <div className="modal-heading">
-              <div>
-                <span>KINETIX / MEMBER MANAGEMENT</span>
-                <h2>
-                  Assign <span>Workout</span>
-                </h2>
-                <p>
-                  Assign a personalized workout to your gym member.
-                </p>
-              </div>
-
-              <button
-                className="modal-close"
-                onClick={closeAssignModal}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="modal-form">
-              <div className="modal-field">
-                <label>SELECT GYM MEMBER</label>
-
-                <input
-                  type="text"
-                  placeholder="Search member by name..."
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setSelectedMember("");
-                  }}
-                />
-
-                <div className="member-options">
-                  {filteredMembers.map((member) => {
-                    const assigned = isMemberAssigned(member.id);
-
-                    return (
-                      <button
-                        type="button"
-                        key={member.id}
-                        disabled={assigned}
-                        className={`member-option ${
-                          selectedMember === String(member.id)
-                            ? "selected"
-                            : ""
-                        } ${assigned ? "assigned" : ""}`}
-                        onClick={() =>
-                          setSelectedMember(String(member.id))
-                        }
-                      >
-                        <div className="member-option-avatar">
-                          {member.name.charAt(0)}
-                        </div>
-
-                        <div className="member-option-info">
-                          <strong>{member.name}</strong>
-                          <span>{member.plan} Member</span>
-                        </div>
-
-                        {assigned ? (
-                          <span className="member-assigned-label">
-                            ASSIGNED
-                          </span>
-                        ) : (
-                          <span className="member-check">
-                            {selectedMember === String(member.id) ? "✓" : "+"}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-
-                  {filteredMembers.length === 0 && (
-                    <p className="no-members">
-                      No members found.
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="modal-field">
-                <label>SELECT WORKOUT DAY</label>
-
-                <select
-                  value={assignDay}
-                  onChange={(e) => handleAssignDayChange(e.target.value)}
-                >
-                  {weekDays.map((day) => (
-                    <option key={day} value={day}>
-                      {day}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="modal-field">
-                <label>SELECT WORKOUT PLAN</label>
-
-                <select
-                  value={assignPlanId}
-                  onChange={(e) => setAssignPlanId(e.target.value)}
-                >
-                  {(workouts[assignDay] || []).map((plan) => (
-                    <option key={plan.id} value={plan.id}>
-                      {plan.focus}
-                    </option>
-                  ))}
-                </select>
-
-                {(workouts[assignDay] || []).length === 0 && (
-                  <p className="no-members">
-                    No workout plan available for this day.
-                  </p>
-                )}
-              </div>
-
-              {assignPlanId && (
-                <div className="modal-workout-preview">
-                  <span>SELECTED WORKOUT PLAN</span>
-
-                  <h3>
-                    {(workouts[assignDay] || []).find(
-                      (plan) => plan.id === assignPlanId
-                    )?.focus}
-                  </h3>
-
-                  <div className="modal-preview-bottom">
-                    <span>
-                      {(workouts[assignDay] || []).find(
-                        (plan) => plan.id === assignPlanId
-                      )?.exercises.length || 0} Exercises
-                    </span>
-
-                    <span>
-                      {(workouts[assignDay] || []).find(
-                        (plan) => plan.id === assignPlanId
-                      )?.category}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              <div className="modal-actions">
-                <button
-                  className="modal-cancel"
-                  onClick={closeAssignModal}
-                >
-                  Cancel
-                </button>
-
-                <button
-                  className="modal-confirm"
-                  onClick={handleAssign}
-                  disabled={
-                    !selectedMember ||
-                    !assignPlanId ||
-                    isMemberAssigned(Number(selectedMember))
-                  }
-                >
-                  ✓ Assign Workout
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CREATE NEW WORKOUT PLAN MODAL */}
-      {showAddPlan && (
-        <div
-          className="workout-modal-overlay"
-          onClick={closeAddPlanModal}
-        >
-          <div
-            className="workout-modal create-plan-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-top-line"></div>
-
-            <div className="modal-heading">
-              <div>
-                <span>KINETIX / WORKOUT MANAGEMENT</span>
-                <h2>
-                  Create <span>New Plan</span>
-                </h2>
-                <p>
-                  Build a workout plan and add exercises to your weekly schedule.
-                </p>
-              </div>
-
-              <button
-                className="modal-close"
-                onClick={closeAddPlanModal}
-              >
-                ✕
-              </button>
-            </div>
-
-            <form className="modal-form" onSubmit={handleCreatePlan}>
-              <div className="create-plan-grid">
-                <div className="modal-field">
-                  <label>WORKOUT DAY</label>
-                  <select
-                    value={newPlan.day}
-                    onChange={(e) =>
-                      setNewPlan((prev) => ({
-                        ...prev,
-                        day: e.target.value,
-                      }))
-                    }
-                  >
-                    {weekDays.map((day) => (
-                      <option key={day} value={day}>
-                        {day}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="modal-field">
-                  <label>WORKOUT CATEGORY</label>
-                  <select
-                    value={newPlan.category}
-                    onChange={(e) =>
-                      setNewPlan((prev) => ({
-                        ...prev,
-                        category: e.target.value,
-                      }))
-                    }
-                  >
-                    <option value="STRENGTH">Strength</option>
-                    <option value="CARDIO">Cardio</option>
-                    <option value="RECOVERY">Recovery</option>
-                    <option value="FLEXIBILITY">Flexibility</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="modal-field">
-                <label>WORKOUT PLAN NAME / FOCUS</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Upper Body Strength"
-                  value={newPlan.focus}
-                  onChange={(e) =>
-                    setNewPlan((prev) => ({
-                      ...prev,
-                      focus: e.target.value,
-                    }))
-                  }
-                  required
-                />
-              </div>
-
-              <div className="exercise-builder-heading">
-                <div>
-                  <span>PLAN CONTENT</span>
-                  <h3>Workout Exercises</h3>
-                </div>
-
-                <button
-                  type="button"
-                  className="add-exercise-btn"
-                  onClick={addExerciseRow}
-                  disabled={newPlan.category === "RECOVERY"}
-                >
-                  + Add Exercise
-                </button>
-              </div>
-
-              {newPlan.category === "RECOVERY" ? (
-                <div className="recovery-note">
-                  <span>✦</span>
-                  Recovery plans can be created without exercises.
-                </div>
-              ) : (
-                <div className="exercise-builder-list">
-                  {newPlan.exercises.map((exercise, index) => (
-                    <div className="exercise-builder-row" key={index}>
-                      <div className="builder-exercise-title">
-                        <span>EXERCISE 0{index + 1}</span>
-
-                        {newPlan.exercises.length > 1 && (
-                          <button
-                            type="button"
-                            className="remove-exercise-btn"
-                            onClick={() => removeExerciseRow(index)}
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="modal-field">
-                        <label>EXERCISE NAME</label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Bench Press"
-                          value={exercise.name}
-                          onChange={(e) =>
-                            updateExercise(index, "name", e.target.value)
-                          }
-                        />
-                      </div>
-
-                      <div className="exercise-builder-grid">
-                        <div className="modal-field">
-                          <label>SETS</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={exercise.sets}
-                            onChange={(e) =>
-                              updateExercise(index, "sets", e.target.value)
-                            }
-                          />
-                        </div>
-
-                        <div className="modal-field">
-                          <label>REPS / TIME</label>
-                          <input
-                            type="text"
-                            placeholder="12"
-                            value={exercise.reps}
-                            onChange={(e) =>
-                              updateExercise(index, "reps", e.target.value)
-                            }
-                          />
-                        </div>
-
-                        <div className="modal-field">
-                          <label>REST</label>
-                          <input
-                            type="text"
-                            placeholder="60 sec"
-                            value={exercise.rest}
-                            onChange={(e) =>
-                              updateExercise(index, "rest", e.target.value)
-                            }
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="modal-actions">
-                <button
-                  type="button"
-                  className="modal-cancel"
-                  onClick={closeAddPlanModal}
-                >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  className="modal-confirm"
-                >
-                  + Create Workout Plan
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
