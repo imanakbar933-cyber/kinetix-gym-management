@@ -194,9 +194,22 @@ function AppLayout() {
           element={<DashboardPage page="pos-invoices" />}
         />
 
+        {/* ===== EXPENSES ===== */}
         <Route
           path="/billing/expenses"
           element={<DashboardPage page="pos-expenses" />}
+        />
+
+        {/* ✅ NEW: ADD EXPENSE PAGE */}
+        <Route
+          path="/billing/expenses/add"
+          element={<DashboardPage page="pos-add-expense" />}
+        />
+
+        {/* ✅ NEW: EDIT EXPENSE PAGE */}
+        <Route
+          path="/billing/expenses/edit/:id"
+          element={<DashboardPage page="pos-edit-expense" />}
         />
 
         <Route

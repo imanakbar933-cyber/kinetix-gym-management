@@ -25,21 +25,28 @@ import LockerManagement from "./LockerManagement";
 // ===== EXERCISE COMPONENTS =====
 import ExerciseLibrary from "./ExerciseLibrary";
 import ExerciseDetail from "./ExerciseDetail";
-// ===============================
+
+// ===== NEW: ATTENDANCE =====
+import Attendance from "./Attendance";
 
 // ===== NEW: ALL PRODUCTS (Point of Sale) =====
 import AllProducts from "./AllProducts";
-// =============================================
 
 // ===== NEW: CUSTOMER (Point of Sale) =====
 import Customer from "./Customer";
-// ==========================================
 
 // ===== NEW: VENDOR (Point of Sale) =====
 import Vendor from "./Suppliers";
-// ========================================
+
 import TotalBills from "./Total-Bills";
 import Invoices from "./Invoices";
+
+// ===== NEW: EXPENSES (Point of Sale) =====
+import Expenses from "./Expenses";
+
+// ===== NEW: ADD / EDIT EXPENSE =====
+import AddExpense from "./AddExpense";
+
 import "./DashboardPage.css";
 
 // ======================================================
@@ -69,14 +76,11 @@ const InlinePlaceholder = ({ title }) => (
   </div>
 );
 
-const Attendance = () => <InlinePlaceholder title="Attendance" />;
 const UserManagementRoles = () => <InlinePlaceholder title="Roles" />;
 const UserManagementUsers = () => <InlinePlaceholder title="Users" />;
 
 // ===== Point of Sale sub-pages (baaki placeholders) =====
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
-
-const Expenses = () => <InlinePlaceholder title="Expenses" />;
 
 // ======================================================
 // DASHBOARD PAGE
@@ -269,14 +273,21 @@ const DashboardPage = ({ page }) => {
       case "pos-Suppliers":
         return <Vendor />;
 
-     case "pos-bills":
-  return <TotalBills />;
+      case "pos-bills":
+        return <TotalBills />;
 
-    case "pos-invoices":
-  return <Invoices />;
+      case "pos-invoices":
+        return <Invoices />;
 
       case "pos-expenses":
         return <Expenses />;
+
+      // ===== NEW: ADD / EDIT EXPENSE =====
+      case "pos-add-expense":
+        return <AddExpense />;
+
+      case "pos-edit-expense":
+        return <AddExpense />;
 
       case "settings":
         return <SettingsPage />;
