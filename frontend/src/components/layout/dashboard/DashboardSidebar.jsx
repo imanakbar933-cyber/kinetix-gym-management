@@ -451,11 +451,7 @@ const DashboardSidebar = ({
             <span>Report</span>
           </Link>
 
-          <Link to="/settings" className={isActive("/settings")}>
-            <Settings size={20} />
-            <span>Settings</span>
-          </Link>
-
+        
           {/* USER MANAGEMENT DROPDOWN */}
           <div className="dash-exercises-dropdown">
             <button
@@ -491,7 +487,7 @@ const DashboardSidebar = ({
                   }
                 >
                   <ShieldCheck size={17} />
-                  <span>Roles</span>
+                  <span>Roles & Permissions</span>
                 </Link>
 
                 <Link
@@ -509,7 +505,13 @@ const DashboardSidebar = ({
                 </Link>
 
               </div>
+              
             )}
+              <Link to="/settings" className={isActive("/settings")}>
+            <Settings size={20} />
+            <span>Settings</span>
+          </Link>
+
           </div>
 
         </div>
