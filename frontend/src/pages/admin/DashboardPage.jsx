@@ -34,7 +34,9 @@ import AllProducts from "./AllProducts";
 
 // ===== NEW: CUSTOMER (Point of Sale) =====
 import Customer from "./Customer";
-
+// ==========================================
+import RolesManagement from "./RolesManagement";
+import UsersManagement from "./UsersManagement";
 // ===== NEW: VENDOR (Point of Sale) =====
 import Vendor from "./Suppliers";
 
@@ -76,8 +78,8 @@ const InlinePlaceholder = ({ title }) => (
   </div>
 );
 
-const UserManagementRoles = () => <InlinePlaceholder title="Roles" />;
-const UserManagementUsers = () => <InlinePlaceholder title="Users" />;
+const Attendance = () => <InlinePlaceholder title="Attendance" />;
+
 
 // ===== Point of Sale sub-pages (baaki placeholders) =====
 const AllBills = () => <InlinePlaceholder title="All Bills" />;
@@ -316,12 +318,11 @@ const DashboardPage = ({ page }) => {
       case "exercise-detail":
         return <ExerciseDetail />;
 
-      case "user-management-roles":
-        return <UserManagementRoles />;
+     case "user-management-roles":
+    return <RolesManagement />;
 
-      case "user-management-users":
-        return <UserManagementUsers />;
-
+  case "user-management-users":
+  return <UsersManagement />;
       default:
         return <Placeholder title="Page Not Found" />;
     }
