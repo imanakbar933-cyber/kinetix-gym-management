@@ -422,18 +422,10 @@ const DashboardSidebar = ({
                   <span>All Invoices</span>
                 </Link>
 
-                <Link
-                  to="/billing/expenses"
-                  className={
-                    location.pathname.startsWith("/billing/expenses")
-                      ? "dash-exercise-sublink active"
-                      : "dash-exercise-sublink"
-                  }
-                >
-                  <Wallet size={17} />
-                  <span>Expenses</span>
-                </Link>
-
+               <Link to="/billing/expenses" className={isActive("/billing/expenses")}>
+  <Wallet size={20} />
+  <span>Expenses</span>
+</Link>             
               </div>
             )}
           </div>
