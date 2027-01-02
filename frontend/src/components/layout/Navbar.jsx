@@ -426,7 +426,18 @@ function Navbar() {
               <Link to="/contact" className="hit" onClick={handleNavigation}>
                 <span className="nav-link">Contact</span>
               </Link>
-
+              <Link to="/shop" className="hit" onClick={handleNavigation}>
+                <span
+                  className={`nav-link ${
+                    pathname.startsWith("/shop") || pathname.startsWith("/product")
+                      ? "active"
+                      : ""
+                  }`}
+                >
+                  Shop
+                </span>
+              </Link>
+             
               <div className="mobile-auth">
                 <Link to="/dashboard" onClick={handleNavigation}>Dashboard</Link>
                 <Link to="/login" onClick={handleNavigation}>Login</Link>

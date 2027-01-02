@@ -1207,3 +1207,89 @@
     transition: none !important;
   }
 }
+/* =====================================================
+   SHOP LINK — matches other nav links
+===================================================== */
+
+.navbar-shop-link,
+.nav-link.shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  color: var(--text-main, #fff);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-shop-link:hover,
+.nav-link.shop-link:hover {
+  color: var(--accent, #03ea04);
+  background: rgba(var(--accent-rgb, 3, 234, 4), 0.1);
+  border-color: rgba(var(--accent-rgb, 3, 234, 4), 0.25);
+}
+
+/* Active state (jab /shop pe ho) */
+.navbar-shop-link.active,
+.nav-link.shop-link.active {
+  color: var(--accent, #03ea04);
+  background: rgba(var(--accent-rgb, 3, 234, 4), 0.14);
+  border-color: rgba(var(--accent-rgb, 3, 234, 4), 0.35);
+}
+
+/* Light theme */
+[data-theme="light"] .navbar-shop-link,
+[data-theme="light"] .nav-link.shop-link {
+  color: #171717;
+}
+
+[data-theme="light"] .navbar-shop-link:hover,
+[data-theme="light"] .nav-link.shop-link:hover {
+  color: var(--accent, #03ea04);
+}
+
+/* Mobile responsive (same as .nav-link) */
+@media (max-width: 1500px) {
+  .navbar-shop-link,
+  .nav-link.shop-link {
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .navbar-shop-link,
+  .nav-link.shop-link {
+    padding: 9px 9px;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar-shop-link,
+  .nav-link.shop-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 13px 12px;
+    font-size: 20px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar-shop-link,
+  .nav-link.shop-link {
+    font-size: 19px;
+  }
+}

@@ -35,6 +35,13 @@ import ClassDetail from "./pages/public/ClassDetail";
 import Contact from "./pages/public/Contact";
 import TeamMember1 from "./pages/public/TeamMember1";
 import SchedulePage from "./pages/public/SchedulePage";
+import Shop from "./pages/public/Shop";
+import ProductDetail from "./pages/public/ProductDetail";
+import Checkout from "./pages/public/Checkout";
+
+// CART SYSTEM
+import { CartProvider } from "./components/context/CartContext";
+import CartDrawer from "./components/cart/CartDrawer";
 
 // PUBLIC COMPONENTS
 import MembershipPlans from "./components/public/membership/MembershipPlans";
@@ -200,13 +207,11 @@ function AppLayout() {
           element={<DashboardPage page="pos-expenses" />}
         />
 
-        {/* ✅ NEW: ADD EXPENSE PAGE */}
         <Route
           path="/billing/expenses/add"
           element={<DashboardPage page="pos-add-expense" />}
         />
 
-        {/* ✅ NEW: EDIT EXPENSE PAGE */}
         <Route
           path="/billing/expenses/edit/:id"
           element={<DashboardPage page="pos-edit-expense" />}
@@ -273,10 +278,12 @@ function AppLayout() {
   // ========================================
 
   return (
-    <>
+    <CartProvider>
       <ScrollToTop />
 
       {!isAuthPage && <Navbar />}
+
+      <CartDrawer />
 
       <div
         className="main-content-layout"
@@ -301,6 +308,11 @@ function AppLayout() {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/trainers" element={<Team />} />
 
+          {/* SHOP + PRODUCT + CHECKOUT */}
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
+
           <Route
             path="/plans"
             element={
@@ -322,7 +334,7 @@ function AppLayout() {
       </div>
 
       {!isAuthPage && <Footer />}
-    </>
+    </CartProvider>
   );
 }
 
